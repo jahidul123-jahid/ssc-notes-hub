@@ -1,6 +1,7 @@
 import { ChatMessage } from '../types';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'https://ssc-notebox-api.workers.dev';
+// Same-origin Vercel function (api/ai-chat.js); override with VITE_AI_ENDPOINT if hosted elsewhere
+const AI_ENDPOINT = import.meta.env.VITE_AI_ENDPOINT || '/api/ai-chat';
 
 export interface AISubjectPrompt {
   id: string;
@@ -83,7 +84,7 @@ export async function sendChatMessage(messages: ChatMessage[], subjectContext?: 
   }));
 
   try {
-    const response = await fetch(`${API_BASE}/api/ai/chat`, {
+    const response = await fetch(AI_ENDPOINT, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -146,5 +147,9 @@ function generateIntelligentFallback(query: string): string {
    - cosec²θ - cot²θ = 1`;
   }
 
-  return `আপনার প্রশ্নটি পেয়েছি: "${query}"।\n\nSSC কারিকুলাম অনুযায়ী এই টপিকের ক্ষেত্রে মূল বইয়ের সংজ্ঞা, প্রয়োজনীয় সূত্র এবং বিগত বছরের বোর্ড প্রশ্নের সমাধান ভালোভাবে অনুশীলন করা প্রয়োজন। নির্দিষ্ট কোনো গাণিতিক সমস্যা থাকলে প্রশ্নটি বিস্তারিত উল্লেখ করুন, আমি ধাপভিত্তিক সমাধান করে দেব!`;
+  return `⚠️ এই মুহূর্তে AI সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না, তাই পূর্ণ উত্তর দেওয়া সম্ভব হলো না।
+
+তোমার প্রশ্ন: "${query}"
+
+কিছুক্ষণ পর আবার চেষ্টা করো। ততক্ষণ সংশ্লিষ্ট অধ্যায়ের নোট ও অধ্যায়ভিত্তিক MCQ পরীক্ষা অনুশীলন করতে পারো।`;
 }

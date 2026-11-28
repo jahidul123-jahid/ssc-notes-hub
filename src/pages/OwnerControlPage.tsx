@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
+import { useAuth, TotpSetupData } from '../context/AuthContext';
 import { dataService } from '../services/dataService';
 import { dataEvents } from '../services/dataEvents';
 import { Subject, Chapter, Note, Report, WebsiteStats, Exam, CommunityPost, Question } from '../types';
-import { getExams, createExam } from '../services/examService';
-import { INITIAL_QUESTIONS } from '../data/initialExamData';
+import { getExams, examService } from '../services/examService';
 import { getCommunityPosts } from '../services/communityService';
 import { isFirebaseConfigured, OWNER_CONFIG } from '../firebase/config';
 import { FIRESTORE_RULES, STORAGE_RULES } from '../firebase/securityRules';
@@ -59,19 +58,6 @@ import {
 
 export const OwnerControlPage: React.FC = () => {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-
-  // Stealth Camouflage: If key is not present and gate not unlocked, show disguised 404 page
-  const secretKeyParam = searchParams.get('key') || searchParams.get('access') || searchParams.get('pass');
-  const [isSecretUnlocked, setIsSecretUnlocked] = useState<boolean>(() => {
-    return (
-      secretKeyParam === '786' ||
-      secretKeyParam === 'jahidul' ||
-      localStorage.getItem('ssc_vault_gate_unlocked') === 'true' ||
-      sessionStorage.getItem('ssc_vault_gate_unlocked') === 'true'
-    );
-  });
-  const [camouflageClicks, setCamouflageClicks] = useState<number>(0);
 
   const {
     isOwner,
@@ -81,7 +67,6 @@ export const OwnerControlPage: React.FC = () => {
     loginAttemptsLeft,
     lockoutRemainingSeconds,
     verify2FA,
-    totpSecret,
     is2FAEnabled,
     setup2FA,
     enable2FA,
@@ -94,12 +79,11 @@ export const OwnerControlPage: React.FC = () => {
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
   const [step2FA, setStep2FA] = useState(false);
-  const [showQrHelp, setShowQrHelp] = useState(false);
   const [otpCode, setOtpCode] = useState('');
   const [verifyingOtp, setVerifyingOtp] = useState(false);
 
   // 2FA TOTP setup state
-  const [totpSetupData, setTotpSetupData] = useState<{ secret: string; otpAuthUrl: string; qrCodeUrl: string } | null>(null);
+  const [totpSetupData, setTotpSetupData] = useState<TotpSetupData | null>(null);
   const [totpVerificationInput, setTotpVerificationInput] = useState('');
   const [totpMessage, setTotpMessage] = useState('');
   const [copiedSecret, setCopiedSecret] = useState(false);
@@ -116,14 +100,25 @@ export const OwnerControlPage: React.FC = () => {
   const [reports, setReports] = useState<Report[]>([]);
   const [adminExams, setAdminExams] = useState<Exam[]>([]);
   const [adminPosts, setAdminPosts] = useState<CommunityPost[]>([]);
-  const [adminQuestions, setAdminQuestions] = useState<Question[]>(() => {
+  const [adminQuestions, setAdminQuestions] = useState<Question[]>([]);
+  const reloadQuestions = useCallback(async () => {
     try {
-      const raw = localStorage.getItem('ssc_hub_questions_v1');
-      return raw ? JSON.parse(raw) : INITIAL_QUESTIONS;
-    } catch {
-      return INITIAL_QUESTIONS;
+      const list = await examService.adminListQuestions();
+      setAdminQuestions(list.map(q => ({
+        questionId: q.questionId,
+        examId: 'exam-' + q.subjectId + '-' + q.chapterId,
+        subjectId: q.subjectId,
+        chapterId: q.chapterId,
+        questionText: q.questionText,
+        options: q.options,
+        correctOption: q.correctOption,
+        explanation: q.explanation,
+        marks: 1
+      })));
+    } catch (err: any) {
+      setSystemMessage('প্রশ্ন ব্যাংক লোড করা যায়নি: ' + (err?.message || '') + ' (Supabase SQL চালানো হয়েছে কি?)');
     }
-  });
+  }, []);
   const [showAddQuestionModal, setShowAddQuestionModal] = useState(false);
   const [showBulkImportModal, setShowBulkImportModal] = useState(false);
   const [bulkImportText, setBulkImportText] = useState('');
@@ -257,6 +252,10 @@ export const OwnerControlPage: React.FC = () => {
     };
   }, [isOwner, loadDashboardData]);
 
+  useEffect(() => {
+    if (isOwner && activeTab === 'exams') reloadQuestions();
+  }, [isOwner, activeTab, reloadQuestions]);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError('');
@@ -282,15 +281,17 @@ export const OwnerControlPage: React.FC = () => {
     }
   };
 
-  const handleStartTotpSetup = () => {
-    const data = setup2FA();
-    setTotpSetupData(data);
+  const handleStartTotpSetup = async () => {
     setTotpMessage('');
+    const res = await setup2FA();
+    if (res.data) setTotpSetupData(res.data);
+    else setTotpMessage(res.error || '২FA সেটআপ শুরু করা যায়নি।');
   };
 
   const handleConfirmTotp = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await enable2FA(totpVerificationInput);
+    if (!totpSetupData) return;
+    const res = await enable2FA(totpSetupData.factorId, totpVerificationInput);
     if (res.success) {
       setTotpMessage('✅ Google Authenticator ২FA সফলভাবে সক্রিয় হয়েছে!');
       setTotpSetupData(null);
@@ -520,58 +521,6 @@ export const OwnerControlPage: React.FC = () => {
     }
   };
 
-  const handleCamouflageClick = () => {
-    const nextCount = camouflageClicks + 1;
-    setCamouflageClicks(nextCount);
-    if (nextCount >= 3) {
-      setCamouflageClicks(0);
-      const code = window.prompt('মালিকের সিক্রেট অ্যাক্সেস কোড লিখুন:');
-      if (code === '786' || code === 'admin123' || code === 'jahidul') {
-        localStorage.setItem('ssc_vault_gate_unlocked', 'true');
-        sessionStorage.setItem('ssc_vault_gate_unlocked', 'true');
-        setIsSecretUnlocked(true);
-      } else if (code) {
-        alert('ভুল সিক্রেট কোড!');
-      }
-    }
-  };
-
-  // ================= 0. CAMOUFLAGE / DISGUISED 404 VIEW FOR UNAUTHORIZED VISITORS =================
-  if (!isOwner && !isSecretUnlocked) {
-    return (
-      <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 text-center">
-        <div className="max-w-md w-full bg-white p-8 sm:p-10 rounded-3xl border border-cardBorder shadow-soft space-y-5">
-          <div className="w-16 h-16 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto shadow-soft">
-            <BookOpen className="w-8 h-8" />
-          </div>
-          <div className="space-y-1">
-            <button
-              type="button"
-              onClick={handleCamouflageClick}
-              className="text-4xl font-black text-brand-600 cursor-default select-none transition-colors focus:outline-none"
-            >
-              404
-            </button>
-            <h2 className="text-xl font-bold text-primaryText">পৃষ্ঠাটি খুঁজে পাওয়া যায়নি</h2>
-          </div>
-          <p className="text-xs sm:text-sm text-secondaryText leading-relaxed">
-            আপনি যে পেজটি খুঁজছেন তা স্থানান্তরিত হয়েছে অথবা মুছে ফেলা হয়েছে।
-          </p>
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => navigate('/')}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-500 to-violetAccent text-white font-bold px-6 py-2.5 rounded-xl shadow-soft text-sm cursor-pointer"
-            >
-              <Home className="w-4 h-4" />
-              <span>মূল পাতায় ফিরে যান</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   // ================= 1. UNAUTHENTICATED / OWNER LOGIN VIEW =================
   if (!isOwner) {
     return (
@@ -625,48 +574,6 @@ export const OwnerControlPage: React.FC = () => {
                 </p>
               </div>
 
-              {/* QR Code Setup Helper Toggle */}
-              <div className="text-center">
-                <button
-                  type="button"
-                  onClick={() => setShowQrHelp(!showQrHelp)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-xl border border-indigo-200 transition-all cursor-pointer"
-                >
-                  <span>{showQrHelp ? '✕ QR কোড লুকান' : '📱 QR কোড স্ক্যান করুন / সেটআপ কি দেখুন'}</span>
-                </button>
-              </div>
-
-              {showQrHelp && (
-                <div className="p-4 bg-slate-50 border border-cardBorder rounded-2xl text-center space-y-3">
-                  <p className="text-xs font-bold text-primaryText">
-                    মোবাইলের Google Authenticator দিয়ে এই QR কোডটি স্ক্যান করুন:
-                  </p>
-                  <div className="p-3 bg-white rounded-2xl border border-cardBorder shadow-soft inline-block mx-auto">
-                    <img
-                      src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent('otpauth://totp/SSC%20Note%20Box:jahidulislamg.b.123@gmail.com?secret=JAHIDULSSCNOTE77&issuer=SSC%20Note%20Box&algorithm=SHA1&digits=6&period=30')}`}
-                      alt="Google Authenticator QR Code"
-                      className="w-44 h-44 mx-auto"
-                    />
-                  </div>
-                  <div className="bg-white p-2.5 rounded-xl border border-cardBorder text-left space-y-1">
-                    <span className="text-[11px] font-semibold text-secondaryText block">ম্যানুয়াল সেটআপ কি (Secret Key):</span>
-                    <div className="flex items-center justify-between font-mono font-bold text-xs text-brand-700">
-                      <span>JAHIDULSSCNOTE77</span>
-                      <button
-                        type="button"
-                        onClick={() => handleCopySecret('JAHIDULSSCNOTE77')}
-                        className="text-[11px] text-brand-600 hover:underline cursor-pointer font-sans"
-                      >
-                        {copiedSecret ? 'কপি হয়েছে!' : 'কপি করুন'}
-                      </button>
-                    </div>
-                  </div>
-                  <p className="text-[11px] text-secondaryText leading-relaxed">
-                    অ্যাপে যোগ করার পর যে ৬ ডিজিটের কোডটি আসবে তা নিচে দিন।
-                  </p>
-                </div>
-              )}
-
               <div>
                 <label className="block text-xs font-bold text-primaryText mb-1 text-center">
                   ৬ ডিজিটের অথেনটিকেশন কোড লিখুন
@@ -681,16 +588,6 @@ export const OwnerControlPage: React.FC = () => {
                   placeholder="••••••"
                   className="w-full px-4 py-3 text-center text-xl font-mono tracking-widest rounded-xl border-2 border-brand-500 focus:outline-none bg-slate-50 font-black text-brand-700"
                 />
-                <div className="flex items-center justify-between text-[11px] text-secondaryText mt-1.5 px-1">
-                  <span>জরুরি ব্যাকআপ পিন: <strong className="text-brand-600 font-mono">786999</strong></span>
-                  <button
-                    type="button"
-                    onClick={() => setOtpCode('786999')}
-                    className="text-brand-600 hover:underline font-semibold cursor-pointer"
-                  >
-                    পিন বসান
-                  </button>
-                </div>
               </div>
 
               <button
@@ -1698,8 +1595,7 @@ export const OwnerControlPage: React.FC = () => {
                   type="button"
                   onClick={() => {
                     if (window.confirm('আপনি কি নিশ্চিত যে ২FA নিষ্ক্রিয় করতে চান?')) {
-                      disable2FA();
-                      setTotpMessage('২FA নিষ্ক্রিয় করা হয়েছে।');
+                      disable2FA().then(r => setTotpMessage(r.success ? '২FA নিষ্ক্রিয় করা হয়েছে।' : (r.error || "Failed")));
                     }
                   }}
                   className="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs cursor-pointer"
@@ -1932,7 +1828,7 @@ export const OwnerControlPage: React.FC = () => {
                     required
                     value={tgToken}
                     onChange={(e) => setTgToken(e.target.value)}
-                    placeholder="9085137422:AAEL..."
+                    placeholder="123456789:ABC..."
                     className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-cardBorder bg-slate-50 focus:bg-white focus:outline-none focus:border-sky-500 font-mono"
                   />
                   <span className="text-[11px] text-secondaryText mt-1 block">
@@ -1949,7 +1845,7 @@ export const OwnerControlPage: React.FC = () => {
                     required
                     value={tgUploadToken}
                     onChange={(e) => setTgUploadToken(e.target.value)}
-                    placeholder="9259492359:AAEZe..."
+                    placeholder="123456789:ABC..."
                     className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-cardBorder bg-slate-50 focus:bg-white focus:outline-none focus:border-emerald-500 font-mono"
                   />
                   <span className="text-[11px] text-secondaryText mt-1 block">
@@ -1966,7 +1862,7 @@ export const OwnerControlPage: React.FC = () => {
                     required
                     value={tgChatId}
                     onChange={(e) => setTgChatId(e.target.value)}
-                    placeholder="5856234447"
+                    placeholder="আপনার চ্যাট আইডি"
                     className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-cardBorder bg-slate-50 focus:bg-white focus:outline-none focus:border-sky-500 font-mono"
                   />
                   <span className="text-[11px] text-secondaryText mt-1 block">
@@ -2304,11 +2200,10 @@ export const OwnerControlPage: React.FC = () => {
                             <button
                               onClick={() => {
                                 if (window.confirm('আপনি কি এই প্রশ্নটি মুছে ফেলতে চান?')) {
-                                  const updated = adminQuestions.filter(item => (item.questionId || item.id) !== (q.questionId || q.id));
-                                  setAdminQuestions(updated);
-                                  localStorage.setItem('ssc_hub_questions_v1', JSON.stringify(updated));
-                                  setSystemMessage('প্রশ্ন সফলভাবে মুছে ফেলা হয়েছে।');
-                                  setTimeout(() => setSystemMessage(''), 3000);
+                                  examService.adminDeleteQuestion(q.questionId)
+                                    .then(() => { setSystemMessage('প্রশ্ন মুছে ফেলা হয়েছে।'); reloadQuestions(); })
+                                    .catch((err: any) => setSystemMessage('মুছতে ব্যর্থ: ' + err.message));
+                                  setTimeout(() => setSystemMessage(''), 4000);
                                 }
                               }}
                               className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
@@ -2346,7 +2241,11 @@ export const OwnerControlPage: React.FC = () => {
                 <label className="font-bold text-slate-700 block mb-1">বিষয় নির্বাচন করুন</label>
                 <select
                   value={newQuestionForm.subjectId}
-                  onChange={(e) => setNewQuestionForm({ ...newQuestionForm, subjectId: e.target.value })}
+                  onChange={(e) => {
+                    const sid = e.target.value;
+                    const first = chapters.filter(c => c.subjectId === sid).sort((a, b) => a.chapterNumber - b.chapterNumber)[0];
+                    setNewQuestionForm({ ...newQuestionForm, subjectId: sid, chapterId: first?.chapterId || '' });
+                  }}
                   className="w-full p-2.5 bg-slate-50 border border-cardBorder rounded-xl font-bold"
                 >
                   <option value="physics">পদার্থবিজ্ঞান (Physics)</option>
@@ -2360,6 +2259,22 @@ export const OwnerControlPage: React.FC = () => {
                   <option value="bangla-2nd">বাংলা ২য় পত্র</option>
                   <option value="english-1st">English 1st Paper</option>
                   <option value="english-2nd">English 2nd Paper</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="font-bold text-slate-700 block mb-1">অধ্যায় নির্বাচন করুন</label>
+                <select
+                  value={newQuestionForm.chapterId}
+                  onChange={(e) => setNewQuestionForm({ ...newQuestionForm, chapterId: e.target.value })}
+                  className="w-full p-2.5 bg-slate-50 border border-cardBorder rounded-xl font-bold"
+                >
+                  {chapters
+                    .filter(c => c.subjectId === newQuestionForm.subjectId)
+                    .sort((a, b) => a.chapterNumber - b.chapterNumber)
+                    .map(c => (
+                      <option key={c.chapterId} value={c.chapterId}>{c.chapterName}</option>
+                    ))}
                 </select>
               </div>
 
@@ -2444,43 +2359,26 @@ export const OwnerControlPage: React.FC = () => {
 
               <button
                 onClick={() => {
-                  if (!newQuestionForm.questionText || !newQuestionForm.optionA || !newQuestionForm.optionB) {
-                    alert('অনুগ্রহ করে প্রশ্ন ও অপশনগুলো পূরণ করুন।');
+                  const f = newQuestionForm;
+                  if (!f.questionText.trim() || !f.optionA.trim() || !f.optionB.trim() || !f.optionC.trim() || !f.optionD.trim() || !f.chapterId) {
+                    alert('প্রশ্ন, অধ্যায় ও ৪টি অপশনই পূরণ করুন।');
                     return;
                   }
-                  const newQ: Question = {
-                    questionId: `q-${Date.now()}`,
-                    examId: `exam-${newQuestionForm.subjectId}-${newQuestionForm.chapterId}`,
-                    subjectId: newQuestionForm.subjectId,
-                    chapterId: newQuestionForm.chapterId,
-                    questionText: newQuestionForm.questionText,
-                    options: [
-                      newQuestionForm.optionA,
-                      newQuestionForm.optionB,
-                      newQuestionForm.optionC || 'অন্যান্য',
-                      newQuestionForm.optionD || 'কোনটিই নয়'
-                    ],
-                    correctOption: newQuestionForm.correctOption,
-                    explanation: newQuestionForm.explanation,
-                    marks: 1
-                  };
-                  const updated = [newQ, ...adminQuestions];
-                  setAdminQuestions(updated);
-                  localStorage.setItem('ssc_hub_questions_v1', JSON.stringify(updated));
-                  setShowAddQuestionModal(false);
-                  setNewQuestionForm({
-                    subjectId: 'physics',
-                    chapterId: 'phy-01',
-                    questionText: '',
-                    optionA: '',
-                    optionB: '',
-                    optionC: '',
-                    optionD: '',
-                    correctOption: 0,
-                    explanation: ''
-                  });
-                  setSystemMessage('নতুন MCQ প্রশ্ন সফলভাবে প্রশ্ন ব্যাংকে যুক্ত হয়েছে!');
-                  setTimeout(() => setSystemMessage(''), 3000);
+                  examService.adminSaveQuestion({
+                    questionId: f.chapterId + '-a' + Date.now().toString(36),
+                    subjectId: f.subjectId,
+                    chapterId: f.chapterId,
+                    questionText: f.questionText,
+                    options: [f.optionA, f.optionB, f.optionC, f.optionD],
+                    correctOption: f.correctOption,
+                    explanation: f.explanation
+                  }).then(() => {
+                    setShowAddQuestionModal(false);
+                    setNewQuestionForm({ ...f, questionText: '', optionA: '', optionB: '', optionC: '', optionD: '', correctOption: 0, explanation: '' });
+                    setSystemMessage('নতুন প্রশ্ন সার্ভারের প্রশ্ন ব্যাংকে যুক্ত হয়েছে!');
+                    reloadQuestions();
+                    setTimeout(() => setSystemMessage(''), 3000);
+                  }).catch((err: any) => alert('সংরক্ষণ ব্যর্থ: ' + err.message));
                 }}
                 className="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-soft transition-all"
               >
@@ -2529,24 +2427,28 @@ export const OwnerControlPage: React.FC = () => {
                 try {
                   const parsed = JSON.parse(bulkImportText);
                   if (Array.isArray(parsed)) {
-                    const mapped: Question[] = parsed.map((item, idx) => ({
-                      questionId: `bulk-q-${Date.now()}-${idx}`,
-                      examId: item.examId || 'exam-physics-phy-01',
-                      subjectId: item.subjectId || 'physics',
-                      chapterId: item.chapterId || 'phy-01',
-                      questionText: item.questionText || item.question || 'প্রশ্ন',
-                      options: item.options || ['ক', 'খ', 'গ', 'ঘ'],
-                      correctOption: item.correctOption ?? 0,
-                      explanation: item.explanation || '',
-                      marks: item.marks || 1
+                    const items = parsed.map((item: any, idx: number) => ({
+                      questionId: item.questionId || (item.chapterId + '-b' + Date.now().toString(36) + idx),
+                      subjectId: String(item.subjectId || ''),
+                      chapterId: String(item.chapterId || ''),
+                      questionText: String(item.questionText || item.question || ''),
+                      options: item.options as [string, string, string, string],
+                      correctOption: Number(item.correctOption ?? 0),
+                      explanation: String(item.explanation || '')
                     }));
-                    const updated = [...mapped, ...adminQuestions];
-                    setAdminQuestions(updated);
-                    localStorage.setItem('ssc_hub_questions_v1', JSON.stringify(updated));
-                    setShowBulkImportModal(false);
-                    setBulkImportText('');
-                    setSystemMessage(`${mapped.length}টি প্রশ্ন সফলভাবে ইমপোর্ট করা হয়েছে!`);
-                    setTimeout(() => setSystemMessage(''), 3000);
+                    (async () => {
+                      let ok = 0;
+                      const failed: string[] = [];
+                      for (const it of items) {
+                        try { await examService.adminSaveQuestion(it); ok++; } catch (err: any) { failed.push(it.questionText.slice(0, 30) + ': ' + err.message); }
+                      }
+                      setShowBulkImportModal(false);
+                      setBulkImportText('');
+                      setSystemMessage(ok + 'টি প্রশ্ন ইমপোর্ট হয়েছে' + (failed.length ? ', ' + failed.length + 'টি ব্যর্থ (subjectId/chapterId/৪টি অপশন দেখুন)' : ''));
+                      if (failed.length) console.warn(failed);
+                      reloadQuestions();
+                      setTimeout(() => setSystemMessage(''), 6000);
+                    })();
                   }
                 } catch {
                   alert('ভুল JSON ফরম্যাট! অনুগ্রহ করে সঠিক JSON ফরম্যাট প্রদান করুন।');

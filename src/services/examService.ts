@@ -1,454 +1,470 @@
-import { Exam, Question, ExamAttempt, ExamType } from '../types';
-import { INITIAL_EXAMS, INITIAL_QUESTIONS } from '../data/initialExamData';
-import { getChapterExamData, generate30ChapterQuestions } from '../data/chapterExamBank';
-import { getCloudflareApiUrl, isCloudflareConfigured } from './cloudflareService';
+// ==========================================================
+// SSC Note Box — Exam Service (Chorcha-style practice exams)
+// - Every exam is tied to ONE subject (and one chapter for chapter tests)
+// - Question papers come from the server WITHOUT answers
+// - Grading happens on the server (Supabase RPC); answers are only
+//   revealed after submission
+// - Offline fallback uses the bundled verified question bank
+// ==========================================================
+
+import { Exam, ExamAttempt } from '../types';
+import { INITIAL_SUBJECTS, INITIAL_CHAPTERS } from '../data/initialData';
+import { getSupabaseClient } from '../supabase/config';
 import { studentService } from './studentService';
+import type { BankQuestion } from '../data/questionBank';
 
-const STORAGE_KEYS = {
-  EXAMS: 'ssc_hub_exams_v1',
-  QUESTIONS: 'ssc_hub_questions_v1',
-  ATTEMPTS: 'ssc_hub_exam_attempts_v1'
-};
+export type ExamKind = 'chapter' | 'model';
 
-// Initialize persistent local storage if empty
-function initStorage() {
-  if (!localStorage.getItem(STORAGE_KEYS.EXAMS)) {
-    localStorage.setItem(STORAGE_KEYS.EXAMS, JSON.stringify(INITIAL_EXAMS));
+export interface ExamMeta {
+  examId: string;
+  kind: ExamKind;
+  subjectId: string;
+  subjectName: string;
+  chapterId?: string;
+  chapterName?: string;
+  chapterNumber?: number;
+  title: string;
+  questionCount: number;
+  durationMinutes: number;
+  negativeMark: number;
+}
+
+export interface PaperQuestion {
+  questionId: string;
+  chapterId: string;
+  questionText: string;
+  options: string[];
+}
+
+export interface ReviewQuestion extends PaperQuestion {
+  correctOption: number;
+  explanation: string;
+  selectedOption: number | null;
+  isCorrect: boolean;
+}
+
+export interface ExamResult {
+  attempt: ExamAttempt;
+  meta: ExamMeta;
+  review: ReviewQuestion[];
+}
+
+export interface LeaderboardRow {
+  rank: number;
+  studentName: string;
+  completedExams: number;
+  totalScore: number;
+  avgPercentage: number;
+}
+
+const MODEL_TEST_SIZE = 25;
+const MAX_CHAPTER_PAPER = 30;
+const NEGATIVE_MARK = 0.25;
+const RESULTS_KEY = 'ssc_exam_results_v2';
+const CATALOG_CACHE_KEY = 'ssc_exam_catalog_cache_v2';
+
+// ---------------- helpers ----------------
+const subjectIds = INITIAL_SUBJECTS.map(s => s.subjectId).sort((a, b) => b.length - a.length);
+
+export function parseExamId(examId: string): { kind: ExamKind; subjectId: string; chapterId?: string } | null {
+  if (examId.startsWith('model-')) {
+    const subjectId = examId.slice('model-'.length);
+    return subjectIds.includes(subjectId) ? { kind: 'model', subjectId } : null;
   }
-  if (!localStorage.getItem(STORAGE_KEYS.QUESTIONS)) {
-    localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(INITIAL_QUESTIONS));
+  if (examId.startsWith('exam-')) {
+    const rest = examId.slice('exam-'.length);
+    for (const sid of subjectIds) {
+      if (rest.startsWith(sid + '-')) {
+        const chapterId = rest.slice(sid.length + 1);
+        const chap = INITIAL_CHAPTERS.find(c => c.chapterId === chapterId);
+        if (chap && chap.subjectId === sid) return { kind: 'chapter', subjectId: sid, chapterId };
+        return null;
+      }
+    }
+  }
+  return null;
+}
+
+export const chapterExamId = (subjectId: string, chapterId: string) => `exam-${subjectId}-${chapterId}`;
+export const modelExamId = (subjectId: string) => `model-${subjectId}`;
+
+const toBn = (n: number | string) => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+export { toBn };
+
+function buildMeta(kind: ExamKind, subjectId: string, chapterId: string | undefined, available: number): ExamMeta {
+  const subject = INITIAL_SUBJECTS.find(s => s.subjectId === subjectId);
+  const chapter = chapterId ? INITIAL_CHAPTERS.find(c => c.chapterId === chapterId) : undefined;
+  const questionCount = kind === 'model' ? Math.min(MODEL_TEST_SIZE, available) : Math.min(MAX_CHAPTER_PAPER, available);
+  return {
+    examId: kind === 'model' ? modelExamId(subjectId) : chapterExamId(subjectId, chapterId!),
+    kind,
+    subjectId,
+    subjectName: subject?.name || subjectId,
+    chapterId,
+    chapterName: chapter?.chapterName,
+    chapterNumber: chapter?.chapterNumber,
+    title: kind === 'model'
+      ? `${subject?.name || subjectId} — সম্পূর্ণ বইয়ের মডেল টেস্ট`
+      : `${subject?.name || subjectId}: ${chapter?.chapterName || chapterId}`,
+    questionCount,
+    durationMinutes: Math.max(5, questionCount), // ১ প্রশ্ন = ১ মিনিট
+    negativeMark: NEGATIVE_MARK
+  };
+}
+
+let bankPromise: Promise<BankQuestion[]> | null = null;
+function loadLocalBank(): Promise<BankQuestion[]> {
+  if (!bankPromise) bankPromise = import('../data/questionBank').then(m => m.QUESTION_BANK);
+  return bankPromise;
+}
+
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function countsToCatalog(counts: { subjectId: string; chapterId: string; count: number }[]): ExamMeta[] {
+  const metas: ExamMeta[] = [];
+  const perSubject: Record<string, number> = {};
+  for (const c of counts) {
+    const chap = INITIAL_CHAPTERS.find(ch => ch.chapterId === c.chapterId);
+    if (!chap || chap.subjectId !== c.subjectId || c.count < 1) continue; // never cross subjects
+    metas.push(buildMeta('chapter', c.subjectId, c.chapterId, c.count));
+    perSubject[c.subjectId] = (perSubject[c.subjectId] || 0) + c.count;
+  }
+  for (const [sid, total] of Object.entries(perSubject)) {
+    if (total >= 10) metas.push(buildMeta('model', sid, undefined, total));
+  }
+  return metas.sort((a, b) =>
+    a.subjectId === b.subjectId
+      ? (a.kind === 'model' ? 1 : 0) - (b.kind === 'model' ? 1 : 0) || (a.chapterNumber || 0) - (b.chapterNumber || 0)
+      : 0
+  );
+}
+
+async function localCounts() {
+  const bank = await loadLocalBank();
+  const map = new Map<string, { subjectId: string; chapterId: string; count: number }>();
+  for (const q of bank) {
+    const key = q.subjectId + '|' + q.chapterId;
+    const cur = map.get(key) || { subjectId: q.subjectId, chapterId: q.chapterId, count: 0 };
+    cur.count++;
+    map.set(key, cur);
+  }
+  return [...map.values()];
+}
+
+// ---------------- local result history ----------------
+function readResults(): ExamResult[] {
+  try {
+    const raw = localStorage.getItem(RESULTS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+function saveResult(r: ExamResult) {
+  try {
+    const all = readResults().filter(x => x.attempt.attemptId !== r.attempt.attemptId);
+    all.unshift(r);
+    localStorage.setItem(RESULTS_KEY, JSON.stringify(all.slice(0, 40)));
+  } catch {
+    // storage full — result still shown from memory
   }
 }
 
+// ==========================================================
 export const examService = {
-  // -------------------------------------------------------------
-  // GET EXAMS
-  // -------------------------------------------------------------
-  async getExams(subjectId?: string, examType?: ExamType): Promise<Exam[]> {
-    initStorage();
-
-    // 1. Try Cloudflare backend when configured
-    if (isCloudflareConfigured()) {
+  /** All available exams (chapter tests + subject model tests). */
+  async getCatalog(): Promise<ExamMeta[]> {
+    const sb = getSupabaseClient();
+    if (sb) {
       try {
-        const baseUrl = getCloudflareApiUrl();
-        const url = new URL(`${baseUrl}/api/exams`);
-        if (subjectId) url.searchParams.append('subject_id', subjectId);
-        if (examType) url.searchParams.append('exam_type', examType);
-
-        const res = await fetch(url.toString());
-        if (res.ok) {
-          const json = await res.json();
-          if (json.success && json.data) {
-            return json.data;
+        const { data, error } = await sb.rpc('get_exam_catalog');
+        if (!error && Array.isArray(data) && data.length > 0) {
+          const counts = data.map((r: any) => ({ subjectId: r.subject_id, chapterId: r.chapter_id, count: Number(r.question_count) }));
+          try {
+            localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(counts));
+          } catch {
+            // ignore
           }
+          return countsToCatalog(counts);
         }
-      } catch (err) {
-        console.warn('Cloudflare getExams fallback to local:', err);
+      } catch {
+        // fall through to local bank
       }
     }
-
-    // 2. Local fallback
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.EXAMS);
-      const all: Exam[] = raw ? JSON.parse(raw) : INITIAL_EXAMS;
-      return all.filter(e => {
-        if (!e.isPublished) return false;
-        if (subjectId && e.subjectId !== subjectId) return false;
-        if (examType && e.examType !== examType) return false;
-        return true;
-      });
-    } catch {
-      return INITIAL_EXAMS;
-    }
+    return countsToCatalog(await localCounts());
   },
 
-  // -------------------------------------------------------------
-  // GET EXAM DETAILS WITH QUESTIONS
-  // -------------------------------------------------------------
-  async getExamById(examId: string, includeAnswers = false): Promise<{ exam: Exam; questions: Question[] } | null> {
-    initStorage();
-
-    // 1. Try Cloudflare backend when configured
-    if (isCloudflareConfigured()) {
-      try {
-        const baseUrl = getCloudflareApiUrl();
-        const res = await fetch(`${baseUrl}/api/exams/${examId}?answers=${includeAnswers}`);
-        if (res.ok) {
-          const json = await res.json();
-          if (json.success && json.data) {
-            const { questions, ...exam } = json.data;
-            return { exam, questions };
-          }
-        }
-      } catch (err) {
-        console.warn('Cloudflare getExamById fallback to local:', err);
-      }
-    }
-
-    // 2. Local fallback
-    try {
-      const rawExams = localStorage.getItem(STORAGE_KEYS.EXAMS);
-      const exams: Exam[] = rawExams ? JSON.parse(rawExams) : INITIAL_EXAMS;
-      let exam = exams.find(e => e.examId === examId);
-
-      const rawQuestions = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
-      const allQuestions: Question[] = rawQuestions ? JSON.parse(rawQuestions) : INITIAL_QUESTIONS;
-      let questions = allQuestions.filter(q => q.examId === examId);
-
-      // If exam not found in static list or has fewer than 30 questions, support dynamic chapter exam
-      if (!exam || questions.length < 30) {
-        if (examId.startsWith('exam-')) {
-          const match = examId.match(/^exam-([a-zA-Z0-9_-]+?)-(phy-.*|chm-.*|bio-.*|b1-.*|b2-.*|e1-.*|e2-.*|gm-.*|hm-.*|bgs-.*|ict-.*|is-.*|his-.*|civ-.*|geo-.*|acc-.*|be-.*|fin-.*|ag-.*|hs-.*|custom-.*|[a-zA-Z0-9_-]+)$/);
-          if (match) {
-            const subId = match[1];
-            const chapId = match[2];
-            const autoData = getChapterExamData(subId, chapId);
-            exam = autoData.exam;
-            questions = autoData.questions;
-          }
-        }
-      }
-
-      if (!exam) return null;
-
-      const preparedQuestions = questions.map(q => ({
-        ...q,
-        questionText: q.questionText || q.question || '',
-        question: q.questionText || q.question || '',
-        correctOption: includeAnswers ? q.correctOption : 0, // hide answer while taking test
-        correctAnswer: includeAnswers ? q.correctOption : 0,
-        explanation: includeAnswers ? q.explanation : ''
-      }));
-
-      return { exam, questions: preparedQuestions };
-    } catch {
-      return null;
-    }
+  /** Meta of one exam without loading questions. */
+  async getMeta(examId: string): Promise<ExamMeta | null> {
+    const parsed = parseExamId(examId);
+    if (!parsed) return null;
+    const catalog = await this.getCatalog();
+    return catalog.find(m => m.examId === examId) || null;
   },
 
-  // -------------------------------------------------------------
-  // GET DEDICATED CHAPTER 30-MCQ EXAM
-  // -------------------------------------------------------------
-  getExamForChapter(subjectId: string, chapterId: string, includeAnswers = false): { exam: Exam; questions: Question[] } {
-    const data = getChapterExamData(subjectId, chapterId);
+  /** Question paper without answers. */
+  async getPaper(examId: string): Promise<{ meta: ExamMeta; questions: PaperQuestion[]; source: 'server' | 'local' } | null> {
+    const parsed = parseExamId(examId);
+    if (!parsed) return null;
+    const meta = await this.getMeta(examId);
+    if (!meta) return null;
+
+    const sb = getSupabaseClient();
+    if (sb) {
+      try {
+        const { data, error } = await sb.rpc('get_exam_paper', {
+          p_subject: parsed.subjectId,
+          p_chapter: parsed.chapterId ?? null,
+          p_limit: meta.questionCount
+        });
+        if (!error && Array.isArray(data) && data.length > 0) {
+          const questions: PaperQuestion[] = data.map((r: any) => ({
+            questionId: r.question_id,
+            chapterId: r.chapter_id,
+            questionText: r.question_text,
+            options: r.options
+          }));
+          return { meta: { ...meta, questionCount: questions.length, durationMinutes: Math.max(5, questions.length) }, questions, source: 'server' };
+        }
+      } catch {
+        // fall back
+      }
+    }
+
+    const bank = await loadLocalBank();
+    const pool = bank.filter(q => q.subjectId === parsed.subjectId && (!parsed.chapterId || q.chapterId === parsed.chapterId));
+    if (pool.length === 0) return null;
+    const picked = shuffle(pool).slice(0, meta.questionCount);
     return {
-      exam: data.exam,
-      questions: data.questions.map(q => ({
-        ...q,
-        questionText: q.questionText || q.question || '',
-        question: q.questionText || q.question || '',
-        correctOption: includeAnswers ? q.correctOption : 0,
-        correctAnswer: includeAnswers ? q.correctOption : 0,
-        explanation: includeAnswers ? q.explanation : ''
-      }))
+      meta: { ...meta, questionCount: picked.length, durationMinutes: Math.max(5, picked.length) },
+      questions: picked.map(q => ({ questionId: q.questionId, chapterId: q.chapterId, questionText: q.questionText, options: [...q.options] })),
+      source: 'local'
     };
   },
 
-  // -------------------------------------------------------------
-  // SUBMIT EXAM & VERIFIED GRADING
-  // -------------------------------------------------------------
-  async submitExam(
-    examId: string,
+  /** Submit answers; server grades when available. */
+  async submit(
+    meta: ExamMeta,
+    questions: PaperQuestion[],
     answers: Record<string, number>,
     timeTakenSeconds: number,
-    studentName = '',
-    studentRoll = '',
-    studentId = ''
-  ): Promise<{
-    attempt: ExamAttempt;
-    reviewQuestions: (Question & { selectedOption?: number; isCorrect: boolean })[];
-  }> {
-    initStorage();
+    source: 'server' | 'local'
+  ): Promise<ExamResult> {
+    const studentName = (studentService.getStudentName() || 'SSC শিক্ষার্থী').trim();
+    const studentId = studentService.getStudentId();
+    const questionIds = questions.map(q => q.questionId);
 
-    const resolvedName = (studentName || studentService.getStudentName() || 'SSC Student').trim();
-    const resolvedStudentId = studentId || studentService.getStudentId();
-
-    // 1. Try Cloudflare backend for secure server-side grading
-    if (isCloudflareConfigured()) {
-      try {
-        const baseUrl = getCloudflareApiUrl();
-        const res = await fetch(`${baseUrl}/api/exams/${examId}/submit`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            student_id: resolvedStudentId,
-            student_name: resolvedName,
-            student_roll: studentRoll,
-            answers,
-            time_taken_seconds: timeTakenSeconds
-          })
-        });
-
-        if (res.ok) {
-          const json = await res.json();
-          if (json.success && json.data) {
-            const data = json.data;
-            const attempt: ExamAttempt = {
-              attemptId: data.attemptId,
-              id: data.attemptId,
-              examId: data.examId,
-              examTitle: data.examTitle,
-              subjectId: data.subjectId || '',
-              studentName: resolvedName,
-              studentRoll,
-              score: data.score,
-              totalMarks: data.totalMarks,
-              correctCount: data.correctCount,
-              correctAnswers: data.correctCount,
-              incorrectCount: data.incorrectCount,
-              incorrectAnswers: data.incorrectCount,
-              unansweredCount: data.unansweredCount,
-              unanswered: data.unansweredCount,
-              percentage: data.percentage,
-              isPassed: data.isPassed,
-              passed: data.isPassed,
-              timeTakenSeconds: data.timeTakenSeconds,
-              timeSpentSeconds: data.timeTakenSeconds,
-              totalQuestions: (data.correctCount || 0) + (data.incorrectCount || 0) + (data.unansweredCount || 0),
-              answers,
-              completedAt: data.completedAt
-            };
-            this.saveAttemptLocally(attempt);
-            return { attempt, reviewQuestions: data.reviewQuestions };
-          }
-        }
-      } catch (err) {
-        console.warn('Cloudflare submitExam fallback to client grading:', err);
-      }
+    let payload: any = null;
+    const sb = getSupabaseClient();
+    if (source === 'server' && sb) {
+      const { data, error } = await sb.rpc('submit_exam_paper', {
+        p_exam_id: meta.examId,
+        p_exam_title: meta.title,
+        p_subject: meta.subjectId,
+        p_chapter: meta.chapterId ?? null,
+        p_question_ids: questionIds,
+        p_answers: answers,
+        p_time_seconds: timeTakenSeconds,
+        p_student_id: studentId,
+        p_student_name: studentName,
+        p_negative: meta.negativeMark
+      });
+      if (error) throw new Error('সার্ভারে উত্তর জমা দেওয়া যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+      payload = data;
     }
 
-    // 2. Deterministic Client-Side Grading Fallback
-    const rawExams = localStorage.getItem(STORAGE_KEYS.EXAMS);
-    const exams: Exam[] = rawExams ? JSON.parse(rawExams) : INITIAL_EXAMS;
-    let exam = exams.find(e => e.examId === examId);
-
-    const rawQuestions = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
-    const allQuestions: Question[] = rawQuestions ? JSON.parse(rawQuestions) : INITIAL_QUESTIONS;
-    let questions = allQuestions.filter(q => q.examId === examId);
-
-    // If chapter exam, ensure 30 questions
-    if (!exam || questions.length === 0) {
-      if (examId.startsWith('exam-')) {
-        const match = examId.match(/^exam-([a-zA-Z0-9_-]+?)-(phy-.*|chm-.*|bio-.*|b1-.*|b2-.*|e1-.*|e2-.*|gm-.*|hm-.*|bgs-.*|ict-.*|is-.*|his-.*|civ-.*|geo-.*|acc-.*|be-.*|fin-.*|ag-.*|hs-.*|custom-.*|[a-zA-Z0-9_-]+)$/);
-        if (match) {
-          const autoData = getChapterExamData(match[1], match[2]);
-          exam = autoData.exam;
-          questions = autoData.questions;
-        }
-      }
-    }
-
-    if (!exam) exam = INITIAL_EXAMS[0];
-    if (questions.length === 0) questions = generate30ChapterQuestions(exam.subjectId, exam.chapterId || 'ch-01');
-
-    let correctCount = 0;
-    let incorrectCount = 0;
-    let unansweredCount = 0;
-    let score = 0;
-    const negativeMark = exam.negativeMark || 0.25;
-
-    const reviewQuestions = questions.map(q => {
-      const qKey = q.id || q.questionId || '';
-      const selected = answers[qKey] !== undefined ? answers[qKey] : answers[q.questionId];
-      const isAnswered = selected !== undefined && selected !== null;
-      let isCorrect = false;
-
-      if (!isAnswered) {
-        unansweredCount++;
-      } else if (selected === q.correctOption) {
-        isCorrect = true;
-        correctCount++;
-        score += q.marks || 1;
-      } else {
-        incorrectCount++;
-        score -= negativeMark;
-      }
-
-      return {
-        ...q,
-        questionText: q.questionText || q.question || '',
-        question: q.questionText || q.question || '',
-        selectedOption: selected,
-        isCorrect
+    if (!payload) {
+      // Local grading (offline / server not set up yet)
+      const bank = await loadLocalBank();
+      const byId = new Map(bank.map(q => [q.questionId, q]));
+      let correct = 0, wrong = 0, skipped = 0, score = 0;
+      const review = questions.map(pq => {
+        const q = byId.get(pq.questionId)!;
+        const sel = answers[pq.questionId];
+        const selected = typeof sel === 'number' ? sel : null;
+        const isCorrect = selected !== null && selected === q.correctOption;
+        if (selected === null) skipped++;
+        else if (isCorrect) { correct++; score += 1; }
+        else { wrong++; score -= meta.negativeMark; }
+        return { ...pq, correctOption: q.correctOption, explanation: q.explanation, selectedOption: selected, isCorrect };
+      });
+      score = Math.max(0, Math.round(score * 100) / 100);
+      payload = {
+        attemptId: `local-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        score,
+        totalMarks: questions.length,
+        correctCount: correct,
+        incorrectCount: wrong,
+        unansweredCount: skipped,
+        percentage: Math.round((score * 10000) / questions.length) / 100,
+        completedAt: new Date().toISOString(),
+        review
       };
-    });
+    }
 
-    const finalScore = Math.max(0, Number(score.toFixed(2)));
-    const totalMarks = exam.totalMarks || questions.length;
-    const percentage = Math.round((finalScore / totalMarks) * 100);
-    const isPassed = finalScore >= (exam.passMarks || totalMarks * 0.4);
-
-    const newAttemptId = `attempt-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+    const passMark = payload.totalMarks * 0.4;
     const attempt: ExamAttempt = {
-      attemptId: newAttemptId,
-      id: newAttemptId,
-      examId,
-      examTitle: exam.title,
-      subjectId: exam.subjectId,
-      studentName: resolvedName,
-      studentRoll,
-      score: finalScore,
-      totalMarks,
-      correctCount,
-      correctAnswers: correctCount,
-      incorrectCount,
-      incorrectAnswers: incorrectCount,
-      unansweredCount,
-      unanswered: unansweredCount,
-      percentage,
-      isPassed,
-      passed: isPassed,
+      attemptId: String(payload.attemptId),
+      id: String(payload.attemptId),
+      examId: meta.examId,
+      examTitle: meta.title,
+      subjectId: meta.subjectId,
+      studentName,
+      score: Number(payload.score),
+      totalMarks: Number(payload.totalMarks),
+      correctCount: payload.correctCount,
+      correctAnswers: payload.correctCount,
+      incorrectCount: payload.incorrectCount,
+      incorrectAnswers: payload.incorrectCount,
+      unansweredCount: payload.unansweredCount,
+      unanswered: payload.unansweredCount,
+      percentage: Number(payload.percentage),
+      isPassed: Number(payload.score) >= passMark,
+      passed: Number(payload.score) >= passMark,
       timeTakenSeconds,
       timeSpentSeconds: timeTakenSeconds,
-      totalQuestions: questions.length,
+      totalQuestions: payload.totalMarks,
       answers,
-      completedAt: new Date().toISOString()
+      completedAt: payload.completedAt
     };
 
-    this.saveAttemptLocally(attempt);
-    return { attempt, reviewQuestions };
+    const review: ReviewQuestion[] = (payload.review || []).map((r: any) => ({
+      questionId: r.questionId,
+      chapterId: r.chapterId,
+      questionText: r.questionText,
+      options: r.options,
+      correctOption: r.correctOption,
+      explanation: r.explanation || '',
+      selectedOption: r.selectedOption ?? null,
+      isCorrect: !!r.isCorrect
+    }));
+
+    const result: ExamResult = { attempt, meta, review };
+    saveResult(result);
+    return result;
   },
 
-  // -------------------------------------------------------------
-  // STUDENT ATTEMPTS & DASHBOARD
-  // -------------------------------------------------------------
-  saveAttemptLocally(attempt: ExamAttempt) {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.ATTEMPTS);
-      const attempts: ExamAttempt[] = raw ? JSON.parse(raw) : [];
-      // Deduplicate: prevent duplicate submissions
-      if (attempts.some(a => (a.attemptId && a.attemptId === attempt.attemptId) || (a.id && a.id === attempt.attemptId))) {
-        return;
-      }
-      attempts.unshift(attempt);
-      localStorage.setItem(STORAGE_KEYS.ATTEMPTS, JSON.stringify(attempts.slice(0, 100)));
-    } catch (err) {
-      console.warn('Failed to save attempt in localStorage:', err);
-    }
+  getResult(attemptId: string): ExamResult | null {
+    return readResults().find(r => r.attempt.attemptId === attemptId) || null;
+  },
+
+  getLatestResultForExam(examId: string): ExamResult | null {
+    return readResults().find(r => r.attempt.examId === examId) || null;
   },
 
   getStudentAttempts(): ExamAttempt[] {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.ATTEMPTS);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
+    return readResults().map(r => r.attempt);
   },
 
-  getExamAttempts(): ExamAttempt[] {
-    return this.getStudentAttempts();
-  },
-
-  // -------------------------------------------------------------
-  // VERIFIED LEADERBOARD DATA (NO DUMMY STUDENTS)
-  // -------------------------------------------------------------
-  async getLeaderboard(): Promise<{ rank: number; studentName: string; completedExams: number }[]> {
-    // 1. Try Cloudflare backend when configured
-    if (isCloudflareConfigured()) {
+  async getLeaderboard(): Promise<LeaderboardRow[]> {
+    const sb = getSupabaseClient();
+    if (sb) {
       try {
-        const baseUrl = getCloudflareApiUrl();
-        const res = await fetch(`${baseUrl}/api/leaderboard`);
-        if (res.ok) {
-          const json = await res.json();
-          if (json.success && Array.isArray(json.data)) {
-            return json.data;
-          }
+        const { data, error } = await sb.rpc('get_leaderboard', { p_limit: 100 });
+        if (!error && Array.isArray(data)) {
+          return data.map((r: any) => ({
+            rank: Number(r.rank),
+            studentName: r.student_name,
+            completedExams: Number(r.completed_exams),
+            totalScore: Number(r.total_score),
+            avgPercentage: Number(r.avg_percentage)
+          }));
         }
-      } catch (err) {
-        console.warn('Cloudflare leaderboard fetch fallback:', err);
+      } catch {
+        // fall back to this device
       }
     }
-
-    // 2. Local verified calculation from student attempts
     const attempts = this.getStudentAttempts();
-    if (!attempts || attempts.length === 0) {
-      return [];
-    }
-
-    const map = new Map<string, { studentName: string; completedExams: number; lastCompleted: number }>();
-
+    if (attempts.length === 0) return [];
+    const best = new Map<string, ExamAttempt>();
     for (const a of attempts) {
-      const name = (a.studentName || '').trim();
-      if (!name || name === 'Anonymous Student' || name === 'SSC Student') continue;
-      const key = name.toLowerCase();
-
-      const existing = map.get(key);
-      const attemptTime = a.completedAt ? new Date(a.completedAt).getTime() : 0;
-      if (existing) {
-        existing.completedExams += 1;
-        if (attemptTime > existing.lastCompleted) {
-          existing.studentName = name;
-          existing.lastCompleted = attemptTime;
-        }
-      } else {
-        map.set(key, {
-          studentName: name,
-          completedExams: 1,
-          lastCompleted: attemptTime
-        });
-      }
+      const cur = best.get(a.examId);
+      if (!cur || a.score > cur.score) best.set(a.examId, a);
     }
-
-    return Array.from(map.values())
-      .sort((a, b) => b.completedExams - a.completedExams || b.lastCompleted - a.lastCompleted)
-      .map((item, index) => ({
-        rank: index + 1,
-        studentName: item.studentName,
-        completedExams: item.completedExams
-      }));
+    const list = [...best.values()];
+    return [{
+      rank: 1,
+      studentName: attempts[0].studentName,
+      completedExams: list.length,
+      totalScore: list.reduce((s, a) => s + a.score, 0),
+      avgPercentage: Math.round((list.reduce((s, a) => s + a.percentage, 0) / list.length) * 10) / 10
+    }];
   },
 
-  // -------------------------------------------------------------
-  // ADMIN ACTIONS
-  // -------------------------------------------------------------
-  async saveExam(exam: Exam, questions: Question[]): Promise<void> {
-    initStorage();
-    try {
-      const rawExams = localStorage.getItem(STORAGE_KEYS.EXAMS);
-      const exams: Exam[] = rawExams ? JSON.parse(rawExams) : INITIAL_EXAMS;
-      const idx = exams.findIndex(e => e.examId === exam.examId);
-      if (idx !== -1) {
-        exams[idx] = exam;
-      } else {
-        exams.unshift(exam);
-      }
-      localStorage.setItem(STORAGE_KEYS.EXAMS, JSON.stringify(exams));
-
-      // Save questions
-      const rawQ = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
-      let allQ: Question[] = rawQ ? JSON.parse(rawQ) : INITIAL_QUESTIONS;
-      allQ = allQ.filter(q => q.examId !== exam.examId);
-      allQ.push(...questions);
-      localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(allQ));
-    } catch (err) {
-      console.error('Failed to save exam:', err);
-    }
+  // ---------------- Owner: question management ----------------
+  async adminListQuestions(subjectId?: string): Promise<(BankQuestion & { isActive: boolean })[]> {
+    const sb = getSupabaseClient();
+    if (!sb) return [];
+    let q = sb.from('exam_questions').select('*').order('question_id');
+    if (subjectId) q = q.eq('subject_id', subjectId);
+    const { data, error } = await q;
+    if (error || !data) throw new Error(error?.message || 'প্রশ্ন লোড করা যায়নি');
+    return data.map((r: any) => ({
+      questionId: r.question_id,
+      subjectId: r.subject_id,
+      chapterId: r.chapter_id,
+      questionText: r.question_text,
+      options: r.options,
+      correctOption: r.correct_option,
+      explanation: r.explanation,
+      isActive: r.is_active
+    }));
   },
 
-  async deleteExam(examId: string): Promise<void> {
-    try {
-      const rawExams = localStorage.getItem(STORAGE_KEYS.EXAMS);
-      if (rawExams) {
-        const exams: Exam[] = JSON.parse(rawExams);
-        localStorage.setItem(STORAGE_KEYS.EXAMS, JSON.stringify(exams.filter(e => e.examId !== examId)));
-      }
-      const rawQ = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
-      if (rawQ) {
-        const q: Question[] = JSON.parse(rawQ);
-        localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(q.filter(item => item.examId !== examId)));
-      }
-    } catch (err) {
-      console.error('Failed to delete exam:', err);
-    }
+  async adminSaveQuestion(q: BankQuestion): Promise<void> {
+    const chap = INITIAL_CHAPTERS.find(c => c.chapterId === q.chapterId);
+    if (!chap || chap.subjectId !== q.subjectId) throw new Error('অধ্যায়টি এই বিষয়ের নয়।');
+    if (q.options.length !== 4 || q.options.some(o => !o.trim())) throw new Error('৪টি অপশন দিন।');
+    const sb = getSupabaseClient();
+    if (!sb) throw new Error('সার্ভার সংযোগ নেই');
+    const { error } = await sb.from('exam_questions').upsert({
+      question_id: q.questionId,
+      subject_id: q.subjectId,
+      chapter_id: q.chapterId,
+      question_text: q.questionText.trim(),
+      options: q.options.map(o => o.trim()),
+      correct_option: q.correctOption,
+      explanation: q.explanation.trim(),
+      is_active: true
+    });
+    if (error) throw new Error(error.message);
+  },
+
+  async adminDeleteQuestion(questionId: string): Promise<void> {
+    const sb = getSupabaseClient();
+    if (!sb) throw new Error('সার্ভার সংযোগ নেই');
+    const { error } = await sb.from('exam_questions').delete().eq('question_id', questionId);
+    if (error) throw new Error(error.message);
   }
 };
 
-export const getExams = examService.getExams.bind(examService);
-export const getExamById = examService.getExamById.bind(examService);
-export const submitExam = examService.submitExam.bind(examService);
-export const getStudentAttempts = examService.getStudentAttempts.bind(examService);
-export const getExamAttempts = examService.getStudentAttempts.bind(examService);
-export const getLeaderboard = examService.getLeaderboard.bind(examService);
-export const createExam = examService.saveExam.bind(examService);
-
+// -------- Backwards-compatible helpers used by other pages --------
+export async function getExams(): Promise<Exam[]> {
+  const catalog = await examService.getCatalog();
+  return catalog.map(m => ({
+    examId: m.examId,
+    id: m.examId,
+    subjectId: m.subjectId,
+    chapterId: m.chapterId,
+    title: m.title,
+    description: '',
+    examType: m.kind === 'model' ? 'model_test' : 'chapter',
+    durationMinutes: m.durationMinutes,
+    totalMarks: m.questionCount,
+    passMarks: Math.ceil(m.questionCount * 0.4),
+    negativeMark: m.negativeMark,
+    questionCount: m.questionCount,
+    isPublished: true,
+    createdAt: ''
+  }));
+}
+export const getExamAttempts = () => examService.getStudentAttempts();
+export const getStudentAttempts = getExamAttempts;
+export const getLeaderboard = () => examService.getLeaderboard();

@@ -3,7 +3,8 @@ import { useParams, Link } from 'react-router-dom';
 import { Subject, Chapter, Note } from '../types';
 import { dataService } from '../services/dataService';
 import { dataEvents } from '../services/dataEvents';
-import { NoteCard } from '../components/NoteCard';
+import { GroupedNotes } from '../components/GroupedNotes';
+import { examService, ExamMeta, toBn } from '../services/examService';
 import { EmptyNotesState } from '../components/EmptyNotesState';
 import { useAudioReader } from '../context/AudioReaderContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -42,6 +43,12 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFileType, setSelectedFileType] = useState<string>('all');
   const [loading, setLoading] = useState(true);
+  const [exam, setExam] = useState<ExamMeta | null>(null);
+
+  useEffect(() => {
+    if (!chapterId) return;
+    examService.getCatalog().then(c => setExam(c.find(m => m.kind === 'chapter' && m.chapterId === chapterId) || null));
+  }, [chapterId]);
 
   const { play, pause, isItemPlaying } = useAudioReader();
 
@@ -189,52 +196,41 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
         </div>
       </div>
 
-      {/* ================= 30-MCQ ONLINE EXAMINATION CARD ================= */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white shadow-soft border border-white/20 backdrop-blur-md">
-        <div className="absolute -top-12 -right-12 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold border border-white/25 backdrop-blur-md">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              অধ্যায়ভিত্তিক অনলাইন বহুনির্বাচনী পরীক্ষা
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white">
-              {chapter.chapterName} — ৩০ নম্বরের পূর্ণাঙ্গ মডেল টেস্ট
-            </h2>
-            <p className="text-xs sm:text-sm text-white/90">
-              NCTB কারিকুলাম ও বোর্ড পরীক্ষার স্ট্যান্ডার্ড অনুযায়ী রচিত অধ্যায়ভিত্তিক প্রশ্নমালা।
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
-              <div className="bg-white/15 backdrop-blur-md p-2.5 rounded-xl border border-white/20 text-center">
-                <span className="text-white/75 block text-[11px]">মোট প্রশ্ন</span>
-                <span className="text-base font-black text-white">৩০ টি</span>
+      {/* ================= CHAPTER MCQ EXAM CARD ================= */}
+      {exam ? (
+        <div className="relative overflow-hidden bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white shadow-soft">
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold border border-white/25">
+                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                এই অধ্যায়ের MCQ পরীক্ষা
               </div>
-              <div className="bg-white/15 backdrop-blur-md p-2.5 rounded-xl border border-white/20 text-center">
-                <span className="text-white/75 block text-[11px]">পূর্ণমান</span>
-                <span className="text-base font-black text-white">৩০ নম্বর</span>
-              </div>
-              <div className="bg-white/15 backdrop-blur-md p-2.5 rounded-xl border border-white/20 text-center">
-                <span className="text-white/75 block text-[11px]">সময়সীমা</span>
-                <span className="text-base font-black text-white">৩০ মিনিট</span>
-              </div>
-              <div className="bg-white/15 backdrop-blur-md p-2.5 rounded-xl border border-white/20 text-center">
-                <span className="text-white/75 block text-[11px]">প্রশ্ন পদ্ধতি</span>
-                <span className="text-base font-black text-white">MCQ</span>
+              <h2 className="text-xl sm:text-2xl font-black text-white">{chapter.chapterName}</h2>
+              <div className="grid grid-cols-3 gap-2.5 pt-1 text-xs">
+                <div className="bg-white/15 p-2.5 rounded-xl border border-white/20 text-center">
+                  <span className="text-white/75 block text-[11px]">প্রশ্ন</span>
+                  <span className="text-base font-black text-white">{toBn(exam.questionCount)}টি</span>
+                </div>
+                <div className="bg-white/15 p-2.5 rounded-xl border border-white/20 text-center">
+                  <span className="text-white/75 block text-[11px]">সময়</span>
+                  <span className="text-base font-black text-white">{toBn(exam.durationMinutes)} মিনিট</span>
+                </div>
+                <div className="bg-white/15 p-2.5 rounded-xl border border-white/20 text-center">
+                  <span className="text-white/75 block text-[11px]">নেগেটিভ</span>
+                  <span className="text-base font-black text-white">−{toBn(exam.negativeMark)}</span>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div className="shrink-0 flex flex-col sm:flex-row gap-3">
             <Link
-              to={`/exams/exam-${subject.subjectId}-${chapter.chapterId}`}
-              className="inline-flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-7 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all text-sm sm:text-base min-h-[52px] active:scale-95"
+              to={`/exams/${exam.examId}`}
+              className="shrink-0 inline-flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-7 py-4 rounded-2xl shadow-lg transition-all text-sm sm:text-base min-h-[52px] active:scale-95"
             >
               <CheckCircle2 className="w-5 h-5 text-slate-950" />
-              <span>Start Exam (পরীক্ষা শুরু করুন)</span>
+              <span>পরীক্ষা শুরু করো</span>
             </Link>
           </div>
         </div>
-      </div>
+      ) : null}
 
       {/* Filter and Search Bar */}
       <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-cardBorder shadow-soft flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-sm">
@@ -278,17 +274,12 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
           backLinkText={`${displaySubjectName} এর অধ্যায়ে ফিরুন`}
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredNotes.map((note) => (
-            <NoteCard
-              key={note.noteId}
-              note={note}
-              onView={onViewNote}
-              onDownload={onDownloadNote}
-              onReport={onReportNote}
-            />
-          ))}
-        </div>
+        <GroupedNotes
+          notes={filteredNotes}
+          onView={onViewNote}
+          onDownload={onDownloadNote}
+          onReport={onReportNote}
+        />
       )}
     </div>
   );

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { examService, ExamMeta, toBn } from '../services/examService';
 import { useParams, Link } from 'react-router-dom';
 import { Subject, Chapter, Note } from '../types';
 import { dataService } from '../services/dataService';
@@ -39,6 +40,15 @@ export const SubjectDetailsPage: React.FC<SubjectDetailsPageProps> = ({
   const [activeTab, setActiveTab] = useState<'all' | 'prose' | 'poem' | 'sahapath'>('all');
   const [searchChapter, setSearchChapter] = useState('');
   const [loading, setLoading] = useState(true);
+  const [examByChapter, setExamByChapter] = useState<Record<string, ExamMeta>>({});
+
+  useEffect(() => {
+    examService.getCatalog().then(c => {
+      const map: Record<string, ExamMeta> = {};
+      for (const m of c) if (m.kind === 'chapter' && m.chapterId) map[m.chapterId] = m;
+      setExamByChapter(map);
+    });
+  }, []);
 
   const { play, pause, isItemPlaying } = useAudioReader();
 
@@ -288,14 +298,29 @@ export const SubjectDetailsPage: React.FC<SubjectDetailsPageProps> = ({
               </Link>
 
               <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <Link
-                  to={`/exams/exam-${subject.subjectId}-${chap.chapterId}`}
-                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-400 text-amber-900 hover:text-slate-950 text-xs font-bold transition-all border border-amber-200/80 shadow-xs"
-                  title="৩০টি বহুনির্বাচনী প্রশ্ন — পরীক্ষা শুরু করুন"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                  <span>MCQ পরীক্ষা (৩০)</span>
-                </Link>
+                {(() => {
+                  const noteCount = subjectNotes.filter(n => n.chapterId === chap.chapterId).length;
+                  const exam = examByChapter[chap.chapterId];
+                  return (
+                    <>
+                      {noteCount > 0 && (
+                        <span className="hidden sm:inline-flex items-center px-2 py-1 rounded-lg bg-brand-50 text-brand-700 text-[11px] font-bold border border-brand-100">
+                          নোট {toBn(noteCount)}
+                        </span>
+                      )}
+                      {exam && (
+                        <Link
+                          to={`/exams/${exam.examId}`}
+                          className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-400 text-amber-900 hover:text-slate-950 text-xs font-bold transition-all border border-amber-200/80 shadow-xs"
+                          title="এই অধ্যায়ের MCQ পরীক্ষা"
+                        >
+                          <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                          <span>MCQ ({toBn(exam.questionCount)})</span>
+                        </Link>
+                      )}
+                    </>
+                  );
+                })()}
 
                 <button
                   onClick={(e) => {

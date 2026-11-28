@@ -5,9 +5,9 @@
 // 2. Note Upload Bot (@note_submit_bot) — Notifies on student note uploads
 // ==========================================================
 
-const DEFAULT_TG_BOT_TOKEN = '9085137422:AAEL2cARMm8261zH30awUJHQm_lfmmOdlSY'; // Visitor Bot
-const DEFAULT_TG_UPLOAD_BOT_TOKEN = '9259492359:AAEZeBBh-eLKp4tGPLiaH5Q-KSoNW8GXK_Y'; // Note Upload Bot
-const DEFAULT_TG_CHAT_ID = '5856234447';
+// SECURITY: no bot tokens are bundled into the website anymore.
+// Upload / report alerts are sent by the Supabase database (see supabase/01_security_and_schema.sql).
+// Tokens typed into the owner panel stay only in the owner's own browser (for the test button).
 
 export const TG_STORAGE_KEYS = {
   TOKEN: 'ssc_hub_tg_token', // Visitor Bot Token
@@ -22,17 +22,14 @@ export function getTelegramCredentials(): {
   uploadBotToken: string;
   chatId: string;
 } {
-  const envToken = import.meta.env.VITE_TELEGRAM_BOT_TOKEN || '';
-  const envUploadToken = import.meta.env.VITE_TELEGRAM_UPLOAD_BOT_TOKEN || '';
-  const envChatId = import.meta.env.VITE_TELEGRAM_CHAT_ID || '';
 
   const localToken = typeof window !== 'undefined' ? localStorage.getItem(TG_STORAGE_KEYS.TOKEN) || '' : '';
   const localUploadToken = typeof window !== 'undefined' ? localStorage.getItem(TG_STORAGE_KEYS.UPLOAD_TOKEN) || '' : '';
   const localChatId = typeof window !== 'undefined' ? localStorage.getItem(TG_STORAGE_KEYS.CHAT_ID) || '' : '';
 
-  const botToken = localToken.trim() || envToken.trim() || DEFAULT_TG_BOT_TOKEN;
-  const uploadBotToken = localUploadToken.trim() || envUploadToken.trim() || DEFAULT_TG_UPLOAD_BOT_TOKEN;
-  const chatId = localChatId.trim() || envChatId.trim() || DEFAULT_TG_CHAT_ID;
+  const botToken = localToken.trim();
+  const uploadBotToken = localUploadToken.trim();
+  const chatId = localChatId.trim();
 
   return { botToken, uploadBotToken, chatId };
 }

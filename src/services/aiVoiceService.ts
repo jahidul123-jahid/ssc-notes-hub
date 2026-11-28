@@ -43,9 +43,8 @@ class AIVoiceService {
   };
 
   constructor() {
-    this.cartesiaApiKey =
-      import.meta.env.VITE_CARTESIA_API_KEY ||
-      'sk_car_Vg41ARhoTAfwGhDo1PzgVH';
+    // SECURITY: no paid API key is bundled; the free browser voice (Web Speech API) is used.
+    this.cartesiaApiKey = '';
   }
 
   public subscribe(listener: StateListener): () => void {

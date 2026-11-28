@@ -7,6 +7,8 @@ export interface LeaderboardEntry {
   rank: number;
   studentName: string;
   completedExams: number;
+  totalScore?: number;
+  avgPercentage?: number;
 }
 
 export const LeaderboardPage: React.FC = () => {
@@ -67,7 +69,7 @@ export const LeaderboardPage: React.FC = () => {
                   {secondPlace.studentName}
                 </h3>
                 <div className="mt-3 px-3 py-1 bg-slate-100 rounded-full text-xs font-bold text-slate-700">
-                  {secondPlace.completedExams} Completed Exams
+                  {secondPlace.totalScore ?? 0} নম্বর • {secondPlace.completedExams}টি পরীক্ষা
                 </div>
               </div>
             )}
@@ -88,7 +90,7 @@ export const LeaderboardPage: React.FC = () => {
                   {firstPlace.studentName}
                 </h3>
                 <div className="mt-3 px-4 py-1.5 bg-amber-400/20 text-amber-900 rounded-full text-xs font-extrabold">
-                  {firstPlace.completedExams} Completed Exams
+                  {firstPlace.totalScore ?? 0} নম্বর • {firstPlace.completedExams}টি পরীক্ষা
                 </div>
               </div>
             )}
@@ -106,7 +108,7 @@ export const LeaderboardPage: React.FC = () => {
                   {thirdPlace.studentName}
                 </h3>
                 <div className="mt-3 px-3 py-1 bg-amber-50 rounded-full text-xs font-bold text-amber-800">
-                  {thirdPlace.completedExams} Completed Exams
+                  {thirdPlace.totalScore ?? 0} নম্বর • {thirdPlace.completedExams}টি পরীক্ষা
                 </div>
               </div>
             )}
@@ -156,7 +158,7 @@ export const LeaderboardPage: React.FC = () => {
                   <tr className="bg-slate-50/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-100">
                     <th className="py-3.5 px-6 w-20">Rank</th>
                     <th className="py-3.5 px-6">Student Name</th>
-                    <th className="py-3.5 px-6 text-right w-44">Completed Exams</th>
+                    <th className="py-3.5 px-6 text-right w-44">মোট নম্বর</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-sm font-medium">
@@ -196,9 +198,10 @@ export const LeaderboardPage: React.FC = () => {
                           </span>
                         </td>
 
-                        {/* Completed Exams */}
+                        {/* Score */}
                         <td className="py-4 px-6 text-right font-black text-slate-800 font-mono">
-                          {student.completedExams}
+                          {Number(student.totalScore ?? 0)}
+                          <span className="block text-[10px] font-semibold text-secondaryText">{student.completedExams}টি পরীক্ষা • গড় {student.avgPercentage ?? 0}%</span>
                         </td>
                       </tr>
                     );

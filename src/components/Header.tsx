@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Upload, ShieldAlert, Globe, ChevronRight, Bell } from 'lucide-react';
+import { getRememberedAdminPath } from './HiddenAdminGate';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { NotificationCenterModal } from './NotificationCenterModal';
@@ -82,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
 
   const handleAdminClick = () => {
     setIsOpen(false);
-    navigate('/jahidul-secret-panel-2026?key=786');
+    navigate(getRememberedAdminPath() || '/');
   };
 
   const navLinks = [

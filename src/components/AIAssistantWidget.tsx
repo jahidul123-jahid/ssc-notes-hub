@@ -23,10 +23,7 @@ export const AIAssistantWidget: React.FC = () => {
     return () => window.removeEventListener('storage', checkExamState);
   }, [location.pathname, isOpen]);
 
-  // Strictly hide AI assistant during active exam
-  if (activeExam) {
-    return null;
-  }
+  // All hooks must run on every render (before any early return)
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'greet',
@@ -37,6 +34,11 @@ export const AIAssistantWidget: React.FC = () => {
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+
+  // Strictly hide AI assistant during active exam
+  if (activeExam) {
+    return null;
+  }
 
   const handleSend = async () => {
     if (!input.trim() || loading) return;

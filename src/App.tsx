@@ -27,12 +27,10 @@ import { StudentDashboardPage } from './pages/StudentDashboardPage';
 import { CommunityPage } from './pages/CommunityPage';
 import { AITutorPage } from './pages/AITutorPage';
 import { AIAssistantWidget } from './components/AIAssistantWidget';
-import { OwnerControlPage } from './pages/OwnerControlPage';
-import { NotFoundPage } from './pages/NotFoundPage';
+import { HiddenAdminGate } from './components/HiddenAdminGate';
 import { Subject, Chapter, Note } from './types';
 import { dataService, initSupabaseRealtime } from './services/dataService';
 import { dataEvents } from './services/dataEvents';
-import { telegramService } from './services/telegramService';
 
 const AppContent: React.FC = () => {
   const [subjects, setSubjects] = useState<Subject[]>([]);
@@ -69,8 +67,6 @@ const AppContent: React.FC = () => {
           setActiveNoteForView(targetNote);
         }
       }
-      // Notify owner of new visitor in background
-      telegramService.notifyVisitor().catch(() => {});
     };
     loadInitData();
 
@@ -234,11 +230,8 @@ const AppContent: React.FC = () => {
             {/* AI Study Assistant */}
             <Route path="/ai-tutor" element={<AITutorPage />} />
 
-            {/* Owner Admin Secret Gateway (Public routes like /admin and /owner are removed and 404) */}
-            <Route path="/jahidul-secret-panel-2026" element={<OwnerControlPage />} />
-
-            {/* 404 Route */}
-            <Route path="*" element={<NotFoundPage />} />
+            {/* 404 (also hosts the hidden owner panel, matched by hash only) */}
+            <Route path="*" element={<HiddenAdminGate />} />
           </Routes>
       </main>
 

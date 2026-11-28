@@ -1,365 +1,196 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, useSearchParams, Link, useNavigate } from 'react-router-dom';
-import { 
-  CheckCircle2, 
-  XCircle, 
-  MinusCircle, 
-  Award, 
-  Clock, 
-  RotateCcw, 
-  ArrowLeft, 
-  HelpCircle,
-  Share2,
-  Check,
-  ChevronDown,
-  BookOpen
-} from 'lucide-react';
-import { Exam, ExamAttempt, Question } from '../types';
-import { getExamById, getExamAttempts } from '../services/examService';
+import React, { useMemo, useState, useEffect } from 'react';
+import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { CheckCircle2, XCircle, MinusCircle, Clock, RotateCcw, ArrowLeft, Trophy, BookOpen, Lightbulb } from 'lucide-react';
+import { examService, ExamResult, toBn } from '../services/examService';
+import { INITIAL_CHAPTERS } from '../data/initialData';
+
+const OPTION_LABELS = ['ক', 'খ', 'গ', 'ঘ'];
+type Filter = 'all' | 'correct' | 'wrong' | 'skipped';
 
 export const ExamResultPage: React.FC = () => {
-  const { examId } = useParams<{ examId: string }>();
+  const { examId = '' } = useParams<{ examId: string }>();
   const [searchParams] = useSearchParams();
   const attemptId = searchParams.get('attemptId');
-  const navigate = useNavigate();
-
-  const [exam, setExam] = useState<Exam | null>(null);
-  const [attempt, setAttempt] = useState<ExamAttempt | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [filterType, setFilterType] = useState<'all' | 'correct' | 'wrong' | 'unanswered'>('all');
-  const [copied, setCopied] = useState(false);
+  const [result, setResult] = useState<ExamResult | null>(null);
+  const [filter, setFilter] = useState<Filter>('all');
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const load = async () => {
-      if (!examId) return;
-      try {
-        const fetchedExamData = await getExamById(examId);
-        if (fetchedExamData && fetchedExamData.exam) {
-          const examObj = fetchedExamData.exam;
-          examObj.questions = fetchedExamData.questions;
-          setExam(examObj);
-        }
+    setResult(attemptId ? examService.getResult(attemptId) : examService.getLatestResultForExam(examId));
+  }, [attemptId, examId]);
 
-        const attempts = await getExamAttempts();
-        const found = attemptId 
-          ? attempts.find(a => (a.id === attemptId || a.attemptId === attemptId))
-          : attempts.filter(a => a.examId === examId).sort((a, b) => new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime())[0];
-        
-        setAttempt(found || null);
-      } catch (err) {
-        console.error('Error loading result', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, [examId, attemptId]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
-
-  if (!exam || !attempt) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 p-4">
-        <HelpCircle className="w-12 h-12 text-slate-400 mb-3" />
-        <h2 className="text-xl font-bold text-slate-800">পরীক্ষার ফলাফল খুঁজে পাওয়া যায়নি</h2>
-        <Link
-          to="/exams"
-          className="mt-4 px-4 py-2 bg-emerald-600 text-white rounded-xl text-sm font-semibold"
-        >
-          পরীক্ষার তালিকায় ফিরে যান
-        </Link>
-      </div>
-    );
-  }
-
-  const questions = exam.questions || [];
-  const durationSec = attempt.timeSpentSeconds || attempt.timeTakenSeconds || 0;
-  const minutesSpent = Math.floor(durationSec / 60);
-  const secondsSpent = durationSec % 60;
-
-  const handleShare = () => {
-    if (navigator.share) {
-      navigator.share({
-        title: `SSC Note Box: ${exam.title} এর ফলাফল`,
-        text: `আমি "${exam.title}" পরীক্ষায় ${attempt.score}/${attempt.totalMarks} স্কোর পেয়েছি!`,
-        url: window.location.href,
-      }).catch(() => {});
-    } else {
-      navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+  const chapterStats = useMemo(() => {
+    if (!result || result.meta.kind !== 'model') return [];
+    const map = new Map<string, { total: number; correct: number }>();
+    for (const r of result.review) {
+      const s = map.get(r.chapterId) || { total: 0, correct: 0 };
+      s.total++;
+      if (r.isCorrect) s.correct++;
+      map.set(r.chapterId, s);
     }
-  };
+    return [...map.entries()]
+      .map(([chapterId, s]) => {
+        const chap = INITIAL_CHAPTERS.find(c => c.chapterId === chapterId);
+        return { chapterId, name: chap?.chapterName || chapterId, num: chap?.chapterNumber || 0, ...s, pct: Math.round((s.correct / s.total) * 100) };
+      })
+      .sort((a, b) => a.pct - b.pct || a.num - b.num);
+  }, [result]);
 
-  const filteredQuestions = questions.filter(q => {
-    const qKey = q.id || q.questionId || '';
-    const userAns = attempt.answers[qKey];
-    const isAnswered = userAns !== undefined;
-    const correctIdx = q.correctAnswer !== undefined ? q.correctAnswer : q.correctOption;
-    const isCorrect = userAns === correctIdx;
+  if (!result) {
+    return (
+      <div className="min-h-[70vh] flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-white rounded-3xl border border-cardBorder p-8 text-center space-y-4 shadow-soft">
+          <h1 className="text-xl font-black text-primaryText">ফলাফল পাওয়া যায়নি</h1>
+          <p className="text-sm text-secondaryText">এই ডিভাইসে এই পরীক্ষার কোনো ফলাফল সংরক্ষিত নেই।</p>
+          <Link to="/exams" className="inline-flex items-center gap-2 bg-brand-600 text-white font-bold px-5 py-2.5 rounded-xl">
+            <ArrowLeft className="w-4 h-4" /> সব পরীক্ষা
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
-    if (filterType === 'correct') return isCorrect;
-    if (filterType === 'wrong') return isAnswered && !isCorrect;
-    if (filterType === 'unanswered') return !isAnswered;
-    return true;
-  });
+  const { attempt, meta, review } = result;
+  const negative = attempt.incorrectCount * meta.negativeMark;
+  const pct = Math.round(attempt.percentage);
+  const grade = pct >= 80 ? 'A+' : pct >= 70 ? 'A' : pct >= 60 ? 'A-' : pct >= 50 ? 'B' : pct >= 40 ? 'C' : pct >= 33 ? 'D' : 'F';
+  const mins = Math.floor(attempt.timeTakenSeconds / 60);
+  const secs = attempt.timeTakenSeconds % 60;
+
+  const shown = review.filter(r =>
+    filter === 'all' ? true : filter === 'correct' ? r.isCorrect : filter === 'wrong' ? r.selectedOption !== null && !r.isCorrect : r.selectedOption === null
+  );
+
+  const tabs: { key: Filter; label: string; count: number }[] = [
+    { key: 'all', label: 'সব', count: review.length },
+    { key: 'correct', label: 'সঠিক', count: attempt.correctCount },
+    { key: 'wrong', label: 'ভুল', count: attempt.incorrectCount },
+    { key: 'skipped', label: 'উত্তর দেওয়া হয়নি', count: attempt.unansweredCount }
+  ];
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-6">
+    <div className="min-h-screen bg-slate-50 py-6 px-4">
+      <div className="max-w-3xl mx-auto space-y-5">
+        {/* Score card */}
+        <div className="bg-white rounded-3xl border border-cardBorder shadow-soft overflow-hidden">
+          <div className="bg-gradient-to-r from-brand-600 to-violetAccent text-white p-6 text-center space-y-1">
+            <p className="text-xs font-bold opacity-90">{meta.subjectName} • {meta.kind === 'model' ? 'মডেল টেস্ট' : meta.chapterName}</p>
+            <p className="text-5xl font-black">{toBn(attempt.score)}<span className="text-2xl opacity-80"> / {toBn(attempt.totalMarks)}</span></p>
+            <p className="text-sm font-bold">{toBn(pct)}% • গ্রেড {grade}</p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-cardBorder text-center">
+            <Stat icon={<CheckCircle2 className="w-5 h-5 text-emerald-600" />} label="সঠিক" value={toBn(attempt.correctCount)} />
+            <Stat icon={<XCircle className="w-5 h-5 text-rose-600" />} label="ভুল" value={toBn(attempt.incorrectCount)} />
+            <Stat icon={<MinusCircle className="w-5 h-5 text-slate-500" />} label="বাদ" value={toBn(attempt.unansweredCount)} />
+            <Stat icon={<Clock className="w-5 h-5 text-brand-600" />} label="সময়" value={`${toBn(mins)}:${toBn(String(secs).padStart(2, '0'))}`} />
+          </div>
+          {negative > 0 && (
+            <p className="text-center text-xs text-rose-600 font-semibold py-2 border-t border-cardBorder">
+              নেগেটিভ মার্কিং: −{toBn(negative)} নম্বর
+            </p>
+          )}
+        </div>
 
-        {/* Back navigation */}
-        <div className="flex items-center justify-between">
-          <Link
-            to="/exams"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            সকল পরীক্ষার তালিকা
+        <div className="flex flex-wrap gap-2">
+          <Link to={`/exams/${meta.examId}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">
+            <RotateCcw className="w-4 h-4" /> আবার দাও
           </Link>
-
-          <button
-            onClick={handleShare}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50"
-          >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
-            {copied ? 'লিংক কপি হয়েছে!' : 'শেয়ার করুন'}
-          </button>
-        </div>
-
-        {/* Scorecard Hero */}
-        <div className={`relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-xl ${
-          attempt.passed 
-            ? 'bg-gradient-to-br from-emerald-600 via-teal-700 to-emerald-900' 
-            : 'bg-gradient-to-br from-rose-600 via-pink-700 to-rose-900'
-        }`}>
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
-                {attempt.passed ? '🎉 অভিনন্দন! আপনি উত্তীর্ণ হয়েছেন' : 'পরবর্তীবারের জন্য আরও প্রস্তুতি প্রয়োজন'}
-              </span>
-              <h1 className="text-2xl sm:text-3xl font-black">{exam.title}</h1>
-              <p className="text-white/90 text-xs sm:text-sm">
-                পরীক্ষার্থী: <span className="font-bold text-white underline decoration-white/40">{attempt.studentName || 'শিক্ষার্থী'}</span> • {exam.subject} • {exam.chapter || 'পূর্ণাঙ্গ পরীক্ষা'}
-              </p>
-            </div>
-
-            <div className="flex items-baseline gap-2 bg-white/10 px-6 py-4 rounded-3xl border border-white/20 backdrop-blur-md self-start md:self-auto">
-              <div className="text-center">
-                <div className="text-4xl sm:text-5xl font-black tracking-tight">{attempt.score}</div>
-                <div className="text-[11px] uppercase tracking-wider font-semibold text-white/80">মোট প্রাপ্ত নম্বর (পূর্ণমান: {attempt.totalMarks})</div>
-              </div>
-              <div className="text-2xl font-bold opacity-60">
-                {Math.round(attempt.percentage)}%
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Metrics Bar */}
-          <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/20 text-xs">
-            <div className="bg-black/20 p-3 rounded-2xl">
-              <span className="text-white/70 block">সঠিক উত্তর</span>
-              <span className="text-lg font-black text-emerald-300">{attempt.correctAnswers} টি</span>
-            </div>
-            <div className="bg-black/20 p-3 rounded-2xl">
-              <span className="text-white/70 block">ভুল উত্তর</span>
-              <span className="text-lg font-black text-rose-300">{attempt.incorrectAnswers} টি</span>
-            </div>
-            <div className="bg-black/20 p-3 rounded-2xl">
-              <span className="text-white/70 block">উত্তর দেননি</span>
-              <span className="text-lg font-black text-white/90">{attempt.unanswered} টি</span>
-            </div>
-            <div className="bg-black/20 p-3 rounded-2xl">
-              <span className="text-white/70 block">ব্যয়িত সময়</span>
-              <span className="text-lg font-black text-amber-300">{minutesSpent}মি. {secondsSpent}সে.</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Action CTAs */}
-        <div className="flex flex-wrap items-center gap-3">
-          <Link
-            to={`/exams/${exam.id}`}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-all"
-          >
-            <RotateCcw className="w-4 h-4" />
-            পুনরায় পরীক্ষা দিন
+          <Link to="/exams" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cardBorder font-bold text-sm text-primaryText">
+            <ArrowLeft className="w-4 h-4" /> সব পরীক্ষা
           </Link>
-          <Link
-            to="/dashboard"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition-all"
-          >
-            <Award className="w-4 h-4 text-emerald-600" />
-            স্টুডেন্ট ড্যাশবোর্ড দেখুন
+          <Link to="/leaderboard" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cardBorder font-bold text-sm text-primaryText">
+            <Trophy className="w-4 h-4 text-amber-500" /> লিডারবোর্ড
           </Link>
+          {meta.chapterId && (
+            <Link to={`/subject/${meta.subjectId}/chapter/${meta.chapterId}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cardBorder font-bold text-sm text-primaryText">
+              <BookOpen className="w-4 h-4 text-brand-600" /> এই অধ্যায়ের নোট
+            </Link>
+          )}
         </div>
 
-        {/* Question Review Section Header */}
-        <div className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900">প্রশ্নোত্তর ও সমাধান বিশ্লেষণ</h2>
-            <p className="text-xs text-slate-500">প্রতিটি প্রশ্নের সঠিক উত্তর এবং ব্যাখ্যা মনোযোগ সহকারে পড়ুন</p>
+        {/* Weak chapters for model tests */}
+        {chapterStats.length > 0 && (
+          <div className="bg-white rounded-2xl border border-cardBorder p-5 space-y-3">
+            <h2 className="font-black text-primaryText">অধ্যায়ভিত্তিক বিশ্লেষণ</h2>
+            {chapterStats.map(c => (
+              <Link key={c.chapterId} to={`/subject/${meta.subjectId}/chapter/${c.chapterId}`} className="block">
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="font-semibold text-primaryText truncate pr-2">{c.name}</span>
+                  <span className={c.pct < 50 ? 'text-rose-600 font-bold' : 'text-emerald-600 font-bold'}>{toBn(c.correct)}/{toBn(c.total)}</span>
+                </div>
+                <div className="h-2 rounded-full bg-slate-100">
+                  <div className={`h-2 rounded-full ${c.pct < 50 ? 'bg-rose-500' : 'bg-emerald-500'}`} style={{ width: `${c.pct}%` }} />
+                </div>
+              </Link>
+            ))}
+            <p className="text-[11px] text-secondaryText">লাল চিহ্নিত অধ্যায়গুলো আবার পড়ো — নামে ক্লিক করলে নোট খুলবে।</p>
           </div>
+        )}
 
-          {/* Filter Pills */}
-          <div className="flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+        {/* Answer review */}
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {tabs.map(t => (
             <button
-              onClick={() => setFilterType('all')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                filterType === 'all' ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-600'
-              }`}
+              key={t.key}
+              type="button"
+              onClick={() => setFilter(t.key)}
+              className={`shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold cursor-pointer ${filter === t.key ? 'bg-primaryText text-white' : 'bg-white border border-cardBorder text-secondaryText'}`}
             >
-              সব ({questions.length})
+              {t.label} ({toBn(t.count)})
             </button>
-            <button
-              onClick={() => setFilterType('correct')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                filterType === 'correct' ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-600'
-              }`}
-            >
-              সঠিক ({attempt.correctAnswers})
-            </button>
-            <button
-              onClick={() => setFilterType('wrong')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                filterType === 'wrong' ? 'bg-white text-rose-700 shadow-xs' : 'text-slate-600'
-              }`}
-            >
-              ভুল ({attempt.incorrectAnswers})
-            </button>
-            <button
-              onClick={() => setFilterType('unanswered')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                filterType === 'unanswered' ? 'bg-white text-slate-700 shadow-xs' : 'text-slate-600'
-              }`}
-            >
-              উত্তরহীন ({attempt.unanswered})
-            </button>
-          </div>
+          ))}
         </div>
 
-        {/* Questions Detailed Breakdown */}
-        <div className="space-y-4">
-          {filteredQuestions.map((q, idx) => {
-            const qKey = q.id || q.questionId || '';
-            const userAns = attempt.answers[qKey];
-            const isAnswered = userAns !== undefined;
-            const correctIdx = q.correctAnswer !== undefined ? q.correctAnswer : q.correctOption;
-            const isCorrect = userAns === correctIdx;
-            const optionLetters = ['ক', 'খ', 'গ', 'ঘ'];
-
+        <div className="space-y-3">
+          {shown.map(r => {
+            const idx = review.indexOf(r);
             return (
-              <div 
-                key={qKey}
-                className={`bg-white rounded-2xl p-5 sm:p-6 border transition-all ${
-                  !isAnswered ? 'border-slate-200' :
-                  isCorrect ? 'border-emerald-200 bg-emerald-50/20' :
-                  'border-rose-200 bg-rose-50/20'
-                }`}
-              >
-                {/* Status Badge & Question Index */}
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                  <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center">
-                      {idx + 1}
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500">প্রশ্ন</span>
-                  </div>
-
-                  {isCorrect ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      সঠিক (+1)
-                    </span>
-                  ) : isAnswered ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200">
-                      <XCircle className="w-3.5 h-3.5" />
-                      ভুল (-{exam.negativeMarking})
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
-                      <MinusCircle className="w-3.5 h-3.5" />
-                      উত্তর দেননি (0)
-                    </span>
-                  )}
+              <div key={r.questionId} className="bg-white rounded-2xl border border-cardBorder p-4 sm:p-5">
+                <div className="flex items-start gap-3 mb-3">
+                  <span className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-black text-white ${r.isCorrect ? 'bg-emerald-600' : r.selectedOption === null ? 'bg-slate-400' : 'bg-rose-600'}`}>
+                    {toBn(idx + 1)}
+                  </span>
+                  <p className="font-semibold text-primaryText leading-relaxed pt-0.5">{r.questionText}</p>
                 </div>
-
-                {/* Question */}
-                <div className="py-3">
-                  <h3 className="font-bold text-slate-800 text-base leading-relaxed">
-                    {q.questionText || q.question}
-                  </h3>
-                  {q.image && (
-                    <img src={q.image} alt="Question context" className="max-h-48 rounded-xl border mt-2" />
-                  )}
-                </div>
-
-                {/* Options Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                  {q.options.map((opt, optIdx) => {
-                    const targetAns = q.correctOption !== undefined ? q.correctOption : (q.correctAnswer ?? 0);
-                    const isRightOption = optIdx === targetAns;
-                    const isUserPick = optIdx === userAns;
-
-                    let optStyle = 'border-slate-200 bg-slate-50/60 text-slate-700';
-
-                    if (isRightOption) {
-                      optStyle = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold ring-2 ring-emerald-500';
-                    } else if (isUserPick && !isCorrect) {
-                      optStyle = 'border-rose-400 bg-rose-50 text-rose-900 font-semibold ring-2 ring-rose-400';
-                    }
-
+                <div className="grid sm:grid-cols-2 gap-2">
+                  {r.options.map((opt, oi) => {
+                    const isAns = oi === r.correctOption;
+                    const isWrongPick = oi === r.selectedOption && !isAns;
                     return (
                       <div
-                        key={optIdx}
-                        className={`p-3.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${optStyle}`}
+                        key={oi}
+                        className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl border-2 text-sm ${
+                          isAns ? 'border-emerald-500 bg-emerald-50 text-emerald-800 font-bold' : isWrongPick ? 'border-rose-400 bg-rose-50 text-rose-700' : 'border-slate-100 text-secondaryText'
+                        }`}
                       >
-                        <span className="w-5 h-5 rounded-md bg-white border border-slate-200 text-xs font-bold flex items-center justify-center shrink-0">
-                          {['ক', 'খ', 'গ', 'ঘ'][optIdx] || optionLetters[optIdx]}
-                        </span>
-                        <div className="flex-1 leading-snug">
-                          {opt}
-                        </div>
-                        {isRightOption && (
-                          <span className="text-[10px] bg-emerald-600 text-white font-bold px-1.5 py-0.5 rounded shrink-0">
-                            সঠিক উত্তর
-                          </span>
-                        )}
-                        {isUserPick && !isCorrect && (
-                          <span className="text-[10px] bg-rose-600 text-white font-bold px-1.5 py-0.5 rounded shrink-0">
-                            আপনার ভুল নির্বাচন
-                          </span>
-                        )}
+                        <span className="shrink-0 w-6 h-6 rounded-full border flex items-center justify-center text-xs font-black">{OPTION_LABELS[oi]}</span>
+                        <span>{opt}</span>
                       </div>
                     );
                   })}
                 </div>
-
-                {/* Explanation */}
-                {q.explanation && (
-                  <div className="mt-4 p-3.5 bg-amber-50/80 border border-amber-200/80 rounded-xl text-xs space-y-1">
-                    <div className="flex items-center gap-1.5 font-bold text-amber-800">
-                      <BookOpen className="w-3.5 h-3.5" />
-                      <span>ব্যাখ্যা ও বিশ্লেষণ:</span>
-                    </div>
-                    <p className="text-amber-950 font-medium leading-relaxed pl-5">
-                      {q.explanation}
-                    </p>
+                {r.explanation && (
+                  <div className="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-100 text-sm text-amber-900 flex gap-2">
+                    <Lightbulb className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
+                    <span>{r.explanation}</span>
                   </div>
                 )}
               </div>
             );
           })}
+          {shown.length === 0 && <p className="text-center text-sm text-secondaryText py-6">এই তালিকায় কোনো প্রশ্ন নেই।</p>}
         </div>
-
       </div>
     </div>
   );
 };
+
+const Stat: React.FC<{ icon: React.ReactNode; label: string; value: string }> = ({ icon, label, value }) => (
+  <div className="p-4 space-y-1">
+    <div className="flex justify-center">{icon}</div>
+    <p className="text-lg font-black text-primaryText">{value}</p>
+    <p className="text-[11px] text-secondaryText">{label}</p>
+  </div>
+);
+
+export default ExamResultPage;
