@@ -94,6 +94,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
     { name: 'কমিউনিটি', path: '/community' },
     { name: 'AI টিউটর', path: '/ai-tutor' },
     { name: 'ড্যাশবোর্ড', path: '/dashboard' },
+    { name: t('nav_about'), path: '/about' },
   ];
 
   const handleLinkClick = () => {
