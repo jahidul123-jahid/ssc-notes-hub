@@ -21,10 +21,10 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
     setLoading(true);
 
     const reasonTitles = {
-      wrong_notes: 'ভুল বা বিভ্রান্তিকর নোট',
-      inappropriate: 'অনুপযুক্ত বিষয়বস্তু',
-      copyright: 'কপিরাইট বা অনুমতিহীন উপাদান',
-      other: 'অন্যান্য সমস্যা'
+      wrong_notes: 'Wrong or misleading notes',
+      inappropriate: 'Inappropriate content',
+      copyright: 'Copyright or unauthorized material',
+      other: 'Other problem'
     };
 
     try {
@@ -55,7 +55,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
         <div className="flex items-center justify-between pb-3 border-b border-cardBorder">
           <div className="flex items-center gap-2.5 text-rose-600 font-bold text-base">
             <Flag className="w-5 h-5" />
-            <span>নোট রিপোর্ট করুন</span>
+            <span>Report Note</span>
           </div>
           <button
             onClick={onClose}
@@ -70,16 +70,16 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
             <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-7 h-7" />
             </div>
-            <h4 className="text-lg font-bold text-primaryText">রিপোর্ট গৃহীত হয়েছে</h4>
+            <h4 className="text-lg font-bold text-primaryText">Report received</h4>
             <p className="text-xs text-secondaryText leading-relaxed">
-              সচেতনতার সাথে রিপোর্ট করার জন্য ধন্যবাদ। অ্যাডমিন দ্রুত বিষয়টি যাচাই করে ব্যবস্থা গ্রহণ করবেন।
+              Thanks for reporting. The admin will review it and take action soon.
             </p>
             <div className="pt-2">
               <button
                 onClick={onClose}
                 className="bg-brand-600 text-white font-semibold px-5 py-2 rounded-xl text-sm"
               >
-                ঠিক আছে
+                OK
               </button>
             </div>
           </div>
@@ -87,13 +87,13 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
           <form onSubmit={handleSubmit} className="pt-4 space-y-4">
             <div>
               <span className="text-xs font-semibold text-secondaryText block mb-1">
-                রিপোর্টের বিষয়: <strong className="text-primaryText">{note.title}</strong>
+                Reporting: <strong className="text-primaryText">{note.title}</strong>
               </span>
             </div>
 
             <div className="space-y-2">
               <label className="block text-xs font-semibold text-primaryText">
-                রিপোর্টের কারণ নির্বাচন করুন *
+                Choose a reason *
               </label>
 
               <div className="space-y-2 text-sm">
@@ -105,7 +105,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
                     onChange={() => setReason('wrong_notes')}
                     className="text-brand-600 focus:ring-brand-500"
                   />
-                  <span>ভুল তথ্য বা বিভ্রান্তিকর নোট (Wrong notes)</span>
+                  <span>Wrong or misleading notes</span>
                 </label>
 
                 <label className="flex items-center gap-2.5 p-2.5 rounded-xl border border-cardBorder hover:bg-slate-50 cursor-pointer">
@@ -116,7 +116,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
                     onChange={() => setReason('inappropriate')}
                     className="text-brand-600 focus:ring-brand-500"
                   />
-                  <span>অনুপযুক্ত বিষয়বস্তু (Inappropriate content)</span>
+                  <span>Inappropriate content</span>
                 </label>
 
                 <label className="flex items-center gap-2.5 p-2.5 rounded-xl border border-cardBorder hover:bg-slate-50 cursor-pointer">
@@ -127,7 +127,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
                     onChange={() => setReason('copyright')}
                     className="text-brand-600 focus:ring-brand-500"
                   />
-                  <span>কপিরাইট সমস্যা (Copyright issue)</span>
+                  <span>Copyright issue</span>
                 </label>
 
                 <label className="flex items-center gap-2.5 p-2.5 rounded-xl border border-cardBorder hover:bg-slate-50 cursor-pointer">
@@ -138,20 +138,20 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
                     onChange={() => setReason('other')}
                     className="text-brand-600 focus:ring-brand-500"
                   />
-                  <span>অন্যান্য কারণ (Other)</span>
+                  <span>Other</span>
                 </label>
               </div>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-primaryText mb-1">
-                অতিরিক্ত বিবরণ (ঐচ্ছিক)
+                Extra details (optional)
               </label>
               <textarea
                 rows={3}
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
-                placeholder="সমস্যাটি সম্পর্কে বিস্তারিত লিখুন..."
+                placeholder="Describe the problem..."
                 className="w-full px-3 py-2 text-sm rounded-lg border border-cardBorder focus:outline-none focus:border-brand-500"
               />
             </div>
@@ -162,14 +162,14 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
                 onClick={onClose}
                 className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-sm font-semibold text-secondaryText hover:text-primaryText touch-manipulation active:scale-95 text-center"
               >
-                বাতিল
+                Cancel
               </button>
               <button
                 type="submit"
                 disabled={loading}
                 className="w-full sm:w-auto min-h-[44px] bg-rose-600 hover:bg-rose-700 text-white font-bold px-5 py-2 rounded-xl text-sm shadow-sm transition-all touch-manipulation active:scale-95 text-center"
               >
-                {loading ? 'প্রেরণ হচ্ছে...' : 'রিপোর্ট জমা দিন'}
+                {loading ? 'Sending...' : 'Submit Report'}
               </button>
             </div>
           </form>

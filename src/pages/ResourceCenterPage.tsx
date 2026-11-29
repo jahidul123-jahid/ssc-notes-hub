@@ -128,9 +128,9 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       {/* Breadcrumb Navigation */}
       <nav className="flex items-center gap-1.5 text-xs sm:text-sm text-secondaryText font-medium">
-        <Link to="/" className="hover:text-brand-600 transition-colors">হোম</Link>
+        <Link to="/" className="hover:text-brand-600 transition-colors">Home</Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-primaryText font-semibold">স্টাডি রিসোর্স সেন্টার</span>
+        <span className="text-primaryText font-semibold">Study Resource Center</span>
       </nav>
 
       {/* Hero Banner */}
@@ -142,13 +142,13 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
         <div className="relative z-10 space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white border border-white/25 text-xs font-bold backdrop-blur-md">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>NCTB এসএসসি সমৃদ্ধ রিসোর্স ভান্ডার</span>
+            <span>NCTB SSC resource library</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black text-white leading-tight drop-shadow-xs">
-            এসএসসি স্টাডি রিসোর্স সেন্টার
+            SSC Study Resource Center
           </h1>
           <p className="text-white/90 text-xs sm:text-sm leading-relaxed font-medium">
-            সকল বোর্ডের বিগত বছরের প্রশ্ন, সৃজনশীল (CQ), বহুনির্বাচনী (MCQ), অধ্যায়ভিত্তিক শর্টকাট সাজেশন ও মডেল টেস্ট এক ক্লিকে ডাউনলোড করুন।
+            Previous years' board questions from every board, creative (CQ) and MCQ sheets, chapter-wise shortcut suggestions and model tests — download in one click.
           </p>
         </div>
 
@@ -158,7 +158,7 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-50 text-brand-700 px-6 py-3.5 rounded-xl font-black text-sm sm:text-base shadow-soft transition-all cursor-pointer active:scale-95 border border-white/40"
           >
             <Share2 className="w-5 h-5 text-brand-600" />
-            <span>আপনার রিসোর্স শেয়ার করুন</span>
+            <span>Share your resource</span>
           </button>
         </div>
       </div>
@@ -194,7 +194,7 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            placeholder="রিসোর্স বা বিষয় লিখে খুঁজুন..."
+            placeholder="Search resources or subjects..."
             className="w-full pl-9 pr-3 py-2.5 text-xs sm:text-sm bg-slate-50 border border-cardBorder rounded-xl focus:outline-none focus:border-brand-500"
           />
         </div>
@@ -206,7 +206,7 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
             onChange={e => setSelectedSubjectId(e.target.value)}
             className="w-full px-3 py-2.5 text-xs sm:text-sm bg-slate-50 border border-cardBorder rounded-xl focus:outline-none focus:border-brand-500 text-primaryText font-medium"
           >
-            <option value="all">সকল বিষয় (All Subjects)</option>
+            <option value="all">All Subjects</option>
             {subjects.map(s => (
               <option key={s.subjectId} value={s.subjectId}>
                 {s.name} ({s.englishName})
@@ -222,12 +222,12 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
             onChange={e => setSelectedBoardYear(e.target.value)}
             className="w-full px-3 py-2.5 text-xs sm:text-sm bg-slate-50 border border-cardBorder rounded-xl focus:outline-none focus:border-brand-500 text-primaryText font-medium"
           >
-            <option value="all">সকল সালের বোর্ড প্রশ্ন</option>
-            <option value="2025">২০২৫ সালের বোর্ড প্রশ্ন</option>
-            <option value="2024">২০২৪ সালের বোর্ড প্রশ্ন</option>
-            <option value="2023">২০২৩ সালের বোর্ড প্রশ্ন</option>
-            <option value="2022">২০২২ সালের বোর্ড প্রশ্ন</option>
-            <option value="2020">২০২০ সালের বোর্ড প্রশ্ন</option>
+            <option value="all">Board questions, all years</option>
+            <option value="2025">2025 board questions</option>
+            <option value="2024">2024 board questions</option>
+            <option value="2023">2023 board questions</option>
+            <option value="2022">2022 board questions</option>
+            <option value="2020">2020 board questions</option>
           </select>
         </div>
 
@@ -238,8 +238,8 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
             onChange={e => setSortBy(e.target.value as any)}
             className="w-full px-3 py-2.5 text-xs sm:text-sm bg-slate-50 border border-cardBorder rounded-xl focus:outline-none focus:border-brand-500 text-primaryText font-medium"
           >
-            <option value="newest">নতুন সংযোজিত (Newest First)</option>
-            <option value="popular">জনপ্রিয় / সর্বাধিক ডাউনলোড (Popular)</option>
+            <option value="newest">Newest first</option>
+            <option value="popular">Most downloaded</option>
           </select>
         </div>
       </div>
@@ -247,7 +247,7 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
       {/* Results Count & Current Filter Badge */}
       <div className="flex items-center justify-between text-xs sm:text-sm font-semibold text-secondaryText px-1">
         <span>
-          মোট <strong className="text-brand-600 font-bold">{filteredResources.length}</strong> টি রিসোর্স পাওয়া গেছে
+          Found <strong className="text-brand-600 font-bold">{filteredResources.length}</strong> resources
         </span>
         {(selectedCategory !== 'all' || selectedSubjectId !== 'all' || searchQuery) && (
           <button
@@ -259,7 +259,7 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
             }}
             className="text-xs text-brand-600 hover:underline cursor-pointer"
           >
-            ফিল্টার রিসেট করুন
+            Reset filters
           </button>
         )}
       </div>
@@ -286,9 +286,9 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
       ) : (
         <div className="bg-white rounded-2xl border border-cardBorder p-12 text-center space-y-3">
           <BookOpen className="w-12 h-12 text-slate-300 mx-auto" />
-          <h3 className="text-lg font-bold text-primaryText">কোনো রিসোর্স পাওয়া যায়নি</h3>
+          <h3 className="text-lg font-bold text-primaryText">No resources found</h3>
           <p className="text-xs sm:text-sm text-secondaryText max-w-md mx-auto">
-            আপনার নির্বাচিত ফিল্টার বা সার্চ শব্দের সাথে মিল রেখে কোনো রিসোর্স খুঁজে পাওয়া যায়নি। ফিল্টার রিসেট করে পুনরায় চেষ্টা করুন।
+            No resources match your filters or search. Reset the filters and try again.
           </p>
         </div>
       )}

@@ -43,9 +43,8 @@ class AIVoiceService {
   };
 
   constructor() {
-    this.cartesiaApiKey =
-      import.meta.env.VITE_CARTESIA_API_KEY ||
-      'sk_car_Vg41ARhoTAfwGhDo1PzgVH';
+    // SECURITY: no paid API key is bundled; the free browser voice (Web Speech API) is used.
+    this.cartesiaApiKey = '';
   }
 
   public subscribe(listener: StateListener): () => void {
@@ -71,7 +70,7 @@ class AIVoiceService {
   /**
    * Main entry to play text with AI Voice
    */
-  public async speak(text: string, title: string = 'অডিও পাঠ', subtitle?: string) {
+  public async speak(text: string, title: string = 'Audio reading', subtitle?: string) {
     this.stop();
 
     const cleanText = this.sanitizeText(text);
@@ -202,7 +201,7 @@ class AIVoiceService {
         ...this.state,
         status: 'error',
         engine: 'none',
-        errorMessage: 'আপনার ব্রাউজারে অডিও স্পিচ সমর্থন করে না।',
+        errorMessage: 'Your browser does not support speech audio.',
       };
       this.notify();
       return;
@@ -268,7 +267,7 @@ class AIVoiceService {
       if (timer) clearInterval(timer);
       if (e.error !== 'canceled') {
         this.state.status = 'error';
-        this.state.errorMessage = 'অডিও চালাতে সমস্যা হয়েছে।';
+        this.state.errorMessage = 'There was a problem playing the audio.';
         this.notify();
       }
     };

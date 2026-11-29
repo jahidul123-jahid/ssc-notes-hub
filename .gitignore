@@ -46,3 +46,6 @@ public/notes/
 test*
 
 
+
+# Local archive of duplicate/scratch files (not deployed)
+_archive/

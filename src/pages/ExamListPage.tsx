@@ -1,282 +1,170 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Award, 
-  Clock, 
-  HelpCircle, 
-  BookOpen, 
-  Filter, 
-  ChevronRight, 
-  Flame, 
-  AlertCircle,
-  Play,
-  RotateCcw
-} from 'lucide-react';
-import { Exam, ExamAttempt } from '../types';
-import { getExams, getExamAttempts } from '../services/examService';
+import { Clock, HelpCircle, PlayCircle, BarChart3, Trophy, Layers, CheckCircle2 } from 'lucide-react';
+import { examService, ExamMeta, toBn } from '../services/examService';
+import { INITIAL_SUBJECTS } from '../data/initialData';
+import { ExamAttempt } from '../types';
+
+const SELECTED_SUBJECT_KEY = 'ssc_exam_selected_subject';
 
 export const ExamListPage: React.FC = () => {
-  const [exams, setExams] = useState<Exam[]>([]);
+  const [catalog, setCatalog] = useState<ExamMeta[]>([]);
   const [attempts, setAttempts] = useState<ExamAttempt[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedSubject, setSelectedSubject] = useState<string>('all');
-  const [selectedType, setSelectedType] = useState<string>('all');
+  const [subjectId, setSubjectId] = useState<string>(() => {
+    try {
+      return localStorage.getItem(SELECTED_SUBJECT_KEY) || '';
+    } catch {
+      return '';
+    }
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const load = async () => {
-      try {
-        const [fetchedExams, fetchedAttempts] = await Promise.all([
-          getExams(),
-          getExamAttempts()
-        ]);
-        setExams(fetchedExams);
-        setAttempts(fetchedAttempts);
-      } catch (err) {
-        console.error('Failed to load exams', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
+    examService.getCatalog().then(c => {
+      setCatalog(c);
+      setLoading(false);
+    });
+    setAttempts(examService.getStudentAttempts());
   }, []);
 
-  const subjects = ['all', ...Array.from(new Set(exams.map(e => e.subject || e.subjectId)))];
+  const subjects = useMemo(() => {
+    const ids = new Set(catalog.map(m => m.subjectId));
+    return INITIAL_SUBJECTS.filter(s => ids.has(s.subjectId)).map(s => ({
+      ...s,
+      chapterExams: catalog.filter(m => m.subjectId === s.subjectId && m.kind === 'chapter').length,
+      questions: catalog.filter(m => m.subjectId === s.subjectId && m.kind === 'chapter').reduce((n, m) => n + m.questionCount, 0)
+    }));
+  }, [catalog]);
 
-  const filteredExams = exams.filter(e => {
-    const subj = e.subject || e.subjectId;
-    const examType = e.type || e.examType;
-    const matchesSubject = selectedSubject === 'all' || subj === selectedSubject;
-    const matchesType = selectedType === 'all' || examType === selectedType;
-    return matchesSubject && matchesType;
-  });
+  const activeSubject = subjects.find(s => s.subjectId === subjectId) || subjects[0];
 
-  const getAttemptForExam = (examId: string) => {
-    return attempts
-      .filter(a => a.examId === examId)
-      .sort((a, b) => new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime())[0];
+  const pick = (id: string) => {
+    setSubjectId(id);
+    try {
+      localStorage.setItem(SELECTED_SUBJECT_KEY, id);
+    } catch {
+      // ignore
+    }
   };
 
+  const best = (examId: string) => {
+    const list = attempts.filter(a => a.examId === examId);
+    if (!list.length) return null;
+    return list.reduce((b, a) => (a.score > b.score ? a : b));
+  };
+
+  const exams = activeSubject ? catalog.filter(m => m.subjectId === activeSubject.subjectId) : [];
+  const model = exams.find(m => m.kind === 'model');
+  const chapterExams = exams.filter(m => m.kind === 'chapter').sort((a, b) => (a.chapterNumber || 0) - (b.chapterNumber || 0));
+
+  const totalAttempts = attempts.length;
+  const avg = totalAttempts ? Math.round(attempts.reduce((s, a) => s + a.percentage, 0) / totalAttempts) : 0;
+
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto space-y-8">
-        
-        {/* Hero Banner */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent rounded-3xl p-6 sm:p-10 text-white shadow-soft border border-white/20 backdrop-blur-md">
-          {/* Ambient blur lighting */}
-          <div className="absolute -top-12 -left-12 w-48 h-48 bg-white/20 rounded-full blur-2xl pointer-events-none" />
-          <div className="absolute -bottom-12 -right-12 w-56 h-56 bg-brand-400/30 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold uppercase tracking-wider mb-4 border border-white/25">
-              <Flame className="w-4 h-4 text-amber-300 animate-pulse" />
-              SSC লাইভ এক্সাম প্ল্যাটফর্ম
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight mb-3">
-              অনলাইন পরীক্ষা ও সেলফ এসেসমেন্ট
-            </h1>
-            <p className="text-white/90 text-sm sm:text-base leading-relaxed">
-              অধ্যায়ভিত্তিক MCQ, পূর্ণাঙ্গ মডেল টেস্ট এবং বিষয়ভিত্তিক প্রশ্নপত্রের মাধ্যমে তোমার প্রস্তুতিকে আরও নির্ভুল ও আত্মবিশ্বাসী করে তোলো।
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium">
-              <div className="flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-xl backdrop-blur-md border border-white/25">
-                <Clock className="w-4 h-4 text-amber-300" />
-                রিয়েল-টাইম টাইমার
-              </div>
-              <div className="flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-xl backdrop-blur-md border border-white/25">
-                <AlertCircle className="w-4 h-4 text-rose-300" />
-                নেগেটিভ মার্কিং সাপোর্ট
-              </div>
-              <div className="flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-xl backdrop-blur-md border border-white/25">
-                <Award className="w-4 h-4 text-emerald-300" />
-                তাৎক্ষণিক ফলাফল ও ব্যাখ্যা
-              </div>
-            </div>
-          </div>
-
-          <div className="absolute -right-8 -bottom-10 opacity-15 pointer-events-none">
-            <Award className="w-72 h-72 text-white" />
+    <div className="min-h-screen bg-slate-50 py-6 px-4 sm:px-6">
+      <div className="max-w-5xl mx-auto space-y-6">
+        {/* Header */}
+        <div className="bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent rounded-3xl p-6 sm:p-8 text-white shadow-soft">
+          <h1 className="text-2xl sm:text-3xl font-black">Chapter-wise MCQ Exams</h1>
+          <p className="text-sm text-white/90 mt-1">Pick a subject → pick a chapter → take the exam. Each wrong answer costs 0.25 marks.</p>
+          <div className="grid grid-cols-3 gap-3 mt-5 max-w-md">
+            <HeaderStat icon={<Layers className="w-4 h-4" />} label="Total exams" value={toBn(catalog.length)} />
+            <HeaderStat icon={<CheckCircle2 className="w-4 h-4" />} label="You took" value={toBn(totalAttempts)} />
+            <HeaderStat icon={<BarChart3 className="w-4 h-4" />} label="Average" value={`${toBn(avg)}%`} />
           </div>
         </div>
 
-        {/* Filters and Navigation */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/70">
-          <div className="flex items-center gap-2 text-slate-700 font-semibold">
-            <Filter className="w-5 h-5 text-emerald-600" />
-            <span>ফিল্টার করুন:</span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* Subject Filter */}
-            <select
-              value={selectedSubject}
-              onChange={(e) => setSelectedSubject(e.target.value)}
-              className="px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            >
-              <option value="all">সকল বিষয়</option>
-              {subjects.filter(s => s !== 'all').map(subj => (
-                <option key={subj} value={subj}>{subj}</option>
-              ))}
-            </select>
-
-            {/* Exam Type Filter */}
-            <div className="flex bg-slate-100 p-1 rounded-xl">
-              <button
-                onClick={() => setSelectedType('all')}
-                className={`px-3 py-1.5 text-xs sm:text-sm rounded-lg font-medium transition-all ${
-                  selectedType === 'all' 
-                    ? 'bg-white text-emerald-700 shadow-sm' 
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                সব
-              </button>
-              <button
-                onClick={() => setSelectedType('chapter')}
-                className={`px-3 py-1.5 text-xs sm:text-sm rounded-lg font-medium transition-all ${
-                  selectedType === 'chapter' 
-                    ? 'bg-white text-emerald-700 shadow-sm' 
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                অধ্যায়ভিত্তিক
-              </button>
-              <button
-                onClick={() => setSelectedType('model_test')}
-                className={`px-3 py-1.5 text-xs sm:text-sm rounded-lg font-medium transition-all ${
-                  selectedType === 'model_test' 
-                    ? 'bg-white text-emerald-700 shadow-sm' 
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                মডেল টেস্ট
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Exam Cards Grid */}
         {loading ? (
-          <div className="flex justify-center items-center py-20">
-            <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+          <div className="flex justify-center py-16">
+            <div className="w-10 h-10 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin" />
           </div>
-        ) : filteredExams.length === 0 ? (
-          <div className="bg-white rounded-3xl p-12 text-center border border-slate-200/80 shadow-sm">
-            <BookOpen className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-slate-800">কোনো পরীক্ষা পাওয়া যায়নি</h3>
-            <p className="text-sm text-slate-500 mt-1">অনুগ্রহ করে অন্য কোনো বিষয় বা ফিল্টার নির্বাচন করুন।</p>
-          </div>
+        ) : subjects.length === 0 ? (
+          <p className="text-center text-secondaryText py-12">No exams have been added yet.</p>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredExams.map((exam) => {
-              const examKey = exam.id || exam.examId;
-              const lastAttempt = getAttemptForExam(examKey);
+          <>
+            {/* Subject chips */}
+            <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+              {subjects.map(s => {
+                const active = activeSubject?.subjectId === s.subjectId;
+                return (
+                  <button
+                    key={s.subjectId}
+                    type="button"
+                    onClick={() => pick(s.subjectId)}
+                    className={`shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold border transition-all cursor-pointer ${
+                      active ? 'bg-primaryText text-white border-primaryText shadow-soft' : 'bg-white text-primaryText border-cardBorder hover:border-brand-300'
+                    }`}
+                  >
+                    {s.englishName || s.name}
+                    <span className={`ml-2 text-[11px] font-semibold ${active ? 'text-white/70' : 'text-secondaryText'}`}>{toBn(s.chapterExams)} chapters</span>
+                  </button>
+                );
+              })}
+            </div>
 
-              return (
-                <div 
-                  key={examKey}
-                  className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="inline-block px-2.5 py-1 bg-emerald-50 text-emerald-700 font-semibold text-xs rounded-lg border border-emerald-100">
-                        {exam.subject}
-                      </span>
-                      <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${
-                        exam.difficulty === 'easy' ? 'bg-blue-50 text-blue-700' :
-                        exam.difficulty === 'hard' ? 'bg-rose-50 text-rose-700' :
-                        'bg-amber-50 text-amber-700'
-                      }`}>
-                        {exam.difficulty === 'easy' ? 'সহজ' : exam.difficulty === 'hard' ? 'কঠিন' : 'মাঝারি'}
-                      </span>
-                    </div>
-
-                    <h3 className="font-bold text-slate-900 text-lg group-hover:text-emerald-700 transition-colors line-clamp-2">
-                      {exam.title}
-                    </h3>
-
-                    {exam.chapter && (
-                      <p className="text-xs text-slate-500 flex items-center gap-1 font-medium">
-                        <BookOpen className="w-3.5 h-3.5 text-slate-400" />
-                        {exam.chapter}
-                      </p>
-                    )}
-
-                    <p className="text-xs text-slate-600 line-clamp-2">
-                      {exam.description || 'বোর্ড স্ট্যান্ডার্ড অনুযায়ী প্রণীত MCQ পরীক্ষা।'}
-                    </p>
-
-                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
-                      <div className="flex items-center gap-1.5">
-                        <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
-                        <span>{exam.totalQuestions} টি প্রশ্ন</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-slate-400" />
-                        <span>{exam.durationMinutes} মিনিট</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <Award className="w-3.5 h-3.5 text-slate-400" />
-                        <span>পূর্ণমান: {exam.totalMarks}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                        <span>ভুল: -{exam.negativeMarking}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Previous Result / Action Button */}
-                  <div className="pt-5 mt-4 border-t border-slate-100 space-y-3">
-                    {lastAttempt && (
-                      <div className="flex items-center justify-between text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/60">
-                        <span className="text-slate-600 font-medium">পূর্ববর্তী স্কোর:</span>
-                        <span className={`font-bold ${
-                          lastAttempt.passed ? 'text-emerald-600' : 'text-rose-600'
-                        }`}>
-                          {lastAttempt.score} / {lastAttempt.totalMarks} ({Math.round(lastAttempt.percentage)}%)
-                        </span>
-                      </div>
-                    )}
-
-                    <div className="flex items-center gap-2">
-                      <Link
-                        to={`/exams/${examKey}`}
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.98] transition-all shadow-sm"
-                      >
-                        {lastAttempt ? (
-                          <>
-                            <RotateCcw className="w-4 h-4" />
-                            পুনরায় পরীক্ষা দিন
-                          </>
-                        ) : (
-                          <>
-                            <Play className="w-4 h-4 fill-white" />
-                            পরীক্ষা শুরু করুন
-                          </>
-                        )}
-                      </Link>
-
-                      {lastAttempt && (
-                        <Link
-                          to={`/exams/${examKey}/result?attemptId=${lastAttempt.id || lastAttempt.attemptId}`}
-                          className="px-3 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold flex items-center gap-1"
-                          title="ফলাফল ও সমাধান দেখুন"
-                        >
-                          সমাধান
-                          <ChevronRight className="w-3.5 h-3.5" />
-                        </Link>
-                      )}
-                    </div>
-                  </div>
+            {/* Model test */}
+            {model && (
+              <div className="bg-white rounded-3xl border-2 border-amber-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                <div>
+                  <span className="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-1">Model Test</span>
+                  <h2 className="text-lg font-black text-primaryText">{activeSubject?.englishName || activeSubject?.name} — Full Book</h2>
+                  <p className="text-xs text-secondaryText mt-0.5">
+                    {toBn(model.questionCount)} random questions from all chapters • {toBn(model.durationMinutes)} min • chapter-wise weakness report at the end
+                  </p>
+                  {best(model.examId) && (
+                    <p className="text-xs font-bold text-emerald-700 mt-1">Best: {toBn(best(model.examId)!.score)}/{toBn(best(model.examId)!.totalMarks)}</p>
+                  )}
                 </div>
-              );
-            })}
-          </div>
-        )}
+                <Link to={`/exams/${model.examId}`} className="shrink-0 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-black px-5 py-3 rounded-2xl">
+                  <PlayCircle className="w-5 h-5" /> Start
+                </Link>
+              </div>
+            )}
 
+            {/* Chapter list */}
+            <div className="bg-white rounded-3xl border border-cardBorder divide-y divide-cardBorder overflow-hidden shadow-sm">
+              {chapterExams.map(m => {
+                const b = best(m.examId);
+                return (
+                  <div key={m.examId} className="p-4 sm:p-5 flex items-center gap-4">
+                    <span className="shrink-0 w-10 h-10 rounded-2xl bg-brand-50 text-brand-700 font-black flex items-center justify-center">
+                      {toBn(m.chapterNumber || 0)}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-bold text-primaryText text-sm sm:text-base leading-snug">{m.chapterName}</p>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-secondaryText mt-1">
+                        <span className="inline-flex items-center gap-1"><HelpCircle className="w-3 h-3" />{toBn(m.questionCount)} questions</span>
+                        <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3" />{toBn(m.durationMinutes)} min</span>
+                        {b && (
+                          <Link to={`/exams/${m.examId}/result?attemptId=${encodeURIComponent(b.attemptId)}`} className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:underline">
+                            <Trophy className="w-3 h-3" /> Best {toBn(b.score)}/{toBn(b.totalMarks)}
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                    <Link
+                      to={`/exams/${m.examId}`}
+                      className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold ${b ? 'bg-slate-100 text-primaryText' : 'bg-brand-600 text-white'}`}
+                    >
+                      <PlayCircle className="w-4 h-4" /> {b ? 'Retake' : 'Start'}
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
 };
+
+const HeaderStat: React.FC<{ icon: React.ReactNode; label: string; value: string }> = ({ icon, label, value }) => (
+  <div className="bg-white/15 rounded-2xl px-3 py-2.5 border border-white/20">
+    <div className="flex items-center gap-1 text-[11px] text-white/80">{icon}{label}</div>
+    <p className="text-lg font-black">{value}</p>
+  </div>
+);
+
+export default ExamListPage;

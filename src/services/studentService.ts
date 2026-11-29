@@ -181,12 +181,11 @@ export const studentService = {
     try {
       const supabase = getSupabaseClient();
       if (supabase) {
-        await supabase.from('students').upsert({
-          student_id: profile.studentId,
-          name: profile.name,
-          device_id: this.getDeviceId(),
-          updated_at: new Date().toISOString()
-        }, { onConflict: 'student_id' });
+        await supabase.rpc('register_student', {
+          p_student_id: profile.studentId,
+          p_name: profile.name,
+          p_device_id: this.getDeviceId()
+        });
       }
     } catch (err) {
       // Supabase table might not exist yet; gracefully handled

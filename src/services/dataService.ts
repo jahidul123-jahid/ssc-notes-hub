@@ -3,7 +3,6 @@ import { INITIAL_SUBJECTS, INITIAL_CHAPTERS, INITIAL_NOTES } from '../data/initi
 import { db, storage, isFirebaseConfigured } from '../firebase/config';
 import { getSupabaseClient } from '../supabase/config';
 import { cloudflareService, isCloudflareConfigured } from './cloudflareService';
-import { telegramService } from './telegramService';
 import { googleSheetService } from './googleSheetService';
 import { convertImageToPdf, convertImagesToPdf } from '../utils/pdfConverter';
 import { dataEvents } from './dataEvents';
@@ -23,7 +22,7 @@ import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
 const STORAGE_KEYS = {
   SUBJECTS: 'ssc_hub_subjects_nctb_2027_v3',
   CHAPTERS: 'ssc_hub_chapters_nctb_2027_v3',
-  NOTES: 'ssc_hub_notes_nctb_2027_v5',
+  NOTES: 'ssc_hub_notes_nctb_2027_v6',
   REPORTS: 'ssc_hub_reports_nctb_2027_v2'
 };
 
@@ -155,7 +154,7 @@ async function uploadToSupabaseStorage(
     }
   }
 
-  throw lastError || new Error('ক্লাউড স্টোরেজে ফাইল আপলোড করা যায়নি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন।');
+  throw lastError || new Error('Could not upload the file to cloud storage. Please check your internet connection.');
 }
 
 // ================= SUBJECT & CHAPTER INTEGRITY HELPERS =================
@@ -388,24 +387,8 @@ export const dataService = {
         const { data, error } = await sbQuery.order('created_at', { ascending: false });
         if (!error && data) {
           list = data.map((row: any) => {
-            let title = row.title;
+            const title = (row.title || '').trim();
             const rowSub = normalizeSubjectId(row.subject_id);
-            // Rename previously uploaded physics & chemistry notes to have 'হ্যান্ড মেকিং' if they don't have it
-            if (
-              rowSub === 'physics' &&
-              !title.includes('সফট কপি') &&
-              !title.includes('হ্যান্ড মেকিং')
-            ) {
-              title = `${title} - হ্যান্ড মেকিং`;
-            }
-            if (
-              rowSub === 'chemistry' &&
-              !title.includes('সফট কপি') &&
-              !title.includes('হ্যান্ড মেকিং') &&
-              !title.includes('হ্যান্ডনোট')
-            ) {
-              title = `${title} - হ্যান্ড মেকিং`;
-            }
             return {
               noteId: row.note_id,
               subjectId: rowSub,
@@ -442,25 +425,6 @@ export const dataService = {
               list.push({ ...initNote, subjectId: initSub });
               existingIds.add(initNote.noteId);
             }
-          }
-
-          // Also include any locally created pending notes so Admin can see them immediately on this device
-          try {
-            const local = localStorage.getItem(STORAGE_KEYS.NOTES);
-            if (local) {
-              const localNotes: Note[] = JSON.parse(local);
-              for (const ln of localNotes) {
-                const lnSub = normalizeSubjectId(ln.subjectId);
-                if (normSubjectId && lnSub !== normSubjectId) continue;
-                if (chapterId && ln.chapterId !== chapterId) continue;
-                if (ln.status === 'pending' && !existingIds.has(ln.noteId)) {
-                  list.push({ ...ln, subjectId: lnSub });
-                  existingIds.add(ln.noteId);
-                }
-              }
-            }
-          } catch {
-            // ignore
           }
         }
       } catch (err) {
@@ -557,7 +521,7 @@ export const dataService = {
 
     if (Array.isArray(file)) {
       if (file.length === 0) {
-        throw new Error('কোনো ফাইল নির্বাচন করা হয়নি।');
+        throw new Error('No file was selected.');
       }
       if (file.length === 1 && !file[0].type.startsWith('image/')) {
         actualFile = file[0];
@@ -581,14 +545,14 @@ export const dataService = {
           actualPageCount = 1;
         } catch (err: any) {
           console.warn("Image to PDF conversion warning:", err);
-          throw new Error(err?.message || 'ছবি থেকে PDF তৈরিতে সমস্যা হয়েছে।');
+          throw new Error(err?.message || 'Could not create a PDF from the photos.');
         }
       }
     }
 
     // Strict validation for 50MB limit
     if (actualFile.size > MAX_FILE_SIZE) {
-      throw new Error(`ফাইলের সাইজ ${(actualFile.size / (1024 * 1024)).toFixed(1)} MB, যা সর্বোচ্চ অনুমোদিত সীমা (৫০ MB)-এর বেশি। ৫০ MB-এর কম সাইজের ফাইল নির্বাচন করুন।`);
+      throw new Error(`The file is ${(actualFile.size / (1024 * 1024)).toFixed(1)} MB, which is over the 50 MB limit. Please choose a smaller file.`);
     }
 
     const calculatedSize = `${(actualFile.size / (1024 * 1024)).toFixed(1)} MB`;
@@ -632,7 +596,7 @@ export const dataService = {
         );
       } catch (err: any) {
         console.error("Supabase storage upload failed:", err);
-        throw new Error(err?.message || 'ক্লাউড সার্ভারে ফাইল আপলোড করা যায়নি। আপনার ইন্টারনেট সংযোগ চেক করুন।');
+        throw new Error(err?.message || 'Could not upload the file to the cloud server. Please check your internet connection.');
       }
     }
 
@@ -761,10 +725,7 @@ export const dataService = {
       console.warn("LocalStorage caching skipped (quota limit):", localErr);
     }
 
-    // Send instant Telegram notification to Jahidul
-    telegramService.notifyNoteUpload(newNote).catch((err) => {
-      console.warn("Telegram note upload notification failed:", err);
-    });
+    // Telegram upload alert is sent by the database trigger (no token in the browser)
 
     // Send note upload details automatically to Google Sheet
     googleSheetService.appendNoteRow(newNote).catch((err) => {
@@ -900,10 +861,8 @@ export const dataService = {
     const supabase = getSupabaseClient();
     if (supabase) {
       try {
-        const { data } = await supabase.from('notes').select('download_count').eq('note_id', noteId).single();
-        if (data) {
-          await supabase.from('notes').update({ download_count: (data.download_count || 0) + 1 }).eq('note_id', noteId);
-        }
+        const { data, error } = await supabase.rpc('increment_note_download', { p_note_id: noteId });
+        if (!error && typeof data === 'number' && data > 0) return data;
       } catch (err) {
         console.warn("Supabase incrementDownload error:", err);
       }
@@ -962,10 +921,24 @@ export const dataService = {
     reports.unshift(report);
     localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(reports));
 
-    // Send instant Telegram report alert to Jahidul
-    telegramService.notifyReport(report).catch((err) => {
-      console.warn("Telegram report notification failed:", err);
-    });
+    // Central storage so the owner sees reports from every device (Telegram alert is sent by the DB)
+    const sbReport = getSupabaseClient();
+    if (sbReport) {
+      try {
+        await sbReport.from('note_reports').insert({
+          report_id: report.reportId,
+          note_id: report.noteId,
+          note_title: report.noteTitle,
+          reason: report.reason,
+          reason_text: report.reasonText,
+          details: report.details || null,
+          status: 'pending',
+          reported_at: report.reportedAt
+        });
+      } catch (err) {
+        console.warn('Supabase report insert failed:', err);
+      }
+    }
 
     dataEvents.emit({ type: 'reports', action: 'create', id: report.reportId, data: report });
 
@@ -973,6 +946,26 @@ export const dataService = {
   },
 
   async getReports(): Promise<Report[]> {
+    const sb = getSupabaseClient();
+    if (sb) {
+      try {
+        const { data, error } = await sb.from('note_reports').select('*').order('reported_at', { ascending: false });
+        if (!error && data) {
+          return data.map((r: any) => ({
+            reportId: r.report_id,
+            noteId: r.note_id,
+            noteTitle: r.note_title,
+            reason: r.reason,
+            reasonText: r.reason_text,
+            details: r.details || undefined,
+            reportedAt: r.reported_at,
+            status: r.status
+          }));
+        }
+      } catch (err) {
+        console.warn('Supabase getReports fallback:', err);
+      }
+    }
     if (isCloudflareConfigured()) {
       try {
         const cfReports = await cloudflareService.getReports();
@@ -1012,7 +1005,16 @@ export const dataService = {
         console.error("Firestore resolveReport error:", e);
       }
     }
-    const reports = await this.getReports();
+    const sbResolve = getSupabaseClient();
+    if (sbResolve) {
+      try {
+        await sbResolve.from('note_reports').update({ status }).eq('report_id', reportId);
+      } catch (err) {
+        console.warn('Supabase resolveReport error:', err);
+      }
+    }
+    const localRaw = localStorage.getItem(STORAGE_KEYS.REPORTS);
+    const reports: Report[] = localRaw ? JSON.parse(localRaw) : [];
     const idx = reports.findIndex(r => r.reportId === reportId);
     if (idx !== -1) {
       reports[idx].status = status;

@@ -24,12 +24,12 @@ export const StudentNameModal: React.FC<StudentNameModalProps> = ({
     const trimmed = name.trim();
 
     if (!trimmed) {
-      setError('অনুগ্রহ করে আপনার নাম লিখুন');
+      setError('Please enter your name');
       return;
     }
 
     if (trimmed.length < 2) {
-      setError('নাম কমপক্ষে ২ অক্ষরের হতে হবে');
+      setError('Name must be at least 2 characters');
       return;
     }
 
@@ -40,7 +40,7 @@ export const StudentNameModal: React.FC<StudentNameModalProps> = ({
       await studentService.registerStudentName(trimmed);
       onSuccess(trimmed);
     } catch (err: any) {
-      setError(err?.message || 'নাম সংরক্ষণ করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+      setError(err?.message || 'Could not save your name. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -65,7 +65,7 @@ export const StudentNameModal: React.FC<StudentNameModalProps> = ({
             Enter Your Name
           </h3>
           <p className="text-xs text-secondaryText mt-1">
-            লিডারবোর্ড ও পরীক্ষার ফলাফলের জন্য আপনার নাম একবারই প্রয়োজন।
+            Your name is needed only once, for the leaderboard and exam results.
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export const StudentNameModal: React.FC<StudentNameModalProps> = ({
 
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-              আপনার নাম
+              Your name
             </label>
             <input
               type="text"
@@ -102,7 +102,7 @@ export const StudentNameModal: React.FC<StudentNameModalProps> = ({
                 onClick={onCancel}
                 className="flex-1 py-3 px-4 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 transition-colors"
               >
-                বাতিল
+                Cancel
               </button>
             )}
             <button
@@ -110,7 +110,7 @@ export const StudentNameModal: React.FC<StudentNameModalProps> = ({
               disabled={loading}
               className="flex-1 py-3 px-4 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-500 to-violetAccent hover:from-brand-600 hover:to-indigo-600 shadow-soft hover:shadow-soft-hover transition-all active:scale-95 disabled:opacity-50"
             >
-              {loading ? 'সংরক্ষণ হচ্ছে...' : 'Continue to Exam'}
+              {loading ? 'Saving...' : 'Continue to Exam'}
             </button>
           </div>
         </form>

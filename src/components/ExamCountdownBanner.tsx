@@ -48,54 +48,54 @@ export const ExamCountdownBanner: React.FC = () => {
         <div className="space-y-1.5 max-w-lg">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-semibold border border-white/25 backdrop-blur-md">
             <Calendar className="w-3.5 h-3.5 text-white/90" />
-            SSC বোর্ড পরীক্ষা কাউন্টডাউন
+            SSC Board Exam Countdown
           </div>
           <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white drop-shadow-xs">
-            লক্ষ্য যখন জিপিএ-৫, প্রতিটি সেকেন্ড অমূল্য!
+            Aiming for GPA-5? Every second counts!
           </h3>
           <p className="text-xs text-white/90 font-medium">
-            নিয়মিত রিভিশন ও অধ্যায়ভিত্তিক মডেল টেস্টই তোমাকে পৌঁছে দেবে তোমার কাঙ্ক্ষিত ফলাফলে।
+            Regular revision and chapter-wise model tests will take you to the result you want.
           </p>
         </div>
 
         {/* Right Countdown Blocks with subtle blur matching Explore Subjects button */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="grid grid-cols-4 gap-2 w-full md:w-auto md:flex md:items-center md:gap-3 shrink-0">
           {/* Days */}
-          <div className="bg-white/15 backdrop-blur-md px-3.5 sm:px-4 py-2.5 rounded-2xl border border-white/25 text-center min-w-[62px] sm:min-w-[70px] shadow-sm hover:bg-white/20 transition-all">
+          <div className="bg-white/15 backdrop-blur-md px-1 md:px-4 py-2.5 rounded-2xl border border-white/25 text-center min-w-0 md:min-w-[70px] shadow-sm hover:bg-white/20 transition-all">
             <div className="text-xl sm:text-2xl font-black text-amber-300 font-mono">
               {timeLeft.days}
             </div>
-            <div className="text-[10px] text-white/80 font-semibold uppercase">দিন</div>
+            <div className="text-[10px] text-white/80 font-semibold uppercase">Days</div>
           </div>
 
-          <span className="text-lg font-bold text-white/60 select-none">:</span>
+          <span className="hidden md:inline text-lg font-bold text-white/60 select-none">:</span>
 
           {/* Hours */}
-          <div className="bg-white/15 backdrop-blur-md px-3.5 sm:px-4 py-2.5 rounded-2xl border border-white/25 text-center min-w-[62px] sm:min-w-[70px] shadow-sm hover:bg-white/20 transition-all">
+          <div className="bg-white/15 backdrop-blur-md px-1 md:px-4 py-2.5 rounded-2xl border border-white/25 text-center min-w-0 md:min-w-[70px] shadow-sm hover:bg-white/20 transition-all">
             <div className="text-xl sm:text-2xl font-black text-emerald-300 font-mono">
               {String(timeLeft.hours).padStart(2, '0')}
             </div>
-            <div className="text-[10px] text-white/80 font-semibold uppercase">ঘণ্টা</div>
+            <div className="text-[10px] text-white/80 font-semibold uppercase">Hours</div>
           </div>
 
-          <span className="text-lg font-bold text-white/60 select-none">:</span>
+          <span className="hidden md:inline text-lg font-bold text-white/60 select-none">:</span>
 
           {/* Minutes */}
-          <div className="bg-white/15 backdrop-blur-md px-3.5 sm:px-4 py-2.5 rounded-2xl border border-white/25 text-center min-w-[62px] sm:min-w-[70px] shadow-sm hover:bg-white/20 transition-all">
+          <div className="bg-white/15 backdrop-blur-md px-1 md:px-4 py-2.5 rounded-2xl border border-white/25 text-center min-w-0 md:min-w-[70px] shadow-sm hover:bg-white/20 transition-all">
             <div className="text-xl sm:text-2xl font-black text-cyan-200 font-mono">
               {String(timeLeft.minutes).padStart(2, '0')}
             </div>
-            <div className="text-[10px] text-white/80 font-semibold uppercase">মিনিট</div>
+            <div className="text-[10px] text-white/80 font-semibold uppercase">Minutes</div>
           </div>
 
-          <span className="text-lg font-bold text-white/60 select-none">:</span>
+          <span className="hidden md:inline text-lg font-bold text-white/60 select-none">:</span>
 
           {/* Seconds */}
-          <div className="bg-white/15 backdrop-blur-md px-3.5 sm:px-4 py-2.5 rounded-2xl border border-white/25 text-center min-w-[62px] sm:min-w-[70px] shadow-sm hover:bg-white/20 transition-all">
+          <div className="bg-white/15 backdrop-blur-md px-1 md:px-4 py-2.5 rounded-2xl border border-white/25 text-center min-w-0 md:min-w-[70px] shadow-sm hover:bg-white/20 transition-all">
             <div className="text-xl sm:text-2xl font-black text-rose-200 font-mono">
               {String(timeLeft.seconds).padStart(2, '0')}
             </div>
-            <div className="text-[10px] text-white/80 font-semibold uppercase">সেকেন্ড</div>
+            <div className="text-[10px] text-white/80 font-semibold uppercase">Seconds</div>
           </div>
         </div>
 

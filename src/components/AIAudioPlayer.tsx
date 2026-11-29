@@ -76,7 +76,7 @@ export const AIAudioPlayer: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-100/80 text-brand-700 uppercase tracking-wider">
                 <Sparkles className="w-2.5 h-2.5" />
-                {state.engine === 'google' ? 'Google বাংলা AI' : state.engine === 'cartesia' ? 'Cartesia AI' : 'বাংলা স্পিচ'}
+                {state.engine === 'google' ? 'Google Bangla AI' : state.engine === 'cartesia' ? 'Cartesia AI' : 'Bangla Speech'}
               </span>
               {state.subtitle && (
                 <span className="text-[11px] text-secondaryText truncate">
@@ -95,7 +95,7 @@ export const AIAudioPlayer: React.FC = () => {
               <button
                 onClick={pause}
                 className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center hover:bg-brand-700 transition-colors shadow-sm active:scale-95 touch-manipulation"
-                title="বিরতি দিন"
+                title="Pause"
                 aria-label="Pause audio"
               >
                 <Pause className="w-4 h-4 fill-current" />
@@ -105,7 +105,7 @@ export const AIAudioPlayer: React.FC = () => {
                 onClick={resume}
                 disabled={isLoading}
                 className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 active:scale-95 touch-manipulation"
-                title="চালিয়ে যান"
+                title="Resume"
                 aria-label="Resume audio"
               >
                 <Play className="w-4 h-4 fill-current ml-0.5" />
@@ -115,7 +115,7 @@ export const AIAudioPlayer: React.FC = () => {
             <button
               onClick={() => setIsExpanded(!isExpanded)}
               className="w-9 h-9 rounded-xl text-secondaryText hover:text-primaryText hover:bg-slate-100 flex items-center justify-center transition-colors touch-manipulation active:scale-95"
-              title={isExpanded ? 'ছোট করুন' : 'বিস্তারিত নিয়ন্ত্রণ'}
+              title={isExpanded ? 'Collapse' : 'More controls'}
               aria-label="Toggle player details"
             >
               {isExpanded ? (
@@ -128,7 +128,7 @@ export const AIAudioPlayer: React.FC = () => {
             <button
               onClick={stop}
               className="w-9 h-9 rounded-xl text-secondaryText hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors touch-manipulation active:scale-95"
-              title="বন্ধ করুন"
+              title="Close"
               aria-label="Stop audio"
             >
               <X className="w-4 h-4" />

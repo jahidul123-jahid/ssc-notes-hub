@@ -13,7 +13,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenUpload, onScrollToSubjects }) 
   const { t } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 bg-gradient-to-b from-brand-50/60 via-white to-white">
+    <section className="relative overflow-hidden pt-10 pb-6 sm:pt-16 sm:pb-24 bg-gradient-to-b from-brand-50/60 via-white to-white">
       {/* Decorative ambient background blur lights */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 pointer-events-none overflow-hidden">
         <div className="absolute -top-24 left-1/4 w-72 h-72 bg-brand-200/40 rounded-full blur-3xl" />

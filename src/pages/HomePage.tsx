@@ -69,7 +69,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="space-y-16 sm:space-y-20 pb-12">
+    <div className="space-y-10 sm:space-y-20 pb-12">
       {/* Hero Section */}
       <Hero
         onOpenUpload={() => onOpenUpload()}
@@ -129,17 +129,17 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="absolute -top-10 -right-10 w-36 h-36 bg-white/20 rounded-full blur-2xl pointer-events-none" />
 
             <div className="space-y-2 relative z-10">
-              <span className="text-xs bg-white/20 px-2.5 py-1 rounded-full font-bold backdrop-blur-md border border-white/25">24/7 লাইভ অ্যাসিস্ট্যান্ট</span>
-              <h3 className="text-xl font-black">SSC AI স্টাডি টিউটর</h3>
+              <span className="text-xs bg-white/20 px-2.5 py-1 rounded-full font-bold backdrop-blur-md border border-white/25">24/7 Live Assistant</span>
+              <h3 className="text-xl font-black">SSC AI Study Tutor</h3>
               <p className="text-xs text-white/90 leading-relaxed font-medium">
-                গণিত, বিজ্ঞান ও ইংরেজির যেকোনো কঠিন টপিক বা অংক বুঝতে তাৎক্ষণিক সহায়তা নাও এআই টিউটরের কাছে।
+                Get instant help from the AI tutor with any hard topic or problem in Math, Science or English.
               </p>
             </div>
             <Link
               to="/ai-tutor"
               className="w-full py-3 bg-white text-brand-700 hover:bg-brand-50 text-center rounded-xl font-bold text-xs shadow-md transition-all relative z-10"
             >
-              এআই টিউটরের সাথে কথা বলুন →
+              Chat with the AI tutor →
             </Link>
           </div>
         </div>

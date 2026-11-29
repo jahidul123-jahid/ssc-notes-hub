@@ -23,20 +23,22 @@ export const AIAssistantWidget: React.FC = () => {
     return () => window.removeEventListener('storage', checkExamState);
   }, [location.pathname, isOpen]);
 
-  // Strictly hide AI assistant during active exam
-  if (activeExam) {
-    return null;
-  }
+  // All hooks must run on every render (before any early return)
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'greet',
       sender: 'bot',
-      text: 'হ্যালো! কোনো প্রশ্ন বা জটিল অংক বুঝতে সমস্যা হলে আমাকে বলো!',
+      text: 'Hello! Ask me any question or tricky problem you are stuck on.',
       timestamp: new Date().toISOString()
     }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+
+  // Strictly hide AI assistant during active exam
+  if (activeExam) {
+    return null;
+  }
 
   const handleSend = async () => {
     if (!input.trim() || loading) return;
@@ -79,7 +81,7 @@ export const AIAssistantWidget: React.FC = () => {
           <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
             <Bot className="w-5 h-5 text-white group-hover:rotate-12 transition-transform" />
           </div>
-          <span className="text-xs sm:text-sm font-bold pr-1">AI টিউটর</span>
+          <span className="text-xs sm:text-sm font-bold pr-1">AI Tutor</span>
           <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-amber-400 rounded-full border-2 border-white animate-pulse" />
         </button>
       )}
@@ -95,8 +97,8 @@ export const AIAssistantWidget: React.FC = () => {
                 <Sparkles className="w-4 h-4 text-emerald-200" />
               </div>
               <div>
-                <h3 className="font-bold text-sm">SSC AI হেল্পার</h3>
-                <span className="text-[10px] text-emerald-200 font-medium">লাইভ স্টাডি অ্যাসিস্ট্যান্ট</span>
+                <h3 className="font-bold text-sm">SSC AI Helper</h3>
+                <span className="text-[10px] text-emerald-200 font-medium">Live study assistant</span>
               </div>
             </div>
             <button
@@ -126,7 +128,7 @@ export const AIAssistantWidget: React.FC = () => {
             {loading && (
               <div className="text-[11px] text-slate-400 p-2 italic flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                উত্তর খোঁজা হচ্ছে...
+                Finding an answer...
               </div>
             )}
           </div>
@@ -138,7 +140,7 @@ export const AIAssistantWidget: React.FC = () => {
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleSend()}
-              placeholder="প্রশ্ন লিখুন..."
+              placeholder="Type your question..."
               className="flex-1 text-xs px-3 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500"
             />
             <button

@@ -5,8 +5,8 @@ import { AppNotification } from '../types';
 const INITIAL_NOTIFICATIONS: AppNotification[] = [
   {
     id: 'notif_1',
-    title: 'নতুন বোর্ড প্রশ্ন ও সমাধান যোগ করা হয়েছে',
-    message: 'ঢাকা ও রাজশাহী বোর্ডের ২০২৩-২০২৪ সালের পদার্থবিজ্ঞান ও সাধারণ গণিত সৃজনশীল প্রশ্ন রিসোর্স সেন্টারে যুক্ত হয়েছে।',
+    title: 'New board questions and solutions added',
+    message: 'Dhaka and Rajshahi board 2023-2024 Physics and General Math creative questions are now in the Resource Center.',
     type: 'resource',
     read: false,
     createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
@@ -14,8 +14,8 @@ const INITIAL_NOTIFICATIONS: AppNotification[] = [
   },
   {
     id: 'notif_2',
-    title: 'পূর্ণাঙ্গ SSC মডেল টেস্ট লাইভ',
-    message: 'বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য পূর্ণাঙ্গ সিলেবাসের উপর ৫০ নম্বরের স্পেশাল মডেল টেস্ট এখন উন্মুক্ত।',
+    title: 'Full SSC model tests are live',
+    message: 'Full-book model tests for science students are now open in the Exams section.',
     type: 'exam',
     read: false,
     createdAt: new Date(Date.now() - 3600000 * 6).toISOString(),
@@ -23,8 +23,8 @@ const INITIAL_NOTIFICATIONS: AppNotification[] = [
   },
   {
     id: 'notif_3',
-    title: 'কমিউনিটি ফোরামে নতুন আলোচনা',
-    message: 'রসায়ন ৪র্থ অধ্যায় পর্যায় সারণি নিয়ে নতুন প্রশ্নোত্তর যুক্ত হয়েছে। সহপাঠীদের সাহায্য করো!',
+    title: 'New discussion in the community forum',
+    message: 'A new Q&A on Chemistry Chapter 4 (Periodic Table) was posted. Help your classmates!',
     type: 'community',
     read: true,
     createdAt: new Date(Date.now() - 3600000 * 24).toISOString(),
@@ -65,9 +65,9 @@ export const NotificationCenterModal: React.FC<NotificationModalProps> = ({ isOp
         <div className="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Bell className="w-4 h-4 text-emerald-400" />
-            <h3 className="font-bold text-sm">নোটিফিকেশন সেন্টার</h3>
+            <h3 className="font-bold text-sm">Notifications</h3>
             <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
-              {notifications.filter(n => !n.read).length} নতুন
+              {notifications.filter(n => !n.read).length} new
             </span>
           </div>
 
@@ -76,7 +76,7 @@ export const NotificationCenterModal: React.FC<NotificationModalProps> = ({ isOp
               onClick={markAllAsRead}
               className="text-[11px] text-slate-300 hover:text-white underline decoration-slate-600"
             >
-              সব পঠিত
+              Mark all read
             </button>
             <button
               onClick={onClose}
@@ -91,7 +91,7 @@ export const NotificationCenterModal: React.FC<NotificationModalProps> = ({ isOp
         <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
           {notifications.length === 0 ? (
             <div className="py-12 text-center text-slate-400 text-xs">
-              কোনো নোটিফিকেশন নেই।
+              No notifications.
             </div>
           ) : (
             notifications.map(n => {
@@ -120,7 +120,7 @@ export const NotificationCenterModal: React.FC<NotificationModalProps> = ({ isOp
                     </div>
                     <p className="text-[11px] text-slate-600 leading-relaxed">{n.message}</p>
                     <span className="text-[10px] text-slate-400 block pt-1">
-                      {new Date(n.createdAt).toLocaleDateString('bn-BD')}
+                      {new Date(n.createdAt).toLocaleDateString('en-GB')}
                     </span>
                   </div>
                 </div>

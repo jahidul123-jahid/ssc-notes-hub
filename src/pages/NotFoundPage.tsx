@@ -11,10 +11,10 @@ export const NotFoundPage: React.FC = () => {
         </div>
         <div className="space-y-1">
           <span className="text-4xl font-black text-brand-600">404</span>
-          <h2 className="text-xl font-bold text-primaryText">পৃষ্ঠাটি খুঁজে পাওয়া যায়নি</h2>
+          <h2 className="text-xl font-bold text-primaryText">Page not found</h2>
         </div>
         <p className="text-xs sm:text-sm text-secondaryText leading-relaxed">
-          আপনি যে পেজটি খুঁজছেন তা স্থানান্তরিত হয়েছে অথবা মুছে ফেলা হয়েছে।
+          The page you are looking for has been moved or deleted.
         </p>
         <div className="pt-2">
           <Link
@@ -22,7 +22,7 @@ export const NotFoundPage: React.FC = () => {
             className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-500 to-violetAccent text-white font-bold px-6 py-2.5 rounded-xl shadow-soft text-sm"
           >
             <Home className="w-4 h-4" />
-            <span>মূল পাতায় ফিরে যান</span>
+            <span>Back to home</span>
           </Link>
         </div>
       </div>

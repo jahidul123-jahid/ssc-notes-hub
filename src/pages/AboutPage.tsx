@@ -19,7 +19,7 @@ export const AboutPage: React.FC = () => {
               <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden border-4 border-brand-200 shadow-soft relative bg-gradient-to-tr from-brand-50 to-brand-100 group-hover:border-brand-500 transition-all duration-300">
                 <img
                   src="/assets/jahidul-profile.jpg?v=20261121"
-                  alt="জাহিদুল ইসলাম"
+                  alt="Jahidul Islam"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = '/assets/jahidul-profile.png';
@@ -27,7 +27,7 @@ export const AboutPage: React.FC = () => {
                 />
               </div>
               <div className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-600 to-violetAccent text-white font-bold text-xs px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
-                {isBn ? 'প্রতিষ্ঠাতা • SSC Note Box' : 'Founder • SSC Note Box'}
+                {'Founder • SSC Note Box'}
               </div>
             </div>
 
@@ -57,10 +57,10 @@ export const AboutPage: React.FC = () => {
           <div className="lg:col-span-7 space-y-5">
             <div>
               <h1 className="text-3xl sm:text-4xl font-black text-primaryText tracking-tight">
-                {isBn ? 'জাহিদুল ইসলাম' : 'Jahidul Islam'}
+                {'Jahidul Islam'}
               </h1>
               <p className="text-base sm:text-lg font-semibold text-brand-600 mt-1">
-                {isBn ? 'প্রতিষ্ঠাতা, এসএসসি নোট বক্স' : 'Founder, SSC Note Box'}
+                {'Founder, SSC Note Box'}
               </p>
             </div>
 
@@ -69,13 +69,13 @@ export const AboutPage: React.FC = () => {
               {isBn ? (
                 <>
                   <p>
-                    আমি জাহিদুল ইসলাম। ব্রাহ্মণবাড়িয়ার নবীনগর সরকারি পাইলট উচ্চ বিদ্যালয়ের দশম শ্রেণির বিজ্ঞান বিভাগের একজন শিক্ষার্থী।
+                    I am Jahidul Islam, a Class 10 science student at Nabinagar Government Pilot High School, Brahmanbaria.
                   </p>
                   <p>
-                    শিক্ষার্থীদের পড়াশোনা সহজ ও সুন্দর করতে তৈরি করেছি <strong className="text-primaryText font-semibold">SSC Note Box</strong>—একটি বিনামূল্যের শিক্ষামূলক ওয়েবসাইট, যেখানে সবাই নোট পড়তে ও নিজের নোট শেয়ার করতে পারে।
+                    To make studying easier and more enjoyable for students, I built <strong className="text-primaryText font-semibold">SSC Note Box</strong> — a free educational website where everyone can read notes and share their own.
                   </p>
                   <p>
-                    ওয়েবসাইট ব্যবহার করতে কোনো সমস্যা হলে বা কোনো পরামর্শ থাকলে নির্দ্বিধায় আমাকে মেসেজ দিতে পারেন।
+                    If you face any problem using the website or have a suggestion, feel free to message me.
                   </p>
                 </>
               ) : (

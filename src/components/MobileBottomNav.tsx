@@ -22,7 +22,7 @@ export const MobileBottomNav: React.FC = () => {
       className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-brand-100 dark:border-brand-950/60 shadow-[0_-4px_25px_rgba(139,92,246,0.15)] px-2 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
       <div className="flex items-end justify-around max-w-md mx-auto relative">
-        {/* 1. হোম (Home) */}
+        {/* 1. Home */}
         <Link
           to="/"
           className={`flex flex-col items-center justify-center flex-1 py-1 px-1 transition-all group ${
@@ -42,10 +42,10 @@ export const MobileBottomNav: React.FC = () => {
               }`}
             />
           </div>
-          <span className="text-[11px] leading-tight tracking-tight mt-0.5">হোম</span>
+          <span className="text-[11px] leading-tight tracking-tight mt-0.5">Home</span>
         </Link>
 
-        {/* 2. রিসোর্স (Resources) */}
+        {/* 2. Resources */}
         <Link
           to="/resources"
           className={`flex flex-col items-center justify-center flex-1 py-1 px-1 transition-all group ${
@@ -65,10 +65,10 @@ export const MobileBottomNav: React.FC = () => {
               }`}
             />
           </div>
-          <span className="text-[11px] leading-tight tracking-tight mt-0.5">রিসোর্স</span>
+          <span className="text-[11px] leading-tight tracking-tight mt-0.5">Resources</span>
         </Link>
 
-        {/* 3. পরীক্ষা (Exam - Elevated Center Button in Explore Subject Brand Gradient: from-brand-500 to-violetAccent) */}
+        {/* 3. Exams (elevated centre button) */}
         <Link
           to="/exams"
           className="flex flex-col items-center justify-center flex-1 -mt-4 group z-10"
@@ -83,11 +83,11 @@ export const MobileBottomNav: React.FC = () => {
             <GraduationCap className="w-6 h-6 stroke-[2.2px]" />
           </div>
           <span className="text-[11px] leading-tight font-bold mt-1 text-brand-600 dark:text-brand-400 tracking-tight">
-            পরীক্ষা
+            Exams
           </span>
         </Link>
 
-        {/* 4. লিডারবোর্ড (Leaderboard) */}
+        {/* 4. Leaderboard */}
         <Link
           to="/leaderboard"
           className={`flex flex-col items-center justify-center flex-1 py-1 px-1 transition-all group ${
@@ -107,10 +107,10 @@ export const MobileBottomNav: React.FC = () => {
               }`}
             />
           </div>
-          <span className="text-[11px] leading-tight tracking-tight mt-0.5">লিডারবোর্ড</span>
+          <span className="text-[11px] leading-tight tracking-tight mt-0.5">Leaderboard</span>
         </Link>
 
-        {/* 5. ড্যাশবোর্ড (Dashboard) */}
+        {/* 5. Dashboard */}
         <Link
           to="/dashboard"
           className={`flex flex-col items-center justify-center flex-1 py-1 px-1 transition-all group ${
@@ -130,7 +130,7 @@ export const MobileBottomNav: React.FC = () => {
               }`}
             />
           </div>
-          <span className="text-[11px] leading-tight tracking-tight mt-0.5">ড্যাশবোর্ড</span>
+          <span className="text-[11px] leading-tight tracking-tight mt-0.5">Dashboard</span>
         </Link>
       </div>
     </nav>

@@ -20,13 +20,13 @@ export const AITutorPage: React.FC = () => {
     {
       id: 'welcome',
       sender: 'bot',
-      text: 'আসসালামু আলাইকুম! আমি তোমার SSC এআই স্টাডি টিউটর। পদার্থবিজ্ঞান, রসায়ন, উচ্চতর গণিত, সাধারণ গণিত বা ইংরেজি গ্রামার সহ যেকোনো বিষয়ে দ্বিধাদ্বন্দ থাকলে নির্দ্বিধায় জিজ্ঞাসা করো।',
+      text: 'Hello! I am your SSC AI study tutor. Ask me anything about Physics, Chemistry, Higher Math, General Math or English grammar — in English or Bangla.',
       timestamp: new Date().toISOString()
     }
   ]);
   const [inputText, setInputText] = useState('');
   const [loading, setLoading] = useState(false);
-  const [selectedSubject, setSelectedSubject] = useState<string>('সকল বিষয়');
+  const [selectedSubject, setSelectedSubject] = useState<string>('All Subjects');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [examLocked, setExamLocked] = useState(false);
 
@@ -42,7 +42,7 @@ export const AITutorPage: React.FC = () => {
 
   const handleSend = async (textToSend?: string) => {
     if (examLocked || isExamActive()) {
-      alert('পরীক্ষা চলাকালীন সময়ে এআই সহায়তা বন্ধ রয়েছে।');
+      alert('AI help is turned off while an exam is running.');
       return;
     }
     const text = textToSend || inputText;
@@ -61,7 +61,7 @@ export const AITutorPage: React.FC = () => {
     setLoading(true);
 
     try {
-      const reply = await sendChatMessage(newMessages, selectedSubject !== 'সকল বিষয়' ? selectedSubject : undefined);
+      const reply = await sendChatMessage(newMessages, selectedSubject !== 'All Subjects' ? selectedSubject : undefined);
       const botMsg: ChatMessage = {
         id: `bot_${Date.now()}`,
         sender: 'bot',
@@ -87,7 +87,7 @@ export const AITutorPage: React.FC = () => {
       {
         id: 'welcome',
         sender: 'bot',
-        text: 'কথোপকথন রিসেট করা হয়েছে। তোমার নতুন কোনো প্রশ্ন থাকলে বলো!',
+        text: 'Conversation reset. Ask me your next question!',
         timestamp: new Date().toISOString()
       }
     ]);
@@ -105,12 +105,12 @@ export const AITutorPage: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-bold text-base sm:text-lg">SSC AI স্টাডি অ্যাসিস্ট্যান্ট</h1>
+                <h1 className="font-bold text-base sm:text-lg">SSC AI Study Assistant</h1>
                 <span className="text-[10px] bg-white/25 text-white font-black px-2 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-md border border-white/30">
                   NCTB 24/7
                 </span>
               </div>
-              <p className="text-xs text-white/90">গণিত, বিজ্ঞান ও ইংরেজির ব্যক্তিগত ডিজিটাল শিক্ষক</p>
+              <p className="text-xs text-white/90">Your personal tutor for Math, Science and English</p>
             </div>
           </div>
 
@@ -118,10 +118,10 @@ export const AITutorPage: React.FC = () => {
             <button
               onClick={handleClear}
               className="p-2 text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-colors text-xs font-semibold flex items-center gap-1"
-              title="চ্যাট হিস্ট্রি মুছুন"
+              title="Clear chat history"
             >
               <Trash2 className="w-4 h-4" />
-              <span className="hidden sm:inline">রিসেট</span>
+              <span className="hidden sm:inline">Reset</span>
             </button>
           </div>
         </div>
@@ -130,7 +130,7 @@ export const AITutorPage: React.FC = () => {
         <div className="bg-slate-100/80 px-4 py-2.5 border-b border-slate-200 flex items-center gap-2 overflow-x-auto no-scrollbar">
           <div className="text-[11px] font-bold text-slate-500 shrink-0 flex items-center gap-1">
             <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
-            দ্রুত বিষয়:
+            Quick topics:
           </div>
           {SSC_AI_PROMPTS.map(p => (
             <button
@@ -179,12 +179,12 @@ export const AITutorPage: React.FC = () => {
                         {copiedId === m.id ? (
                           <>
                             <Check className="w-3 h-3 text-emerald-600" />
-                            <span className="text-emerald-600">কপি হয়েছে</span>
+                            <span className="text-emerald-600">Copied</span>
                           </>
                         ) : (
                           <>
                             <Copy className="w-3 h-3" />
-                            <span>কপি করুন</span>
+                            <span>Copy</span>
                           </>
                         )}
                       </button>
@@ -202,7 +202,7 @@ export const AITutorPage: React.FC = () => {
               </div>
               <div className="bg-slate-100 p-3.5 rounded-3xl rounded-tl-sm flex items-center gap-2 text-xs text-slate-500">
                 <div className="w-2 h-2 rounded-full bg-emerald-600 animate-ping" />
-                <span>টিউটর উত্তর তৈরি করছেন...</span>
+                <span>The tutor is writing an answer...</span>
               </div>
             </div>
           )}
@@ -214,7 +214,7 @@ export const AITutorPage: React.FC = () => {
         {(examLocked || isExamActive()) && (
           <div className="mx-4 my-2 p-3 bg-amber-50 border border-amber-200 rounded-2xl flex items-center gap-3 text-xs text-amber-800 font-semibold">
             <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0" />
-            <span>⚠️ আপনার একটি পরীক্ষা চলমান রয়েছে। সততা ও একাডেমিক শৃঙ্খলার স্বার্থে পরীক্ষা শেষ না হওয়া পর্যন্ত এআই স্টাডি অ্যাসিস্ট্যান্ট সাময়িক বন্ধ থাকবে।</span>
+            <span>⚠️ You have an exam in progress. To keep things fair, the AI assistant is paused until the exam ends.</span>
           </div>
         )}
 
@@ -231,7 +231,7 @@ export const AITutorPage: React.FC = () => {
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              placeholder={(examLocked || isExamActive()) ? "পরীক্ষা চলমান অবস্থায় প্রশ্ন করা যাবে না..." : "তোমার প্রশ্নটি এখানে বাংলায় লিখো (যেমন: গতিশক্তি নির্ণয়ের সূত্রটি বুঝিয়ে দাও)..."}
+              placeholder={(examLocked || isExamActive()) ? "You can't ask questions during an exam..." : "Type your question here (e.g. explain the formula for kinetic energy)..."}
               disabled={loading || examLocked || isExamActive()}
               className="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-slate-800 disabled:opacity-60"
             />
@@ -241,7 +241,7 @@ export const AITutorPage: React.FC = () => {
               className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold rounded-2xl disabled:opacity-40 shadow-xs transition-all flex items-center gap-1.5 shrink-0"
             >
               <Send className="w-4 h-4" />
-              <span className="hidden sm:inline">পাঠান</span>
+              <span className="hidden sm:inline">Send</span>
             </button>
           </form>
         </div>

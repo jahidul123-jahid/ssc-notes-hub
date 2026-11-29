@@ -51,12 +51,12 @@ export const SubjectsPage: React.FC = () => {
 
   const groupTabs: { id: SubjectGroup | 'all'; label: string }[] = isBn
     ? [
-        { id: 'all', label: 'সকল বিষয়' },
-        { id: 'compulsory', label: 'আবশ্যিক' },
-        { id: 'science', label: 'বিজ্ঞান' },
-        { id: 'humanities', label: 'মানবিক' },
-        { id: 'business', label: 'ব্যবসায় শিক্ষা' },
-        { id: 'optional', label: 'ঐচ্ছিক' },
+        { id: 'all', label: 'All Subjects' },
+        { id: 'compulsory', label: 'Compulsory' },
+        { id: 'science', label: 'Science' },
+        { id: 'humanities', label: 'Humanities' },
+        { id: 'business', label: 'Business Studies' },
+        { id: 'optional', label: 'Optional' },
       ]
     : [
         { id: 'all', label: 'All Subjects' },
