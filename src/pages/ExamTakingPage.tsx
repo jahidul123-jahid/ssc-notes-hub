@@ -5,7 +5,7 @@ import { examService, ExamMeta, PaperQuestion, toBn } from '../services/examServ
 import { studentService } from '../services/studentService';
 import { StudentNameModal } from '../components/StudentNameModal';
 
-const OPTION_LABELS = ['ক', 'খ', 'গ', 'ঘ'];
+const OPTION_LABELS = ['A', 'B', 'C', 'D'];
 
 interface SavedSession {
   questions: PaperQuestion[];
@@ -145,7 +145,7 @@ export const ExamTakingPage: React.FC = () => {
       navigate(`/exams/${examId}/result?attemptId=${encodeURIComponent(result.attempt.attemptId)}`, { replace: true });
     } catch (e: any) {
       submittedRef.current = false;
-      setError(e?.message || 'জমা দেওয়া যায়নি।');
+      setError(e?.message || 'Submission failed.');
       setPhase('running');
     }
   }, [meta, questions, answers, source, startedAt, totalSeconds, examId, navigate]);
@@ -201,10 +201,10 @@ export const ExamTakingPage: React.FC = () => {
       <div className="min-h-[70vh] flex items-center justify-center px-4">
         <div className="max-w-md w-full bg-white rounded-3xl border border-cardBorder p-8 text-center space-y-4 shadow-soft">
           <BookOpen className="w-10 h-10 text-brand-500 mx-auto" />
-          <h1 className="text-xl font-black text-primaryText">এই অধ্যায়ের পরীক্ষা এখনো প্রস্তুত হয়নি</h1>
-          <p className="text-sm text-secondaryText">শীঘ্রই প্রশ্ন যোগ করা হবে। অন্য অধ্যায়ের পরীক্ষা দিতে পারো।</p>
+          <h1 className="text-xl font-black text-primaryText">This chapter's exam isn't ready yet</h1>
+          <p className="text-sm text-secondaryText">Questions will be added soon. You can take another chapter's exam meanwhile.</p>
           <Link to="/exams" className="inline-flex items-center gap-2 bg-brand-600 text-white font-bold px-5 py-2.5 rounded-xl">
-            <ArrowLeft className="w-4 h-4" /> সব পরীক্ষা
+            <ArrowLeft className="w-4 h-4" /> All exams
           </Link>
         </div>
       </div>
@@ -216,32 +216,32 @@ export const ExamTakingPage: React.FC = () => {
       <div className="min-h-[80vh] bg-slate-50 py-8 px-4">
         <div className="max-w-xl mx-auto bg-white rounded-3xl border border-cardBorder shadow-soft overflow-hidden">
           <div className="bg-gradient-to-r from-brand-600 to-violetAccent text-white p-6 space-y-1">
-            <p className="text-xs font-bold opacity-90">{meta.subjectName}{meta.kind === 'model' ? ' • মডেল টেস্ট' : ''}</p>
+            <p className="text-xs font-bold opacity-90">{meta.subjectName}{meta.kind === 'model' ? ' • Model Test' : ''}</p>
             <h1 className="text-xl sm:text-2xl font-black leading-snug">
-              {meta.kind === 'model' ? 'সম্পূর্ণ বইয়ের মডেল টেস্ট' : meta.chapterName}
+              {meta.kind === 'model' ? 'Full Book Model Test' : meta.chapterName}
             </h1>
           </div>
           <div className="p-6 space-y-5">
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="rounded-2xl bg-slate-50 border border-cardBorder p-3">
-                <p className="text-[11px] text-secondaryText">প্রশ্ন</p>
-                <p className="text-lg font-black text-primaryText">{toBn(meta.questionCount)}টি</p>
+                <p className="text-[11px] text-secondaryText">Questions</p>
+                <p className="text-lg font-black text-primaryText">{toBn(meta.questionCount)}</p>
               </div>
               <div className="rounded-2xl bg-slate-50 border border-cardBorder p-3">
-                <p className="text-[11px] text-secondaryText">সময়</p>
-                <p className="text-lg font-black text-primaryText">{toBn(meta.durationMinutes)} মিনিট</p>
+                <p className="text-[11px] text-secondaryText">Time</p>
+                <p className="text-lg font-black text-primaryText">{toBn(meta.durationMinutes)} min</p>
               </div>
               <div className="rounded-2xl bg-slate-50 border border-cardBorder p-3">
-                <p className="text-[11px] text-secondaryText">পূর্ণমান</p>
+                <p className="text-[11px] text-secondaryText">Full marks</p>
                 <p className="text-lg font-black text-primaryText">{toBn(meta.questionCount)}</p>
               </div>
             </div>
             <ul className="text-sm text-primaryText space-y-2">
-              <li className="flex gap-2"><span>✅</span><span>প্রতিটি সঠিক উত্তরে ১ নম্বর।</span></li>
-              <li className="flex gap-2"><span>❌</span><span>প্রতিটি ভুল উত্তরে {toBn(meta.negativeMark)} নম্বর কাটা যাবে (নেগেটিভ মার্কিং)।</span></li>
-              <li className="flex gap-2"><span>🔒</span><span>একবার উত্তর বাছাই করলে আর পরিবর্তন করা যাবে না — ভেবে উত্তর দাও।</span></li>
-              <li className="flex gap-2"><span>⏱️</span><span>সময় শেষ হলে পরীক্ষা আপনাআপনি জমা হয়ে যাবে।</span></li>
-              <li className="flex gap-2"><span>🤖</span><span>পরীক্ষা চলাকালে AI সহকারী বন্ধ থাকবে।</span></li>
+              <li className="flex gap-2"><span>✅</span><span>Each correct answer gives 1 mark.</span></li>
+              <li className="flex gap-2"><span>❌</span><span>Each wrong answer deducts {toBn(meta.negativeMark)} marks (negative marking).</span></li>
+              <li className="flex gap-2"><span>🔒</span><span>Once you pick an answer it can't be changed — think before you choose.</span></li>
+              <li className="flex gap-2"><span>⏱️</span><span>The exam submits automatically when time runs out.</span></li>
+              <li className="flex gap-2"><span>🤖</span><span>The AI assistant is turned off during the exam.</span></li>
             </ul>
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
               <button
@@ -249,10 +249,10 @@ export const ExamTakingPage: React.FC = () => {
                 onClick={start}
                 className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 to-violetAccent text-white font-black py-3.5 rounded-2xl shadow-soft active:scale-95 cursor-pointer"
               >
-                <PlayCircle className="w-5 h-5" /> পরীক্ষা শুরু করো
+                <PlayCircle className="w-5 h-5" /> Start Exam
               </button>
               <Link to="/exams" className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl border border-cardBorder text-secondaryText font-bold">
-                <ArrowLeft className="w-4 h-4" /> ফিরে যাও
+                <ArrowLeft className="w-4 h-4" /> Go back
               </Link>
             </div>
           </div>
@@ -279,7 +279,7 @@ export const ExamTakingPage: React.FC = () => {
           <div className="min-w-0">
             <p className="text-[11px] text-secondaryText truncate">{meta.subjectName}</p>
             <p className="text-sm font-black text-primaryText truncate">
-              {meta.kind === 'model' ? 'মডেল টেস্ট' : meta.chapterName}
+              {meta.kind === 'model' ? 'Model Test' : meta.chapterName}
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -292,7 +292,7 @@ export const ExamTakingPage: React.FC = () => {
               disabled={phase === 'submitting'}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm disabled:opacity-60 cursor-pointer"
             >
-              <Send className="w-4 h-4" /> জমা দাও
+              <Send className="w-4 h-4" /> Submit
             </button>
           </div>
         </div>
@@ -345,7 +345,7 @@ export const ExamTakingPage: React.FC = () => {
                   })}
                 </div>
                 {locked && (
-                  <p className="mt-2 text-[11px] text-secondaryText flex items-center gap-1"><Lock className="w-3 h-3" /> উত্তর লক করা হয়েছে</p>
+                  <p className="mt-2 text-[11px] text-secondaryText flex items-center gap-1"><Lock className="w-3 h-3" /> Answer locked</p>
                 )}
               </div>
             );
@@ -357,7 +357,7 @@ export const ExamTakingPage: React.FC = () => {
             disabled={phase === 'submitting'}
             className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 rounded-2xl shadow-soft disabled:opacity-60 cursor-pointer"
           >
-            <Send className="w-5 h-5" /> {phase === 'submitting' ? 'জমা হচ্ছে...' : 'পরীক্ষা জমা দাও'}
+            <Send className="w-5 h-5" /> {phase === 'submitting' ? 'Submitting...' : 'Submit Exam'}
           </button>
         </div>
 
@@ -381,7 +381,7 @@ export const ExamTakingPage: React.FC = () => {
         <div className="lg:hidden fixed inset-0 z-50 bg-black/40 flex items-end" onClick={() => setShowPalette(false)}>
           <div className="w-full bg-white rounded-t-3xl p-5 max-h-[70vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="flex justify-between items-center mb-3">
-              <p className="font-black text-primaryText">প্রশ্ন তালিকা</p>
+              <p className="font-black text-primaryText">Questions</p>
               <button type="button" onClick={() => setShowPalette(false)} className="p-1 cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
             <Palette questions={questions} answers={answers} onJump={jumpTo} />
@@ -393,17 +393,17 @@ export const ExamTakingPage: React.FC = () => {
       {showConfirm && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center px-4">
           <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-4 text-center">
-            <h2 className="text-lg font-black text-primaryText">পরীক্ষা জমা দেবে?</h2>
+            <h2 className="text-lg font-black text-primaryText">Submit the exam?</h2>
             <p className="text-sm text-secondaryText">
-              উত্তর দিয়েছ <strong className="text-emerald-600">{toBn(answeredCount)}টি</strong>, বাকি{' '}
-              <strong className="text-rose-600">{toBn(questions.length - answeredCount)}টি</strong>।
+              Answered <strong className="text-emerald-600">{toBn(answeredCount)}</strong>, remaining{' '}
+              <strong className="text-rose-600">{toBn(questions.length - answeredCount)}</strong>.
             </p>
             <div className="flex gap-3">
               <button type="button" onClick={() => setShowConfirm(false)} className="flex-1 py-3 rounded-xl border border-cardBorder font-bold text-secondaryText cursor-pointer">
-                ফিরে যাও
+                Go back
               </button>
               <button type="button" onClick={submit} className="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">
-                হ্যাঁ, জমা দাও
+                Yes, submit
               </button>
             </div>
           </div>
@@ -428,8 +428,8 @@ const Palette: React.FC<{ questions: PaperQuestion[]; answers: Record<string, nu
       ))}
     </div>
     <div className="flex gap-4 text-[11px] text-secondaryText">
-      <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-brand-600" /> উত্তর দেওয়া</span>
-      <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-slate-200" /> বাকি</span>
+      <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-brand-600" /> Answered</span>
+      <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-slate-200" /> Remaining</span>
     </div>
   </div>
 );

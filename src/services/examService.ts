@@ -88,7 +88,8 @@ export function parseExamId(examId: string): { kind: ExamKind; subjectId: string
 export const chapterExamId = (subjectId: string, chapterId: string) => `exam-${subjectId}-${chapterId}`;
 export const modelExamId = (subjectId: string) => `model-${subjectId}`;
 
-const toBn = (n: number | string) => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+// UI is English: numbers are shown with Western digits
+const toBn = (n: number | string) => String(n);
 export { toBn };
 
 function buildMeta(kind: ExamKind, subjectId: string, chapterId: string | undefined, available: number): ExamMeta {
@@ -99,15 +100,15 @@ function buildMeta(kind: ExamKind, subjectId: string, chapterId: string | undefi
     examId: kind === 'model' ? modelExamId(subjectId) : chapterExamId(subjectId, chapterId!),
     kind,
     subjectId,
-    subjectName: subject?.name || subjectId,
+    subjectName: subject?.englishName || subject?.name || subjectId,
     chapterId,
     chapterName: chapter?.chapterName,
     chapterNumber: chapter?.chapterNumber,
     title: kind === 'model'
-      ? `${subject?.name || subjectId} — সম্পূর্ণ বইয়ের মডেল টেস্ট`
-      : `${subject?.name || subjectId}: ${chapter?.chapterName || chapterId}`,
+      ? `${subject?.englishName || subject?.name || subjectId} — Full Book Model Test`
+      : `${subject?.englishName || subject?.name || subjectId}: ${chapter?.chapterName || chapterId}`,
     questionCount,
-    durationMinutes: Math.max(5, questionCount), // ১ প্রশ্ন = ১ মিনিট
+    durationMinutes: Math.max(5, questionCount), // 1 question = 1 minute
     negativeMark: NEGATIVE_MARK
   };
 }
@@ -257,7 +258,7 @@ export const examService = {
     timeTakenSeconds: number,
     source: 'server' | 'local'
   ): Promise<ExamResult> {
-    const studentName = (studentService.getStudentName() || 'SSC শিক্ষার্থী').trim();
+    const studentName = (studentService.getStudentName() || 'SSC Student').trim();
     const studentId = studentService.getStudentId();
     const questionIds = questions.map(q => q.questionId);
 
@@ -276,7 +277,7 @@ export const examService = {
         p_student_name: studentName,
         p_negative: meta.negativeMark
       });
-      if (error) throw new Error('সার্ভারে উত্তর জমা দেওয়া যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+      if (error) throw new Error('Could not submit your answers to the server. Check your internet connection and try again.');
       payload = data;
     }
 
@@ -405,7 +406,7 @@ export const examService = {
     let q = sb.from('exam_questions').select('*').order('question_id');
     if (subjectId) q = q.eq('subject_id', subjectId);
     const { data, error } = await q;
-    if (error || !data) throw new Error(error?.message || 'প্রশ্ন লোড করা যায়নি');
+    if (error || !data) throw new Error(error?.message || 'Could not load questions');
     return data.map((r: any) => ({
       questionId: r.question_id,
       subjectId: r.subject_id,
@@ -420,10 +421,10 @@ export const examService = {
 
   async adminSaveQuestion(q: BankQuestion): Promise<void> {
     const chap = INITIAL_CHAPTERS.find(c => c.chapterId === q.chapterId);
-    if (!chap || chap.subjectId !== q.subjectId) throw new Error('অধ্যায়টি এই বিষয়ের নয়।');
-    if (q.options.length !== 4 || q.options.some(o => !o.trim())) throw new Error('৪টি অপশন দিন।');
+    if (!chap || chap.subjectId !== q.subjectId) throw new Error('This chapter does not belong to this subject.');
+    if (q.options.length !== 4 || q.options.some(o => !o.trim())) throw new Error('Please give all 4 options.');
     const sb = getSupabaseClient();
-    if (!sb) throw new Error('সার্ভার সংযোগ নেই');
+    if (!sb) throw new Error('No server connection');
     const { error } = await sb.from('exam_questions').upsert({
       question_id: q.questionId,
       subject_id: q.subjectId,
@@ -439,7 +440,7 @@ export const examService = {
 
   async adminDeleteQuestion(questionId: string): Promise<void> {
     const sb = getSupabaseClient();
-    if (!sb) throw new Error('সার্ভার সংযোগ নেই');
+    if (!sb) throw new Error('No server connection');
     const { error } = await sb.from('exam_questions').delete().eq('question_id', questionId);
     if (error) throw new Error(error.message);
   }

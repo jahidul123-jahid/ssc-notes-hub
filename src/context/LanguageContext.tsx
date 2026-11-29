@@ -16,23 +16,14 @@ const STORAGE_KEY = 'ssc_notes_hub_lang';
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Default is 'en' (English first), unless user specifically selected previously
-  const [language, setLanguageState] = useState<Language>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === 'en' || saved === 'bn') {
-        return saved;
-      }
-    } catch {
-      // ignore
-    }
-    return 'en'; // default to English
-  });
+  // The site interface is English-only (owner's choice). Note titles, chapter
+  // names and MCQ text remain in Bangla as textbook content.
+  const [language, setLanguageState] = useState<Language>('en');
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
+    setLanguageState(lang === 'bn' ? 'en' : lang);
     try {
-      localStorage.setItem(STORAGE_KEY, lang);
+      localStorage.removeItem(STORAGE_KEY);
     } catch {
       // ignore
     }

@@ -7,12 +7,12 @@ const LOCAL_STORAGE_POSTS_KEY = 'ssc_community_posts_v1';
 const INITIAL_COMMUNITY_POSTS: CommunityPost[] = [
   {
     id: 'post_1',
-    authorName: 'সাকিব আল হাসান',
+    authorName: 'Sakib Hasan',
     authorRole: 'student',
-    title: 'পদার্থবিজ্ঞান ৩য় অধ্যায়: ভরবেগের নিত্যতা সূত্রের গাণিতিক প্রয়োগ',
-    content: 'বন্দুক থেকে গুলি ছোঁড়া হলে পেছনের দিকে যে ধাক্কা লাগে, সেখানে মন্দন ও পশ্চাৎ বেগ নির্ণয় করার সহজ শর্টকাট টেকনিক কারো জানা থাকলে শেয়ার করবেন কি?',
+    title: 'Physics Ch 3: applying conservation of momentum in problems',
+    content: 'When a gun fires a bullet it recoils backwards. Does anyone know a quick shortcut to find the recoil velocity? Please share.',
     subject: 'Physics',
-    chapter: 'অধ্যায় ৩: বল',
+    chapter: 'Chapter 3: Force',
     upvotes: 18,
     commentsCount: 3,
     createdAt: new Date(Date.now() - 3600000 * 5).toISOString(),
@@ -20,12 +20,12 @@ const INITIAL_COMMUNITY_POSTS: CommunityPost[] = [
   },
   {
     id: 'post_2',
-    authorName: 'ফারিহা তানজিম',
+    authorName: 'Fariha Tanjim',
     authorRole: 'student',
-    title: 'রসায়ন পর্যায় সারণি মনে রাখার ছন্দ ও যোজনী নির্ণয়',
-    content: 'গ্রুপ ১ ও গ্রুপ ২ এর মৌলগুলো মনে রাখার কিছু চমৎকার ছন্দ বানিয়েছি। এছাড়া গ্রুপ ১৪ ও ১৫ এর অক্সাইডের প্রকৃতি নিয়ে কারো নোট থাকলে দিলে উপকৃত হবো।',
+    title: 'Rhymes to remember the periodic table and find valency',
+    content: 'I made some fun rhymes to remember Group 1 and Group 2 elements. If anyone has notes on the nature of Group 14 and 15 oxides, please share.',
     subject: 'Chemistry',
-    chapter: 'অধ্যায় ৪: পর্যায় সারণি',
+    chapter: 'Chapter 4: Periodic Table',
     upvotes: 24,
     commentsCount: 5,
     createdAt: new Date(Date.now() - 3600000 * 12).toISOString(),
@@ -33,12 +33,12 @@ const INITIAL_COMMUNITY_POSTS: CommunityPost[] = [
   },
   {
     id: 'post_3',
-    authorName: 'তানভীর আহমেদ',
+    authorName: 'Tanvir Ahmed',
     authorRole: 'student',
-    title: 'উচ্চতর গণিত ত্রিকোণমিতি ৮.৩ এর চতুর্ভাগ ও কোণ রূপান্তর',
-    content: 'n * (π/2) ± θ নিয়মে অনুপাত পরিবর্তনের সময় কোন চতুর্ভাগে কোন অনুপাত ধনাত্মক বা ঋণাত্মক হবে, তা পরীক্ষার হলে ভুলে যাই। মনে রাখার কোনো সহজ নিয়ম আছে?',
+    title: 'Higher Math trigonometry 8.3: quadrants and angle conversion',
+    content: 'With the n·(π/2) ± θ rule I forget which ratio is positive or negative in each quadrant during the exam. Is there an easy way to remember?',
     subject: 'Higher Mathematics',
-    chapter: 'অধ্যায় ৮: ত্রিকোণমিতি',
+    chapter: 'Chapter 8: Trigonometry',
     upvotes: 14,
     commentsCount: 2,
     createdAt: new Date(Date.now() - 3600000 * 24).toISOString(),
@@ -87,7 +87,7 @@ export async function createCommunityPost(post: {
 
   const newPost: CommunityPost = {
     id: `post_${Date.now()}`,
-    authorName: post.authorName.trim() || 'শিক্ষার্থী',
+    authorName: post.authorName.trim() || 'Student',
     authorRole: 'student',
     title: post.title.trim(),
     content: sanitizedContent,
@@ -146,6 +146,6 @@ function sanitizePostContent(text: string): string {
   const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
 
   return text
-    .replace(phoneRegex, '[ব্যক্তিগত নম্বর গোপন করা হয়েছে]')
-    .replace(emailRegex, '[ইমেইল গোপন করা হয়েছে]');
+    .replace(phoneRegex, '[personal number hidden]')
+    .replace(emailRegex, '[email hidden]');
 }

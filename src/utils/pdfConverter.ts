@@ -64,7 +64,7 @@ function loadImageFile(file: File): Promise<HTMLImageElement> {
 
     img.onerror = () => {
       URL.revokeObjectURL(objectUrl);
-      reject(new Error(`ছবি "${file.name}" লোড করা সম্ভব হয়নি। সঠিক JPG, JPEG, PNG অথবা WEBP ফাইল নির্বাচন করুন।`));
+      reject(new Error(`Could not load image "${file.name}". Please choose a valid JPG, JPEG, PNG or WEBP file.`));
     };
 
     img.src = objectUrl;
@@ -87,7 +87,7 @@ export async function convertImagesToPdf(
   onProgress?: (progress: number) => void
 ): Promise<File> {
   if (!imageFiles || imageFiles.length === 0) {
-    throw new Error('PDF তৈরির জন্য কোনো ছবি পাওয়া যায়নি।');
+    throw new Error('No images found to build the PDF.');
   }
 
   // Standard reference dimensions in points (pt):
@@ -142,7 +142,7 @@ export async function convertImagesToPdf(
   }
 
   if (!pdf) {
-    throw new Error('PDF ডকুমেন্ট তৈরি ব্যর্থ হয়েছে।');
+    throw new Error('Failed to create the PDF document.');
   }
 
   const pdfBlob = pdf.output('blob');

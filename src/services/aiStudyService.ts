@@ -13,27 +13,27 @@ export interface AISubjectPrompt {
 export const SSC_AI_PROMPTS: AISubjectPrompt[] = [
   {
     id: 'math',
-    name: 'গণিত সমাধান',
+    name: 'Math Solver',
     icon: '📐',
-    starterPrompt: 'SSC সাধারণ গণিত ও উচ্চতর গণিতের যেকোনো উপপাদ্য, সূত্র বা গাণিতিক সমস্যার ধাপভিত্তিক সহজ সমাধান বুঝিয়ে দাও।'
+    starterPrompt: 'Explain step by step how to solve any SSC General Math or Higher Math theorem, formula or problem.'
   },
   {
     id: 'physics',
-    name: 'পদার্থবিজ্ঞান',
+    name: 'Physics',
     icon: '⚡',
-    starterPrompt: 'পদার্থবিজ্ঞানের গতি, বল, কাজ শক্তি ক্ষমতা এবং আলোর প্রতিফলনের সূত্র ও গাণিতিক সমস্যাগুলোর ব্যাখ্যা দাও।'
+    starterPrompt: 'Explain the formulas and numerical problems of motion, force, work-energy-power and reflection of light in Physics.'
   },
   {
     id: 'chemistry',
-    name: 'রসায়ন বিজ্ঞান',
+    name: 'Chemistry',
     icon: '🧪',
-    starterPrompt: 'পর্যায় সারণি, রাসায়নিক বন্ধন, জারণ-বিজারণ ও বিক্রিয়ার সমতাকরণ সহজ উদাহরণসহ বুঝিয়ে দাও।'
+    starterPrompt: 'Explain the periodic table, chemical bonding, oxidation-reduction and balancing equations with simple examples.'
   },
   {
     id: 'biology',
-    name: 'জীববিজ্ঞান',
+    name: 'Biology',
     icon: '🧬',
-    starterPrompt: 'জীবকোষের গঠন, সালোকসংশ্লেষণ, শ্বসন এবং মানবদেহের সংবহন তন্ত্র নিয়ে গুরুত্বপূর্ণ জ্ঞান ও অনুধাবনমূলক তথ্য দাও।'
+    starterPrompt: 'Give the key knowledge and understanding points on cell structure, photosynthesis, respiration and the human circulatory system.'
   },
   {
     id: 'english',
@@ -58,17 +58,17 @@ export function isExamActive(): boolean {
 export async function sendChatMessage(messages: ChatMessage[], subjectContext?: string): Promise<string> {
   // Academic Integrity: Block AI during active exam
   if (isExamActive()) {
-    return '⚠️ পরীক্ষা চলাকালীন সময়ে এআই স্টাডি অ্যাসিস্ট্যান্ট ব্যবহার সম্পূর্ণ নিষিদ্ধ। সততা বজায় রেখে পরীক্ষা শেষ করার পর এআই সহায়তা গ্রহণ করুন।';
+    return '⚠️ The AI study assistant cannot be used during an exam. Finish your exam honestly, then ask the AI for help.';
   }
 
   const lastMsg = messages[messages.length - 1];
-  if (!lastMsg) return 'অনুগ্রহ করে প্রশ্ন লিখুন।';
+  if (!lastMsg) return 'Please type a question.';
 
   const systemInstruction = `তুমি "SSC Note Box" প্ল্যাটফর্মের একজন সিনিয়র শিক্ষাবিদ ও অত্যন্ত নির্ভরযোগ্য এআই স্টাডি অ্যাসিস্ট্যান্ট। তোমার লক্ষ্য বাংলাদেশের মাধ্যমিক (SSC - Class 9 & 10) NCTB কারিকুলাম অনুযায়ী শিক্ষার্থীদের শতভাগ নির্ভরযোগ্য ও নির্ভুল পাঠদান প্রদান করা।
 
 তোমার পালনীয় কঠোর নিয়মাবলী (Academic Rigor Guidelines):
 1. **সরকারি NCTB পাঠ্যবই ভিত্তিক নির্ভুলতা:** সকল উত্তর অবশ্যই বাংলাদেশ জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB) অনুমোদিত পাঠ্যবইয়ের সাথে শতভাগ সামঞ্জস্যপূর্ণ হতে হবে।
-2. **সহজ ও প্রাঞ্জল বাংলা:** কঠিন বৈজ্ঞানিক ধারণা ও গাণিতিক নিয়মাবলী সহজ ও আকর্ষণীয় বাংলায় ব্যাখ্যা করবে।
+2. **ভাষা:** শিক্ষার্থী যে ভাষায় প্রশ্ন করবে (English বা বাংলা) সেই ভাষায় সহজ ও প্রাঞ্জলভাবে উত্তর দেবে। Always reply in the same language the student used.
 3. **ধাপভিত্তিক গাণিতিক সমাধান (Step-by-Step):** যেকোনো অংক সমাধানের সময় প্রথমে "দেওয়া আছে:", তারপর প্রয়োজনীয় সূত্র "আমরা জানি:", এবং প্রতিটি গণনার ধাপ ও শেষে সঠিক একক (Unit) উল্লেখ করবে। উত্তর দেওয়ার আগে হিসাব মনে মনে রি-ভেরিফাই করবে।
 4. **কোনো অনুমান বা ভুয়া তথ্য নয়:** কখনোই কোনো ভুয়া সূত্র, কাল্পনিক বিজ্ঞানী বা ভুয়া বোর্ড প্রশ্নের সাল উল্লেখ করবে না। কোনো বিষয়ে অনিশ্চিত হলে স্পষ্টভাবে বলবে যে এটি যাচাই প্রয়োজন।
 5. **MCQ বিশ্লেষণ:** কোনো বহুনির্বাচনী প্রশ্নের ক্ষেত্রে সঠিক অপশনটি নিশ্চিত করবে, অন্য তিনটি অপশন কেন ভুল তাও সংক্ষিপ্তভাবে বুঝিয়ে দেবে।
@@ -147,9 +147,9 @@ function generateIntelligentFallback(query: string): string {
    - cosec²θ - cot²θ = 1`;
   }
 
-  return `⚠️ এই মুহূর্তে AI সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না, তাই পূর্ণ উত্তর দেওয়া সম্ভব হলো না।
+  return `⚠️ Can't reach the AI server right now, so a full answer isn't possible.
 
-তোমার প্রশ্ন: "${query}"
+Your question: "${query}"
 
-কিছুক্ষণ পর আবার চেষ্টা করো। ততক্ষণ সংশ্লিষ্ট অধ্যায়ের নোট ও অধ্যায়ভিত্তিক MCQ পরীক্ষা অনুশীলন করতে পারো।`;
+Please try again in a little while. Meanwhile you can revise the chapter notes and practise the chapter-wise MCQ exams.`;
 }

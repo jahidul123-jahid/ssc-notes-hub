@@ -58,7 +58,7 @@ export const CommunityPage: React.FC = () => {
 
     try {
       const created = await createCommunityPost({
-        authorName: authorName.trim() || 'এসএসসি শিক্ষার্থী',
+        authorName: authorName.trim() || 'SSC Student',
         title: newTitle.trim(),
         content: newContent.trim(),
         subject: newSubject,
@@ -87,14 +87,14 @@ export const CommunityPage: React.FC = () => {
   });
 
   const subjects = [
-    { id: 'all', label: 'সকল বিষয়' },
-    { id: 'Physics', label: 'পদার্থবিজ্ঞান' },
-    { id: 'Chemistry', label: 'রসায়ন' },
-    { id: 'Mathematics', label: 'সাধারণ গণিত' },
-    { id: 'Higher Mathematics', label: 'উচ্চতর গণিত' },
-    { id: 'Biology', label: 'জীববিজ্ঞান' },
-    { id: 'English', label: 'ইংরেজি' },
-    { id: 'ICT', label: 'আইসিটি' }
+    { id: 'all', label: 'All Subjects' },
+    { id: 'Physics', label: 'Physics' },
+    { id: 'Chemistry', label: 'Chemistry' },
+    { id: 'Mathematics', label: 'General Math' },
+    { id: 'Higher Mathematics', label: 'Higher Math' },
+    { id: 'Biology', label: 'Biology' },
+    { id: 'English', label: 'English' },
+    { id: 'ICT', label: 'ICT' }
   ];
 
   return (
@@ -111,13 +111,13 @@ export const CommunityPage: React.FC = () => {
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-md border border-white/25">
                 <Users className="w-4 h-4 text-white" />
-                SSC স্টুডেন্ট ফোরাম
+                SSC Student Forum
               </div>
               <h1 className="text-2xl sm:text-3xl font-black">
-                প্রশ্নোত্তর ও একাডেমিক ডিসকাশন
+                Q&A and Academic Discussion
               </h1>
               <p className="text-white/90 text-xs sm:text-sm max-w-xl">
-                কোনো অংক বা ধারণায় আটকে গেছো? সহপাঠীদের সাথে আলোচনা করো, প্রশ্ন করো এবং সঠিক উত্তর খুঁজে নাও।
+                Stuck on a problem or concept? Discuss with classmates, ask questions and find the right answer.
               </p>
             </div>
 
@@ -126,7 +126,7 @@ export const CommunityPage: React.FC = () => {
               className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-brand-700 hover:bg-brand-50 active:scale-95 text-xs sm:text-sm font-bold shadow-lg transition-all self-start md:self-auto shrink-0"
             >
               <Plus className="w-4 h-4 text-brand-600" />
-              প্রশ্ন পোস্ট করুন
+              Post a Question
             </button>
           </div>
         </div>
@@ -139,7 +139,7 @@ export const CommunityPage: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="আলোচনা বা প্রশ্ন খুঁজুন (যেমন: গতি, পর্যায় সারণি, ত্রিকোণমিতি)..."
+              placeholder="Search discussions or questions (e.g. motion, periodic table, trigonometry)..."
               className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 text-slate-800"
             />
           </div>
@@ -169,13 +169,13 @@ export const CommunityPage: React.FC = () => {
         ) : filteredPosts.length === 0 ? (
           <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 text-slate-500 space-y-3">
             <MessageSquare className="w-10 h-10 text-slate-300 mx-auto" />
-            <h3 className="font-bold text-slate-700">কোনো আলোচনা পাওয়া যায়নি</h3>
-            <p className="text-xs">আপনার মনে কোনো প্রশ্ন থাকলে প্রথম প্রশ্নটি পোস্ট করুন!</p>
+            <h3 className="font-bold text-slate-700">No discussions found</h3>
+            <p className="text-xs">Have a question? Be the first to post it!</p>
             <button
               onClick={() => setShowAskModal(true)}
               className="px-4 py-2 bg-teal-600 text-white rounded-xl text-xs font-bold"
             >
-              এখনই প্রশ্ন করুন
+              Ask now
             </button>
           </div>
         ) : (
@@ -194,7 +194,7 @@ export const CommunityPage: React.FC = () => {
                       <h4 className="font-bold text-slate-900 text-xs sm:text-sm">{post.authorName}</h4>
                       <div className="flex items-center gap-2 text-[11px] text-slate-400">
                         <Clock className="w-3 h-3" />
-                        <span>{new Date(post.createdAt).toLocaleDateString('bn-BD')}</span>
+                        <span>{new Date(post.createdAt).toLocaleDateString('en-GB')}</span>
                       </div>
                     </div>
                   </div>
@@ -227,18 +227,18 @@ export const CommunityPage: React.FC = () => {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 transition-colors font-semibold"
                     >
                       <ThumbsUp className="w-3.5 h-3.5 text-teal-600" />
-                      <span>সহায়ক ({post.upvotes})</span>
+                      <span>Helpful ({post.upvotes})</span>
                     </button>
 
                     <div className="flex items-center gap-1 text-slate-500 font-medium">
                       <MessageSquare className="w-3.5 h-3.5 text-slate-400" />
-                      <span>{post.commentsCount || 0} টি উত্তর</span>
+                      <span>{post.commentsCount || 0} answers</span>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-1 text-[11px] text-emerald-600 font-medium">
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>ভেরিফাইড পোস্ট</span>
+                    <span>Verified post</span>
                   </div>
                 </div>
               </div>
@@ -253,7 +253,7 @@ export const CommunityPage: React.FC = () => {
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="font-bold text-slate-900 text-base sm:text-lg">নতুন প্রশ্ন বা আলোচনা তৈরি করুন</h3>
+              <h3 className="font-bold text-slate-900 text-base sm:text-lg">Start a new question or discussion</h3>
               <button
                 onClick={() => setShowAskModal(false)}
                 className="p-1 hover:bg-slate-100 rounded-lg text-slate-500"
@@ -264,65 +264,65 @@ export const CommunityPage: React.FC = () => {
 
             <form onSubmit={handleCreatePost} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">আপনার নাম</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Your name</label>
                 <input
                   type="text"
                   value={authorName}
                   onChange={e => setAuthorName(e.target.value)}
-                  placeholder="আপনার নাম বা পরিচয়"
+                  placeholder="Your name or nickname"
                   className="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-teal-600"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">বিষয়</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Subject</label>
                   <select
                     value={newSubject}
                     onChange={e => setNewSubject(e.target.value)}
                     className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:outline-none"
                   >
-                    <option value="Physics">পদার্থবিজ্ঞান</option>
-                    <option value="Chemistry">রসায়ন</option>
-                    <option value="Mathematics">সাধারণ গণিত</option>
-                    <option value="Higher Mathematics">উচ্চতর গণিত</option>
-                    <option value="Biology">জীববিজ্ঞান</option>
-                    <option value="English">ইংরেজি</option>
-                    <option value="ICT">আইসিটি</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Mathematics">General Math</option>
+                    <option value="Higher Mathematics">Higher Math</option>
+                    <option value="Biology">Biology</option>
+                    <option value="English">English</option>
+                    <option value="ICT">ICT</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">অধ্যায় (ঐচ্ছিক)</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Chapter (optional)</label>
                   <input
                     type="text"
                     value={newChapter}
                     onChange={e => setNewChapter(e.target.value)}
-                    placeholder="যেমন: ৩য় অধ্যায়"
+                    placeholder="e.g. Chapter 3"
                     className="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">শিরোনাম</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Title</label>
                 <input
                   type="text"
                   required
                   value={newTitle}
                   onChange={e => setNewTitle(e.target.value)}
-                  placeholder="প্রশ্নের মূল বিষয় সংক্ষেপে লিখুন"
+                  placeholder="Briefly describe the main point of your question"
                   className="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-teal-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">বিস্তারিত বিবরণ</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Details</label>
                 <textarea
                   required
                   rows={4}
                   value={newContent}
                   onChange={e => setNewContent(e.target.value)}
-                  placeholder="আপনার প্রশ্ন বা আলোচনার বিস্তারিত ব্যাখ্যা দিন... (ব্যক্তিগত ফোন বা ইমেইল শেয়ার করবেন না)"
+                  placeholder="Explain your question or discussion in detail... (don't share personal phone numbers or emails)"
                   className="w-full text-xs p-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-teal-600"
                 />
               </div>
@@ -333,14 +333,14 @@ export const CommunityPage: React.FC = () => {
                   onClick={() => setShowAskModal(false)}
                   className="px-4 py-2 border border-slate-300 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50"
                 >
-                  বাতিল
+                  Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
                   className="px-5 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-xs disabled:opacity-50"
                 >
-                  {submitting ? 'পোস্ট হচ্ছে...' : 'পোস্ট করুন'}
+                  {submitting ? 'Posting...' : 'Post'}
                 </button>
               </div>
             </form>

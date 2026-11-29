@@ -27,7 +27,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({
       pause();
     } else {
       const fullText = isBn
-        ? `${note.title}। নোটের বিবরণ: ${note.description}`
+        ? `${note.title}. Description: ${note.description}`
         : `${note.title}. Note details: ${note.description}`;
       play(fullText, note.title);
     }
@@ -74,12 +74,12 @@ export const NoteCard: React.FC<NoteCardProps> = ({
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                   : 'bg-indigo-50 text-indigo-800 border border-indigo-200'
               }`}>
-                {note.resourceType === 'board_question' && 'বোর্ড প্রশ্ন'}
-                {note.resourceType === 'cq' && 'সৃজনশীল (CQ)'}
-                {note.resourceType === 'mcq_sheet' && 'MCQ শিট'}
-                {note.resourceType === 'suggestion' && 'সাজেশন'}
-                {note.resourceType === 'model_test' && 'মডেল টেস্ট'}
-                {note.resourceType === 'textbook' && 'পাঠ্যবই'}
+                {note.resourceType === 'board_question' && 'Board Question'}
+                {note.resourceType === 'cq' && 'Creative (CQ)'}
+                {note.resourceType === 'mcq_sheet' && 'MCQ Sheet'}
+                {note.resourceType === 'suggestion' && 'Suggestion'}
+                {note.resourceType === 'model_test' && 'Model Test'}
+                {note.resourceType === 'textbook' && 'Textbook'}
               </span>
             )}
 

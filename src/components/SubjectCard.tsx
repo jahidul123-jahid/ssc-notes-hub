@@ -43,7 +43,7 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({ subject }) => {
 
       {/* Clean White Card Footer */}
       <div className="p-2.5 sm:p-4 bg-white flex items-center justify-between gap-1.5">
-        <span className="text-xs sm:text-base font-bold text-primaryText group-hover:text-brand-600 transition-colors truncate">
+        <span className="text-xs sm:text-base font-bold text-primaryText group-hover:text-brand-600 transition-colors line-clamp-2 leading-snug">
           {displayName}
         </span>
         <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition-all shrink-0">

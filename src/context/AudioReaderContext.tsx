@@ -24,7 +24,7 @@ export const AudioReaderProvider: React.FC<{ children: React.ReactNode }> = ({ c
     return unsubscribe;
   }, []);
 
-  const play = useCallback((text: string, title: string = 'অডিও পাঠ', subtitle?: string) => {
+  const play = useCallback((text: string, title: string = 'Audio reading', subtitle?: string) => {
     aiVoiceService.speak(text, title, subtitle);
   }, []);
 

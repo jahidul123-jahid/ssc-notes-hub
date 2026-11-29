@@ -5,10 +5,10 @@ import { NoteCard } from './NoteCard';
 export type NoteGroupKey = 'hard' | 'soft' | 'hand' | 'other';
 
 const GROUPS: { key: NoteGroupKey; title: string; hint: string }[] = [
-  { key: 'hard', title: '✍️ মূল হাতে লেখা নোট (হার্ড কপি)', hint: 'স্ক্যান করা সম্পূর্ণ হাতে লেখা নোট' },
-  { key: 'soft', title: '💻 সফট কপি (টাইপ করা)', hint: 'পরিষ্কার কম্পিউটার-টাইপড নোট' },
-  { key: 'hand', title: '📒 হ্যান্ডনোট ও সারসংক্ষেপ', hint: 'অধ্যায়ের গুরুত্বপূর্ণ অংশের নোট' },
-  { key: 'other', title: '📎 শিক্ষার্থীদের শেয়ার করা অন্যান্য নোট', hint: 'অনুমোদিত শিক্ষার্থী আপলোড' }
+  { key: 'hard', title: '✍️ Original handwritten notes (hard copy)', hint: 'Full scanned handwritten notes' },
+  { key: 'soft', title: '💻 Soft copy (typed)', hint: 'Clean computer-typed notes' },
+  { key: 'hand', title: '📒 Handnotes & summaries', hint: 'Key parts of the chapter' },
+  { key: 'other', title: '📎 Other notes shared by students', hint: 'Approved student uploads' }
 ];
 
 export function classifyNote(note: Note): NoteGroupKey {
@@ -40,7 +40,7 @@ export const GroupedNotes: React.FC<Props> = ({ notes, onView, onDownload, onRep
         <section key={g.key} className="space-y-3">
           <div className="flex items-baseline justify-between gap-3 border-b border-cardBorder pb-2">
             <h3 className="text-base sm:text-lg font-black text-primaryText">{g.title}</h3>
-            <span className="text-xs text-secondaryText shrink-0">{g.hint} • {buckets[g.key].length}টি</span>
+            <span className="text-xs text-secondaryText shrink-0">{g.hint} • {buckets[g.key].length}</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {buckets[g.key].map(note => (

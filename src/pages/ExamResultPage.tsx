@@ -4,7 +4,7 @@ import { CheckCircle2, XCircle, MinusCircle, Clock, RotateCcw, ArrowLeft, Trophy
 import { examService, ExamResult, toBn } from '../services/examService';
 import { INITIAL_CHAPTERS } from '../data/initialData';
 
-const OPTION_LABELS = ['ক', 'খ', 'গ', 'ঘ'];
+const OPTION_LABELS = ['A', 'B', 'C', 'D'];
 type Filter = 'all' | 'correct' | 'wrong' | 'skipped';
 
 export const ExamResultPage: React.FC = () => {
@@ -40,10 +40,10 @@ export const ExamResultPage: React.FC = () => {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-4">
         <div className="max-w-md w-full bg-white rounded-3xl border border-cardBorder p-8 text-center space-y-4 shadow-soft">
-          <h1 className="text-xl font-black text-primaryText">ফলাফল পাওয়া যায়নি</h1>
-          <p className="text-sm text-secondaryText">এই ডিভাইসে এই পরীক্ষার কোনো ফলাফল সংরক্ষিত নেই।</p>
+          <h1 className="text-xl font-black text-primaryText">Result not found</h1>
+          <p className="text-sm text-secondaryText">No result for this exam is saved on this device.</p>
           <Link to="/exams" className="inline-flex items-center gap-2 bg-brand-600 text-white font-bold px-5 py-2.5 rounded-xl">
-            <ArrowLeft className="w-4 h-4" /> সব পরীক্ষা
+            <ArrowLeft className="w-4 h-4" /> All exams
           </Link>
         </div>
       </div>
@@ -62,10 +62,10 @@ export const ExamResultPage: React.FC = () => {
   );
 
   const tabs: { key: Filter; label: string; count: number }[] = [
-    { key: 'all', label: 'সব', count: review.length },
-    { key: 'correct', label: 'সঠিক', count: attempt.correctCount },
-    { key: 'wrong', label: 'ভুল', count: attempt.incorrectCount },
-    { key: 'skipped', label: 'উত্তর দেওয়া হয়নি', count: attempt.unansweredCount }
+    { key: 'all', label: 'All', count: review.length },
+    { key: 'correct', label: 'Correct', count: attempt.correctCount },
+    { key: 'wrong', label: 'Wrong', count: attempt.incorrectCount },
+    { key: 'skipped', label: 'Skipped', count: attempt.unansweredCount }
   ];
 
   return (
@@ -74,36 +74,36 @@ export const ExamResultPage: React.FC = () => {
         {/* Score card */}
         <div className="bg-white rounded-3xl border border-cardBorder shadow-soft overflow-hidden">
           <div className="bg-gradient-to-r from-brand-600 to-violetAccent text-white p-6 text-center space-y-1">
-            <p className="text-xs font-bold opacity-90">{meta.subjectName} • {meta.kind === 'model' ? 'মডেল টেস্ট' : meta.chapterName}</p>
+            <p className="text-xs font-bold opacity-90">{meta.subjectName} • {meta.kind === 'model' ? 'Model Test' : meta.chapterName}</p>
             <p className="text-5xl font-black">{toBn(attempt.score)}<span className="text-2xl opacity-80"> / {toBn(attempt.totalMarks)}</span></p>
-            <p className="text-sm font-bold">{toBn(pct)}% • গ্রেড {grade}</p>
+            <p className="text-sm font-bold">{toBn(pct)}% • Grade {grade}</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-cardBorder text-center">
-            <Stat icon={<CheckCircle2 className="w-5 h-5 text-emerald-600" />} label="সঠিক" value={toBn(attempt.correctCount)} />
-            <Stat icon={<XCircle className="w-5 h-5 text-rose-600" />} label="ভুল" value={toBn(attempt.incorrectCount)} />
-            <Stat icon={<MinusCircle className="w-5 h-5 text-slate-500" />} label="বাদ" value={toBn(attempt.unansweredCount)} />
-            <Stat icon={<Clock className="w-5 h-5 text-brand-600" />} label="সময়" value={`${toBn(mins)}:${toBn(String(secs).padStart(2, '0'))}`} />
+            <Stat icon={<CheckCircle2 className="w-5 h-5 text-emerald-600" />} label="Correct" value={toBn(attempt.correctCount)} />
+            <Stat icon={<XCircle className="w-5 h-5 text-rose-600" />} label="Wrong" value={toBn(attempt.incorrectCount)} />
+            <Stat icon={<MinusCircle className="w-5 h-5 text-slate-500" />} label="Skipped" value={toBn(attempt.unansweredCount)} />
+            <Stat icon={<Clock className="w-5 h-5 text-brand-600" />} label="Time" value={`${toBn(mins)}:${toBn(String(secs).padStart(2, '0'))}`} />
           </div>
           {negative > 0 && (
             <p className="text-center text-xs text-rose-600 font-semibold py-2 border-t border-cardBorder">
-              নেগেটিভ মার্কিং: −{toBn(negative)} নম্বর
+              Negative marking: −{toBn(negative)} marks
             </p>
           )}
         </div>
 
         <div className="flex flex-wrap gap-2">
           <Link to={`/exams/${meta.examId}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">
-            <RotateCcw className="w-4 h-4" /> আবার দাও
+            <RotateCcw className="w-4 h-4" /> Retake
           </Link>
           <Link to="/exams" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cardBorder font-bold text-sm text-primaryText">
-            <ArrowLeft className="w-4 h-4" /> সব পরীক্ষা
+            <ArrowLeft className="w-4 h-4" /> All exams
           </Link>
           <Link to="/leaderboard" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cardBorder font-bold text-sm text-primaryText">
-            <Trophy className="w-4 h-4 text-amber-500" /> লিডারবোর্ড
+            <Trophy className="w-4 h-4 text-amber-500" /> Leaderboard
           </Link>
           {meta.chapterId && (
             <Link to={`/subject/${meta.subjectId}/chapter/${meta.chapterId}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cardBorder font-bold text-sm text-primaryText">
-              <BookOpen className="w-4 h-4 text-brand-600" /> এই অধ্যায়ের নোট
+              <BookOpen className="w-4 h-4 text-brand-600" /> Chapter notes
             </Link>
           )}
         </div>
@@ -111,7 +111,7 @@ export const ExamResultPage: React.FC = () => {
         {/* Weak chapters for model tests */}
         {chapterStats.length > 0 && (
           <div className="bg-white rounded-2xl border border-cardBorder p-5 space-y-3">
-            <h2 className="font-black text-primaryText">অধ্যায়ভিত্তিক বিশ্লেষণ</h2>
+            <h2 className="font-black text-primaryText">Chapter-wise analysis</h2>
             {chapterStats.map(c => (
               <Link key={c.chapterId} to={`/subject/${meta.subjectId}/chapter/${c.chapterId}`} className="block">
                 <div className="flex justify-between text-xs mb-1">
@@ -123,7 +123,7 @@ export const ExamResultPage: React.FC = () => {
                 </div>
               </Link>
             ))}
-            <p className="text-[11px] text-secondaryText">লাল চিহ্নিত অধ্যায়গুলো আবার পড়ো — নামে ক্লিক করলে নোট খুলবে।</p>
+            <p className="text-[11px] text-secondaryText">Revise the chapters marked red — tap a name to open its notes.</p>
           </div>
         )}
 
@@ -178,7 +178,7 @@ export const ExamResultPage: React.FC = () => {
               </div>
             );
           })}
-          {shown.length === 0 && <p className="text-center text-sm text-secondaryText py-6">এই তালিকায় কোনো প্রশ্ন নেই।</p>}
+          {shown.length === 0 && <p className="text-center text-sm text-secondaryText py-6">No questions in this list.</p>}
         </div>
       </div>
     </div>

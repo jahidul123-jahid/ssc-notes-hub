@@ -18,16 +18,16 @@ export const EmptyNotesState: React.FC<EmptyNotesStateProps> = ({
   chapterName,
   onOpenUpload,
   backLink,
-  backLinkText = 'অধ্যায়ের তালিকায় ফিরুন'
+  backLinkText = 'Back to chapter list'
 }) => {
   const displayTitle =
     title ||
     (chapterName
-      ? `দুঃখিত! "${chapterName}" অধ্যায়ে কোনো নোট নেই`
-      : 'দুঃখিত! এই অধ্যায়ে কোনো নোট খুঁজে পাওয়া যায়নি');
+      ? `Sorry! There are no notes for "${chapterName}" yet`
+      : 'Sorry! No notes were found for this chapter');
 
   const displayDesc =
-    description || 'আপনি কি নোট আপলোড করতে চান? এখনই আপলোড করুন।';
+    description || 'Do you have notes for this chapter? Upload them now.';
 
   return (
     <div className="rounded-2xl sm:rounded-3xl bg-white border border-cardBorder p-8 sm:p-12 text-center shadow-soft max-w-xl mx-auto my-6 space-y-4">
@@ -55,7 +55,7 @@ export const EmptyNotesState: React.FC<EmptyNotesStateProps> = ({
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 to-violetAccent hover:from-brand-700 hover:to-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-soft hover:shadow-soft-hover transition-all text-sm cursor-pointer active:scale-95"
           >
             <Upload className="w-4 h-4" />
-            <span>নোট আপলোড করুন</span>
+            <span>Upload Notes</span>
           </button>
         )}
 

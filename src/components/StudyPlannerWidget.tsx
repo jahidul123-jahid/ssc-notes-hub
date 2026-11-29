@@ -7,21 +7,21 @@ const STORAGE_KEY = 'ssc_study_tasks_v1';
 const DEFAULT_TASKS: StudyTask[] = [
   {
     id: 'task_1',
-    title: 'পদার্থবিজ্ঞান ৩য় অধ্যায় (বল): সূত্র ও গাণিতিক সমস্যা রিভিশন',
+    title: 'Physics Ch 3 (Force): revise formulas and numerical problems',
     completed: true,
     subject: 'Physics',
     dueDate: new Date().toISOString()
   },
   {
     id: 'task_2',
-    title: 'সাধারণ গণিত ত্রিকোণমিতি ৯.১ এর সৃজনশীল ২টি অনুশীলন',
+    title: 'General Math trigonometry 9.1: practise 2 creative questions',
     completed: false,
     subject: 'Mathematics',
     dueDate: new Date().toISOString()
   },
   {
     id: 'task_3',
-    title: 'রসায়ন ৪র্থ অধ্যায় পর্যায় সারণির মৌলসমূহের যোজনী মুখস্থ করা',
+    title: 'Chemistry Ch 4: memorise valencies of periodic table elements',
     completed: false,
     subject: 'Chemistry',
     dueDate: new Date().toISOString()
@@ -89,13 +89,13 @@ export const StudyPlannerWidget: React.FC = () => {
             <Target className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="font-bold text-slate-800 text-sm sm:text-base">দৈনিক পড়াশোনার প্ল্যানার</h3>
-            <span className="text-[11px] text-slate-400">আজকের লক্ষ্য ও টাস্কলিস্ট</span>
+            <h3 className="font-bold text-slate-800 text-sm sm:text-base">Daily Study Planner</h3>
+            <span className="text-[11px] text-slate-400">Today's goals and tasks</span>
           </div>
         </div>
 
         <div className="text-right">
-          <span className="text-xs font-bold text-emerald-600">{progressPercent}% সম্পন্ন</span>
+          <span className="text-xs font-bold text-emerald-600">{progressPercent}% done</span>
           <div className="w-20 h-2 bg-slate-100 rounded-full overflow-hidden mt-1">
             <div 
               className="h-full bg-emerald-500 rounded-full transition-all duration-300"
@@ -111,7 +111,7 @@ export const StudyPlannerWidget: React.FC = () => {
           type="text"
           value={newTitle}
           onChange={e => setNewTitle(e.target.value)}
-          placeholder="আজকে কী পড়তে চাও? (যেমন: উচ্চতর গণিত স্থানাঙ্ক জ্যামিতি)..."
+          placeholder="What do you want to study today? (e.g. Higher Math coordinate geometry)..."
           className="flex-1 text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800"
         />
         <button
@@ -119,14 +119,14 @@ export const StudyPlannerWidget: React.FC = () => {
           className="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition-all flex items-center gap-1 shrink-0"
         >
           <Plus className="w-4 h-4" />
-          <span>যোগ করুন</span>
+          <span>Add</span>
         </button>
       </form>
 
       {/* Tasks List */}
       <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
         {tasks.length === 0 ? (
-          <p className="text-center py-6 text-xs text-slate-400">আজকের জন্য কোনো টাস্ক যোগ করা হয়নি।</p>
+          <p className="text-center py-6 text-xs text-slate-400">No tasks added for today.</p>
         ) : (
           tasks.map(task => (
             <div
@@ -158,7 +158,7 @@ export const StudyPlannerWidget: React.FC = () => {
                 type="button"
                 onClick={() => deleteTask(task.id || task.taskId || '')}
                 className="text-slate-400 hover:text-rose-500 p-1 rounded-lg transition-colors"
-                title="মুছে ফেলুন"
+                title="Delete"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>

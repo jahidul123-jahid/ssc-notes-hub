@@ -83,7 +83,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
       const subjectPart = subject ? `${t('subject')}: ${isBn ? subject.name : (subject.englishName || subject.name)}. ` : '';
       const chapterPart = chapter ? `${t('chapter')}: ${chapter.chapterName}. ` : '';
       const fullText = `${note.title}. ${subjectPart} ${chapterPart} ${note.description}`;
-      play(fullText, note.title, isBn ? (subject?.name || 'এসএসসি নোট') : (subject?.englishName || 'SSC Note'));
+      play(fullText, note.title, subject?.englishName || subject?.name || 'SSC Note');
     }
   };
 
@@ -111,7 +111,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
     }
   };
 
-  const formattedDate = new Date(note.createdAt).toLocaleDateString(isBn ? 'bn-BD' : 'en-US', {
+  const formattedDate = new Date(note.createdAt).toLocaleDateString(isBn ? 'en-GB' : 'en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric'
@@ -143,7 +143,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-primaryText text-xs font-bold transition-all shrink-0 active:scale-95"
               >
                 <ArrowLeft className="w-4 h-4 text-brand-600" />
-                <span>{isBn ? 'তথ্য ইন্টারফেসে ফিরুন' : 'Back to Info'}</span>
+                <span>{'Back to Info'}</span>
               </button>
             ) : (
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
@@ -154,7 +154,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span className="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase tracking-wider">
-                  PDF নোট
+                  PDF Note
                 </span>
                 {subject && (
                   <span className="text-xs font-medium text-secondaryText truncate hidden sm:inline">
@@ -193,7 +193,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
               ) : (
                 <>
                   <Volume2 className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">{isBn ? 'অডিও শুনুন' : 'Listen'}</span>
+                  <span className="hidden sm:inline">{'Listen'}</span>
                 </>
               )}
             </button>
@@ -205,10 +205,10 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="min-h-[40px] px-3 hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-primaryText text-xs font-bold transition-colors"
-                title="নতুন ট্যাবে সম্পূর্ণ বড় পর্দায় পড়ুন"
+                title="Read full screen in a new tab"
               >
                 <Maximize2 className="w-3.5 h-3.5 text-brand-600" />
-                <span>ফুলস্ক্রিন</span>
+                <span>Fullscreen</span>
               </a>
             )}
 
@@ -268,7 +268,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                   {note.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-secondaryText font-medium">
-                  পিডিএফটি অনলাইনে পড়ুন অথবা ডাউনলোড করুন
+                  Read the PDF online or download it
                 </p>
               </div>
 
@@ -279,7 +279,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                   className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow-soft hover:shadow-soft-hover transition-all active:scale-95 min-h-[44px]"
                 >
                   <BookOpen className="w-4 h-4" />
-                  <span>পিডিএফটি পড়ুন</span>
+                  <span>Read PDF</span>
                 </button>
 
                 <button
@@ -288,7 +288,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                   className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-primaryText font-bold px-4 py-2.5 rounded-xl text-sm transition-all active:scale-95 disabled:opacity-75 min-h-[44px]"
                 >
                   <Download className={`w-4 h-4 ${isDownloading ? 'animate-bounce text-brand-600' : ''}`} />
-                  <span>{isDownloading ? 'ডাউনলোড হচ্ছে...' : 'ডাউনলোড'}</span>
+                  <span>{isDownloading ? 'Downloading...' : 'Download'}</span>
                 </button>
               </div>
             </div>
@@ -298,35 +298,35 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
               <div className="flex items-center gap-2 pb-3 border-b border-cardBorder/60">
                 <User className="w-4 h-4 text-brand-600" />
                 <h4 className="text-xs font-bold text-primaryText uppercase tracking-wider">
-                  শিক্ষার্থীর বিবরণ
+                  Student details
                 </h4>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div>
-                  <span className="text-xs text-secondaryText block mb-0.5">শিক্ষার্থীর নাম</span>
+                  <span className="text-xs text-secondaryText block mb-0.5">Student name</span>
                   <span className="font-bold text-primaryText text-base">{note.studentName || '—'}</span>
                 </div>
 
                 <div>
-                  <span className="text-xs text-secondaryText block mb-0.5">বিভাগ</span>
+                  <span className="text-xs text-secondaryText block mb-0.5">Group</span>
                   <span className="font-semibold text-primaryText">
-                    {note.section || 'বিজ্ঞান বিভাগ'}
-                    {note.rollNumber && note.rollNumber !== 'প্রযোজ্য নয়' && note.rollNumber !== '—' ? ` • রোল: ${note.rollNumber}` : ''}
+                    {note.section || 'Science'}
+                    {note.rollNumber && note.rollNumber !== '\u09aa\u09cd\u09b0\u09af\u09cb\u099c\u09cd\u09af \u09a8\u09af\u09bc' && note.rollNumber !== '—' ? ` • Roll: ${note.rollNumber}` : ''}
                   </span>
                 </div>
 
                 {note.schoolName && note.schoolName !== '—' && note.schoolName !== 'দেওয়া হয়নি' && (
                   <div>
-                    <span className="text-xs text-secondaryText block mb-0.5">স্কুল / শিক্ষাপ্রতিষ্ঠান</span>
+                    <span className="text-xs text-secondaryText block mb-0.5">School / Institution</span>
                     <span className="font-semibold text-primaryText">{note.schoolName}</span>
                   </div>
                 )}
 
                 <div>
-                  <span className="text-xs text-secondaryText block mb-0.5">ফাইল সাইজ ও ফরম্যাট</span>
+                  <span className="text-xs text-secondaryText block mb-0.5">File size & format</span>
                   <span className="font-semibold text-primaryText">
-                    {note.fileSize || 'PDF'} • ফরম্যাট: {note.fileType?.toUpperCase() || 'PDF'}
+                    {note.fileSize || 'PDF'} • Format: {note.fileType?.toUpperCase() || 'PDF'}
                   </span>
                 </div>
               </div>
@@ -335,7 +335,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
         )}
 
         {/* ======================================================== */}
-        {/* MODE 2: INTERACTIVE DISTRACTION-FREE PDF READER (পড়ার মোড) */}
+        {/* MODE 2: INTERACTIVE DISTRACTION-FREE PDF READER */}
         {/* ======================================================== */}
         {viewStep === 'reading' && (
           <div className="flex-1 flex flex-col bg-slate-900 overflow-hidden relative">
@@ -353,7 +353,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="text-slate-300">
-                  {isBn ? 'সহজে পড়তে মাউস বা আঙুল দিয়ে স্ক্রল করুন।' : 'Scroll to read pages smoothly.'}
+                  {'Scroll to read pages smoothly.'}
                 </span>
               </div>
 
@@ -366,7 +366,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
-                    <span>নতুন ট্যাবে দেখুন</span>
+                    <span>Open in new tab</span>
                   </a>
                 )}
 
@@ -376,7 +376,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                   className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-all shadow active:scale-95 disabled:opacity-75"
                 >
                   <Download className={`w-3.5 h-3.5 ${isDownloading ? 'animate-bounce' : ''}`} />
-                  <span>{isDownloading ? 'ডাউনলোড হচ্ছে...' : 'ডাউনলোড করুন (PDF)'}</span>
+                  <span>{isDownloading ? 'Downloading...' : 'Download (PDF)'}</span>
                 </button>
               </div>
             </div>
@@ -404,7 +404,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                   className="flex-1 sm:flex-initial min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-primaryText text-xs sm:text-sm font-bold transition-all active:scale-95 touch-manipulation text-center"
                 >
                   <ExternalLink className="w-4 h-4 text-brand-600 shrink-0" />
-                  <span className="truncate">অন্য একটা নতুন ট্যাবে দেখুন</span>
+                  <span className="truncate">Open in another new tab</span>
                 </a>
               )}
 
@@ -414,7 +414,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                 className="flex-1 sm:flex-initial min-h-[42px] inline-flex items-center justify-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-soft transition-all active:scale-95 disabled:opacity-75 touch-manipulation text-center"
               >
                 <Download className={`w-4 h-4 shrink-0 ${isDownloading ? 'animate-bounce' : ''}`} />
-                <span className="truncate">{isDownloading ? 'ডাউনলোড হচ্ছে...' : 'ডাউনলোড করুন'}</span>
+                <span className="truncate">{isDownloading ? 'Downloading...' : 'Download'}</span>
               </button>
             </div>
           </div>

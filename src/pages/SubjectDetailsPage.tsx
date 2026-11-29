@@ -158,9 +158,6 @@ export const SubjectDetailsPage: React.FC<SubjectDetailsPageProps> = ({
           <h1 className="text-2xl sm:text-5xl font-extrabold text-amber-300 drop-shadow-md">
             {displaySubjectName}
           </h1>
-          <p className="text-white/80 text-xs sm:text-sm font-medium">
-            {isBn ? subject.englishName : subject.name}
-          </p>
         </div>
 
         <div className="relative z-10 shrink-0">
@@ -184,15 +181,15 @@ export const SubjectDetailsPage: React.FC<SubjectDetailsPageProps> = ({
               </div>
               <div>
                 <h2 className="text-base sm:text-lg font-bold text-primaryText">
-                  {isBn ? 'শিক্ষার্থীদের জন্য বিশেষ সহায়িকা ও শর্ট টেকনিক' : 'Special Guides & Shortcuts'}
+                  {'Special Guides & Shortcuts'}
                 </h2>
                 <p className="text-xs text-secondaryText">
-                  {isBn ? 'অধ্যায় নির্দিষ্ট নয় — পরীক্ষার প্রস্তুতির জন্য অতি গুরুত্বপূর্ণ সহায়ক নোট' : 'Crucial subject notes and memorization shortcuts for students'}
+                  {'Crucial subject notes and memorization shortcuts for students'}
                 </p>
               </div>
             </div>
             <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 self-start sm:self-auto">
-              {isBn ? `${generalNotes.length}টি বিশেষ নোট` : `${generalNotes.length} Special Note(s)`}
+              {`${generalNotes.length} Special Note(s)`}
             </span>
           </div>
 
@@ -304,15 +301,15 @@ export const SubjectDetailsPage: React.FC<SubjectDetailsPageProps> = ({
                   return (
                     <>
                       {noteCount > 0 && (
-                        <span className="hidden sm:inline-flex items-center px-2 py-1 rounded-lg bg-brand-50 text-brand-700 text-[11px] font-bold border border-brand-100">
-                          নোট {toBn(noteCount)}
+                        <span className="hidden min-[400px]:inline-flex items-center px-2 py-1 rounded-lg bg-brand-50 text-brand-700 text-[11px] font-bold border border-brand-100">
+                          Notes {noteCount}
                         </span>
                       )}
                       {exam && (
                         <Link
                           to={`/exams/${exam.examId}`}
-                          className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-400 text-amber-900 hover:text-slate-950 text-xs font-bold transition-all border border-amber-200/80 shadow-xs"
-                          title="এই অধ্যায়ের MCQ পরীক্ষা"
+                          className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-400 text-amber-900 hover:text-slate-950 text-xs font-bold transition-all border border-amber-200/80 shadow-xs"
+                          title="MCQ exam for this chapter"
                         >
                           <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                           <span>MCQ ({toBn(exam.questionCount)})</span>
@@ -329,8 +326,8 @@ export const SubjectDetailsPage: React.FC<SubjectDetailsPageProps> = ({
                     if (isPlaying) {
                       pause();
                     } else {
-                      const typeLabel = chap.chapterType === 'poem' ? 'কবিতা' : chap.chapterType === 'prose' ? 'গদ্য' : 'অধ্যায়';
-                      play(`${subject.name} এর ${typeLabel}: ${chap.chapterName}।`, chap.chapterName, subject.name);
+                      const typeLabel = chap.chapterType === 'poem' ? 'Poem' : chap.chapterType === 'prose' ? 'Prose' : 'Chapter';
+                      play(`${subject.englishName || subject.name} ${typeLabel}: ${chap.chapterName}.`, chap.chapterName, subject.englishName || subject.name);
                     }
                   }}
                   className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all touch-manipulation active:scale-95 ${

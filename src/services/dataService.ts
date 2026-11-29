@@ -154,7 +154,7 @@ async function uploadToSupabaseStorage(
     }
   }
 
-  throw lastError || new Error('ক্লাউড স্টোরেজে ফাইল আপলোড করা যায়নি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন।');
+  throw lastError || new Error('Could not upload the file to cloud storage. Please check your internet connection.');
 }
 
 // ================= SUBJECT & CHAPTER INTEGRITY HELPERS =================
@@ -521,7 +521,7 @@ export const dataService = {
 
     if (Array.isArray(file)) {
       if (file.length === 0) {
-        throw new Error('কোনো ফাইল নির্বাচন করা হয়নি।');
+        throw new Error('No file was selected.');
       }
       if (file.length === 1 && !file[0].type.startsWith('image/')) {
         actualFile = file[0];
@@ -545,14 +545,14 @@ export const dataService = {
           actualPageCount = 1;
         } catch (err: any) {
           console.warn("Image to PDF conversion warning:", err);
-          throw new Error(err?.message || 'ছবি থেকে PDF তৈরিতে সমস্যা হয়েছে।');
+          throw new Error(err?.message || 'Could not create a PDF from the photos.');
         }
       }
     }
 
     // Strict validation for 50MB limit
     if (actualFile.size > MAX_FILE_SIZE) {
-      throw new Error(`ফাইলের সাইজ ${(actualFile.size / (1024 * 1024)).toFixed(1)} MB, যা সর্বোচ্চ অনুমোদিত সীমা (৫০ MB)-এর বেশি। ৫০ MB-এর কম সাইজের ফাইল নির্বাচন করুন।`);
+      throw new Error(`The file is ${(actualFile.size / (1024 * 1024)).toFixed(1)} MB, which is over the 50 MB limit. Please choose a smaller file.`);
     }
 
     const calculatedSize = `${(actualFile.size / (1024 * 1024)).toFixed(1)} MB`;
@@ -596,7 +596,7 @@ export const dataService = {
         );
       } catch (err: any) {
         console.error("Supabase storage upload failed:", err);
-        throw new Error(err?.message || 'ক্লাউড সার্ভারে ফাইল আপলোড করা যায়নি। আপনার ইন্টারনেট সংযোগ চেক করুন।');
+        throw new Error(err?.message || 'Could not upload the file to the cloud server. Please check your internet connection.');
       }
     }
 

@@ -66,12 +66,12 @@ export const ExamListPage: React.FC = () => {
       <div className="max-w-5xl mx-auto space-y-6">
         {/* Header */}
         <div className="bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent rounded-3xl p-6 sm:p-8 text-white shadow-soft">
-          <h1 className="text-2xl sm:text-3xl font-black">অধ্যায়ভিত্তিক MCQ পরীক্ষা</h1>
-          <p className="text-sm text-white/90 mt-1">বিষয় বেছে নাও → অধ্যায় বেছে নাও → পরীক্ষা দাও। ভুল উত্তরে ০.২৫ নেগেটিভ মার্কিং।</p>
+          <h1 className="text-2xl sm:text-3xl font-black">Chapter-wise MCQ Exams</h1>
+          <p className="text-sm text-white/90 mt-1">Pick a subject → pick a chapter → take the exam. Each wrong answer costs 0.25 marks.</p>
           <div className="grid grid-cols-3 gap-3 mt-5 max-w-md">
-            <HeaderStat icon={<Layers className="w-4 h-4" />} label="মোট পরীক্ষা" value={toBn(catalog.length)} />
-            <HeaderStat icon={<CheckCircle2 className="w-4 h-4" />} label="তুমি দিয়েছ" value={toBn(totalAttempts)} />
-            <HeaderStat icon={<BarChart3 className="w-4 h-4" />} label="গড় নম্বর" value={`${toBn(avg)}%`} />
+            <HeaderStat icon={<Layers className="w-4 h-4" />} label="Total exams" value={toBn(catalog.length)} />
+            <HeaderStat icon={<CheckCircle2 className="w-4 h-4" />} label="You took" value={toBn(totalAttempts)} />
+            <HeaderStat icon={<BarChart3 className="w-4 h-4" />} label="Average" value={`${toBn(avg)}%`} />
           </div>
         </div>
 
@@ -80,7 +80,7 @@ export const ExamListPage: React.FC = () => {
             <div className="w-10 h-10 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin" />
           </div>
         ) : subjects.length === 0 ? (
-          <p className="text-center text-secondaryText py-12">এখনো কোনো পরীক্ষা যোগ করা হয়নি।</p>
+          <p className="text-center text-secondaryText py-12">No exams have been added yet.</p>
         ) : (
           <>
             {/* Subject chips */}
@@ -96,8 +96,8 @@ export const ExamListPage: React.FC = () => {
                       active ? 'bg-primaryText text-white border-primaryText shadow-soft' : 'bg-white text-primaryText border-cardBorder hover:border-brand-300'
                     }`}
                   >
-                    {s.name}
-                    <span className={`ml-2 text-[11px] font-semibold ${active ? 'text-white/70' : 'text-secondaryText'}`}>{toBn(s.chapterExams)} অধ্যায়</span>
+                    {s.englishName || s.name}
+                    <span className={`ml-2 text-[11px] font-semibold ${active ? 'text-white/70' : 'text-secondaryText'}`}>{toBn(s.chapterExams)} chapters</span>
                   </button>
                 );
               })}
@@ -107,17 +107,17 @@ export const ExamListPage: React.FC = () => {
             {model && (
               <div className="bg-white rounded-3xl border-2 border-amber-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
                 <div>
-                  <span className="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-1">মডেল টেস্ট</span>
-                  <h2 className="text-lg font-black text-primaryText">{activeSubject?.name} — সম্পূর্ণ বই</h2>
+                  <span className="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-1">Model Test</span>
+                  <h2 className="text-lg font-black text-primaryText">{activeSubject?.englishName || activeSubject?.name} — Full Book</h2>
                   <p className="text-xs text-secondaryText mt-0.5">
-                    সব অধ্যায় থেকে র‍্যান্ডম {toBn(model.questionCount)}টি প্রশ্ন • {toBn(model.durationMinutes)} মিনিট • পরীক্ষা শেষে অধ্যায়ভিত্তিক দুর্বলতা বিশ্লেষণ
+                    {toBn(model.questionCount)} random questions from all chapters • {toBn(model.durationMinutes)} min • chapter-wise weakness report at the end
                   </p>
                   {best(model.examId) && (
-                    <p className="text-xs font-bold text-emerald-700 mt-1">সেরা: {toBn(best(model.examId)!.score)}/{toBn(best(model.examId)!.totalMarks)}</p>
+                    <p className="text-xs font-bold text-emerald-700 mt-1">Best: {toBn(best(model.examId)!.score)}/{toBn(best(model.examId)!.totalMarks)}</p>
                   )}
                 </div>
                 <Link to={`/exams/${model.examId}`} className="shrink-0 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-black px-5 py-3 rounded-2xl">
-                  <PlayCircle className="w-5 h-5" /> শুরু করো
+                  <PlayCircle className="w-5 h-5" /> Start
                 </Link>
               </div>
             )}
@@ -134,11 +134,11 @@ export const ExamListPage: React.FC = () => {
                     <div className="flex-1 min-w-0">
                       <p className="font-bold text-primaryText text-sm sm:text-base leading-snug">{m.chapterName}</p>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-secondaryText mt-1">
-                        <span className="inline-flex items-center gap-1"><HelpCircle className="w-3 h-3" />{toBn(m.questionCount)}টি প্রশ্ন</span>
-                        <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3" />{toBn(m.durationMinutes)} মিনিট</span>
+                        <span className="inline-flex items-center gap-1"><HelpCircle className="w-3 h-3" />{toBn(m.questionCount)} questions</span>
+                        <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3" />{toBn(m.durationMinutes)} min</span>
                         {b && (
                           <Link to={`/exams/${m.examId}/result?attemptId=${encodeURIComponent(b.attemptId)}`} className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:underline">
-                            <Trophy className="w-3 h-3" /> সেরা {toBn(b.score)}/{toBn(b.totalMarks)}
+                            <Trophy className="w-3 h-3" /> Best {toBn(b.score)}/{toBn(b.totalMarks)}
                           </Link>
                         )}
                       </div>
@@ -147,7 +147,7 @@ export const ExamListPage: React.FC = () => {
                       to={`/exams/${m.examId}`}
                       className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold ${b ? 'bg-slate-100 text-primaryText' : 'bg-brand-600 text-white'}`}
                     >
-                      <PlayCircle className="w-4 h-4" /> {b ? 'আবার' : 'শুরু'}
+                      <PlayCircle className="w-4 h-4" /> {b ? 'Retake' : 'Start'}
                     </Link>
                   </div>
                 );

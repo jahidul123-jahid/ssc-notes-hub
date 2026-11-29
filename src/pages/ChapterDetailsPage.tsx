@@ -160,7 +160,7 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
                 pause();
               } else {
                 play(
-                  `${subject.name} বিষয়ের ${chapter.chapterName} অধ্যায়। এসএসসি পরীক্ষার জন্য এই অধ্যায়ের গুরুত্বপূর্ণ নোট ও সহায়িকা নিচে দেওয়া হলো।`,
+                  `${subject.englishName || subject.name}, chapter ${chapter.chapterName}. Important notes and guides for the SSC exam are below.`,
                   chapter.chapterName,
                   subject.name
                 );
@@ -203,20 +203,20 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
             <div className="space-y-3 max-w-xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold border border-white/25">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                এই অধ্যায়ের MCQ পরীক্ষা
+                MCQ exam for this chapter
               </div>
               <h2 className="text-xl sm:text-2xl font-black text-white">{chapter.chapterName}</h2>
               <div className="grid grid-cols-3 gap-2.5 pt-1 text-xs">
                 <div className="bg-white/15 p-2.5 rounded-xl border border-white/20 text-center">
-                  <span className="text-white/75 block text-[11px]">প্রশ্ন</span>
-                  <span className="text-base font-black text-white">{toBn(exam.questionCount)}টি</span>
+                  <span className="text-white/75 block text-[11px]">Questions</span>
+                  <span className="text-base font-black text-white">{toBn(exam.questionCount)}</span>
                 </div>
                 <div className="bg-white/15 p-2.5 rounded-xl border border-white/20 text-center">
-                  <span className="text-white/75 block text-[11px]">সময়</span>
-                  <span className="text-base font-black text-white">{toBn(exam.durationMinutes)} মিনিট</span>
+                  <span className="text-white/75 block text-[11px]">Time</span>
+                  <span className="text-base font-black text-white">{toBn(exam.durationMinutes)} min</span>
                 </div>
                 <div className="bg-white/15 p-2.5 rounded-xl border border-white/20 text-center">
-                  <span className="text-white/75 block text-[11px]">নেগেটিভ</span>
+                  <span className="text-white/75 block text-[11px]">Negative</span>
                   <span className="text-base font-black text-white">−{toBn(exam.negativeMark)}</span>
                 </div>
               </div>
@@ -226,7 +226,7 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
               className="shrink-0 inline-flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-7 py-4 rounded-2xl shadow-lg transition-all text-sm sm:text-base min-h-[52px] active:scale-95"
             >
               <CheckCircle2 className="w-5 h-5 text-slate-950" />
-              <span>পরীক্ষা শুরু করো</span>
+              <span>Start Exam</span>
             </Link>
           </div>
         </div>
@@ -268,10 +268,10 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
       {filteredNotes.length === 0 ? (
         <EmptyNotesState
           chapterName={chapter.chapterName}
-          subjectName={subject.name}
+          subjectName={subject.englishName || subject.name}
           onOpenUpload={() => onOpenUpload(subject.subjectId, chapter.chapterId)}
           backLink={`/subject/${subject.subjectId}`}
-          backLinkText={`${displaySubjectName} এর অধ্যায়ে ফিরুন`}
+          backLinkText={`Back to ${displaySubjectName} chapters`}
         />
       ) : (
         <GroupedNotes

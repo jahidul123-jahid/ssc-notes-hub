@@ -18,7 +18,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { isOwner } = useAuth();
-  const { language, toggleLanguage, t } = useLanguage();
+  const { t } = useLanguage();
 
   // Dynamically track exact header bottom coordinate to position the mobile drawer perfectly
   useEffect(() => {
@@ -88,12 +88,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
 
   const navLinks = [
     { name: t('nav_home'), path: '/' },
-    { name: 'রিসোর্স সেন্টার', path: '/resources' },
-    { name: 'পরীক্ষা', path: '/exams' },
-    { name: 'লিডারবোর্ড', path: '/leaderboard' },
-    { name: 'কমিউনিটি', path: '/community' },
-    { name: 'AI টিউটর', path: '/ai-tutor' },
-    { name: 'ড্যাশবোর্ড', path: '/dashboard' },
+    { name: 'Resources', path: '/resources' },
+    { name: 'Exams', path: '/exams' },
+    { name: 'Leaderboard', path: '/leaderboard' },
+    { name: 'Community', path: '/community' },
+    { name: 'AI Tutor', path: '/ai-tutor' },
+    { name: 'Dashboard', path: '/dashboard' },
     { name: t('nav_about'), path: '/about' },
   ];
 
@@ -145,24 +145,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
                 </Link>
               ))}
 
-              {/* Language Switcher Pill in Navbar */}
-              <button
-                onClick={toggleLanguage}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-cardBorder bg-slate-50 hover:bg-slate-100 text-xs font-bold transition-all active:scale-95 min-h-[44px] touch-manipulation"
-                title={language === 'en' ? 'বাংলায় পরিবর্তন করুন' : 'Switch to English'}
-                aria-label="Toggle language"
-              >
-                <Globe className="w-4 h-4 text-brand-600" />
-                <span className={language === 'en' ? 'text-brand-600 font-extrabold' : 'text-secondaryText'}>EN</span>
-                <span className="text-slate-300">|</span>
-                <span className={language === 'bn' ? 'text-brand-600 font-extrabold' : 'text-secondaryText'}>বাংলা</span>
-              </button>
-
               {/* Notification Center Bell */}
               <button
                 onClick={() => setNotifOpen(true)}
                 className="relative p-2.5 rounded-xl border border-cardBorder bg-slate-50 hover:bg-slate-100 text-slate-700 transition-all active:scale-95 touch-manipulation"
-                title="নোটিফিকেশন সেন্টার"
+                title="Notifications"
                 aria-label="Notifications"
               >
                 <Bell className="w-4 h-4 text-slate-700" />
@@ -185,39 +172,28 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
                   type="button"
                   onClick={handleAdminClick}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border transition-all min-h-[44px] cursor-pointer shadow-soft hover:scale-105 active:scale-95 bg-purple-100/90 hover:bg-purple-200 text-brand-700 border-brand-300 ring-2 ring-brand-400/20 font-bold text-xs touch-manipulation"
-                  title="মালিক / অ্যাডমিন ড্যাশবোর্ড"
+                  title="Owner dashboard"
                   aria-label="Owner Control Panel"
                 >
                   <ShieldAlert className="w-4 h-4 text-brand-600" />
-                  <span>এডমিন প্যানেল</span>
+                  <span>Admin Panel</span>
                 </button>
               )}
             </div>
 
             {/* Mobile Actions Cluster (Optimized spacing, touch area, and zero overflow) */}
             <div className="flex items-center gap-1.5 xs:gap-2 lg:hidden shrink-0">
-              {/* Mobile Language Button */}
-              <button
-                onClick={toggleLanguage}
-                className="h-10 px-2.5 flex items-center justify-center gap-1 text-xs font-bold rounded-xl text-primaryText bg-slate-100 hover:bg-slate-200 transition-colors active:scale-95 border border-cardBorder touch-manipulation select-none"
-                title={language === 'en' ? 'বাংলায় পরিবর্তন করুন' : 'Switch to English'}
-                aria-label="Toggle language"
-              >
-                <Globe className="w-3.5 h-3.5 text-brand-600 shrink-0" />
-                <span>{language === 'en' ? 'EN' : 'বাং'}</span>
-              </button>
-
               {/* Mobile Admin Panel Quick Button - ONLY visible to logged-in Owner */}
               {isOwner && (
                 <button
                   type="button"
                   onClick={handleAdminClick}
                   className="h-10 px-2.5 flex items-center justify-center gap-1 text-xs font-bold rounded-xl border transition-all active:scale-95 cursor-pointer bg-purple-100 hover:bg-purple-200 text-brand-700 border-brand-300 touch-manipulation shadow-xs"
-                  title="মালিক / অ্যাডমিন ড্যাশবোর্ড"
+                  title="Owner dashboard"
                   aria-label="Owner Control Panel"
                 >
                   <ShieldAlert className="w-3.5 h-3.5 shrink-0 text-brand-600" />
-                  <span className="text-[11px] font-extrabold">এডমিন</span>
+                  <span className="text-[11px] font-extrabold">Admin</span>
                 </button>
               )}
 
@@ -225,7 +201,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
               <button
                 onClick={() => setNotifOpen(true)}
                 className="relative w-10 h-10 flex items-center justify-center rounded-xl border border-cardBorder bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors active:scale-95"
-                title="নোটিফিকেশন"
+                title="Notifications"
                 aria-label="Notifications"
               >
                 <Bell className="w-4 h-4 text-slate-700" />
@@ -250,7 +226,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
                     ? 'bg-brand-600 text-white shadow-soft ring-2 ring-brand-400/30'
                     : 'text-primaryText hover:text-brand-600 hover:bg-brand-50 bg-slate-100/90 border border-cardBorder'
                 }`}
-                title={isOpen ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
+                title={isOpen ? 'Close menu' : 'Open menu'}
                 aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={isOpen}
               >
@@ -293,36 +269,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
             <Upload className="w-5 h-5 shrink-0" />
             <span>{t('nav_upload_btn')}</span>
           </button>
-
-          {/* Language Switcher in Mobile Drawer */}
-          <div className="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-cardBorder">
-            <span className="text-sm font-semibold text-primaryText flex items-center gap-2">
-              <Globe className="w-4 h-4 text-brand-600 shrink-0" />
-              <span>ভাষা / Language:</span>
-            </span>
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={() => toggleLanguage()}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all touch-manipulation active:scale-95 ${
-                  language === 'en'
-                    ? 'bg-brand-600 text-white shadow-sm'
-                    : 'bg-white text-secondaryText hover:text-primaryText border border-cardBorder'
-                }`}
-              >
-                English
-              </button>
-              <button
-                onClick={() => toggleLanguage()}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all touch-manipulation active:scale-95 ${
-                  language === 'bn'
-                    ? 'bg-brand-600 text-white shadow-sm'
-                    : 'bg-white text-secondaryText hover:text-primaryText border border-cardBorder'
-                }`}
-              >
-                বাংলা
-              </button>
-            </div>
-          </div>
 
           <nav className="divide-y divide-cardBorder/60 pt-1">
             {navLinks.map((item) => {
