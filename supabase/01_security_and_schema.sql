@@ -151,6 +151,28 @@ create policy reports_owner_update on public.note_reports for update using (publ
 create policy reports_owner_delete on public.note_reports for delete using (public.is_owner());
 
 -- ---------------------------------------------------------------------
+-- 3b. CONTACT FORM MESSAGES (previously the form saved nothing)
+-- ---------------------------------------------------------------------
+create table if not exists public.contact_messages (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null check (length(name) between 1 and 100),
+  email      text not null check (length(email) between 3 and 200),
+  subject    text not null default '' check (length(subject) <= 200),
+  message    text not null check (length(message) between 1 and 4000),
+  created_at timestamptz not null default now()
+);
+alter table public.contact_messages enable row level security;
+revoke all on table public.contact_messages from anon, authenticated;
+grant insert on table public.contact_messages to anon, authenticated;
+grant select, delete on table public.contact_messages to authenticated;
+drop policy if exists contact_insert on public.contact_messages;
+drop policy if exists contact_owner_read on public.contact_messages;
+drop policy if exists contact_owner_delete on public.contact_messages;
+create policy contact_insert on public.contact_messages for insert with check (true);
+create policy contact_owner_read on public.contact_messages for select using (public.is_owner());
+create policy contact_owner_delete on public.contact_messages for delete using (public.is_owner());
+
+-- ---------------------------------------------------------------------
 -- 4. TELEGRAM ALERTS — sent by the DATABASE, so the bot token is no
 --    longer inside the public website code.
 --    After running this file, store your NEW bot token once:
@@ -228,6 +250,25 @@ end $$;
 drop trigger if exists trg_note_reported on public.note_reports;
 create trigger trg_note_reported after insert on public.note_reports
   for each row execute function private.on_note_reported();
+
+create or replace function private.on_contact_message()
+returns trigger
+language plpgsql
+security definer
+set search_path = private, public
+as $$
+begin
+  perform private.send_telegram(
+    '✉️ নতুন যোগাযোগ বার্তা' || chr(10) ||
+    'নাম: ' || new.name || ' (' || new.email || ')' || chr(10) ||
+    'বিষয়: ' || coalesce(new.subject, '') || chr(10) ||
+    left(new.message, 1500)
+  );
+  return new;
+end $$;
+drop trigger if exists trg_contact_message on public.contact_messages;
+create trigger trg_contact_message after insert on public.contact_messages
+  for each row execute function private.on_contact_message();
 
 -- ---------------------------------------------------------------------
 -- 5. DATA FIXES — notes in the wrong chapter / messy titles
@@ -443,32 +484,37 @@ begin
 end $$;
 
 -- Leaderboard: best score per exam, summed per student
-create or replace function public.get_leaderboard(p_limit integer default 50)
-returns table (rank bigint, student_name text, completed_exams bigint, total_score numeric, avg_percentage numeric)
+drop function if exists public.get_leaderboard(integer);
+create or replace function public.get_leaderboard(p_limit integer default 100, p_student_id text default null)
+returns table (rank bigint, student_name text, completed_exams bigint, total_score numeric, avg_percentage numeric, is_me boolean)
 language sql
 stable
 security definer
 set search_path = public
 as $$
   with best as (
-    select student_id, exam_id, max(score) as best_score, max(percentage) as best_pct,
-           (array_agg(student_name order by created_at desc))[1] as student_name
+    select student_id, exam_id, max(score) as best_score, max(percentage) as best_pct
       from public.exam_attempts
      group by student_id, exam_id
+  ), names as (
+    select distinct on (student_id) student_id, student_name
+      from public.exam_attempts
+     order by student_id, created_at desc
   ), per_student as (
-    select student_id,
-           (array_agg(student_name))[1] as student_name,
+    select b.student_id,
+           n.student_name,
            count(*) as completed_exams,
-           sum(best_score) as total_score,
-           round(avg(best_pct), 1) as avg_percentage
-      from best
-     group by student_id
+           sum(b.best_score) as total_score,
+           round(avg(b.best_pct), 1) as avg_percentage
+      from best b join names n using (student_id)
+     group by b.student_id, n.student_name
   )
   select rank() over (order by total_score desc, avg_percentage desc),
-         student_name, completed_exams, total_score, avg_percentage
+         student_name, completed_exams, total_score, avg_percentage,
+         (p_student_id is not null and student_id = p_student_id)
     from per_student
    order by total_score desc, avg_percentage desc
-   limit greatest(1, least(coalesce(p_limit, 50), 200));
+   limit greatest(1, least(coalesce(p_limit, 100), 500));
 $$;
 
 -- A student's own history (student_id is the random id stored on their device)
@@ -488,7 +534,7 @@ $$;
 grant execute on function public.get_exam_catalog() to anon, authenticated;
 grant execute on function public.get_exam_paper(text, text, integer) to anon, authenticated;
 grant execute on function public.submit_exam_paper(text, text, text, text, text[], jsonb, integer, text, text, numeric) to anon, authenticated;
-grant execute on function public.get_leaderboard(integer) to anon, authenticated;
+grant execute on function public.get_leaderboard(integer, text) to anon, authenticated;
 grant execute on function public.get_my_attempts(text) to anon, authenticated;
 
 -- ---------------------------------------------------------------------

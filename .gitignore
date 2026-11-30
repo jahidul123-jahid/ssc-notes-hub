@@ -42,10 +42,12 @@ chapter*.html
 generate_chapter*.cjs
 build_chapters_*.cjs
 source_notes/
-public/notes/
 test*
 
 
 
 # Local archive of duplicate/scratch files (not deployed)
 _archive/
+
+# Note PDFs in public/notes ARE deployed (they are served to students)
+!public/notes/*.pdf

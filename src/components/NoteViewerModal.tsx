@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import {
   X,
   Download,
@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { Note, Subject, Chapter } from '../types';
 import { useAudioReader } from '../context/AudioReaderContext';
+const PdfPageReader = lazy(() => import('./PdfPageReader'));
 import { useLanguage } from '../context/LanguageContext';
 
 interface NoteViewerModalProps {
@@ -199,7 +200,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
             </button>
 
             {/* Direct Fullscreen Link (when in reading mode) */}
-            {viewStep === 'reading' && note.fileURL.startsWith('http') && (
+            {viewStep === 'reading' && note.fileURL && (
               <a
                 href={note.fileURL}
                 target="_blank"
@@ -339,14 +340,16 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
         {/* ======================================================== */}
         {viewStep === 'reading' && (
           <div className="flex-1 flex flex-col bg-slate-900 overflow-hidden relative">
-            {/* Embedded In-Browser PDF Canvas */}
-            <iframe
-              src={note.fileURL.startsWith('http') 
-                ? `${note.fileURL}#toolbar=1&navpanes=0&scrollbar=1` 
-                : note.fileURL}
-              className="w-full flex-1 border-0 bg-white"
-              title={note.title}
-            />
+            {/* PDF pages rendered with PDF.js (works on phones too); images shown directly */}
+            {/\.(jpe?g|png|webp)(\?|$)/i.test(note.fileURL) ||['jpg', 'jpeg', 'png', 'webp'].includes((note.fileType || '').toLowerCase()) ? (
+              <div className="flex-1 overflow-y-auto bg-slate-200 p-3">
+                <img src={note.fileURL} alt={note.title} className="mx-auto max-w-3xl w-full h-auto bg-white shadow" />
+              </div>
+            ) : (
+              <Suspense fallback={<div className="flex-1 bg-slate-100" />}>
+                <PdfPageReader url={note.fileURL} onFallbackDownload={handleDownloadClick} />
+              </Suspense>
+            )}
 
             {/* Bottom Quick-Action Floating Strip */}
             <div className="p-3 bg-slate-800 border-t border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs text-white shrink-0">
@@ -358,7 +361,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
               </div>
 
               <div className="flex items-center gap-2">
-                {note.fileURL.startsWith('http') && (
+                {note.fileURL && (
                   <a
                     href={note.fileURL}
                     target="_blank"
@@ -396,7 +399,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
             </button>
 
             <div className="flex items-center gap-2 w-full sm:w-auto">
-              {note.fileURL.startsWith('http') && (
+              {note.fileURL && (
                 <a
                   href={note.fileURL}
                   target="_blank"

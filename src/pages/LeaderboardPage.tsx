@@ -9,6 +9,7 @@ export interface LeaderboardEntry {
   completedExams: number;
   totalScore?: number;
   avgPercentage?: number;
+  isMe?: boolean;
 }
 
 export const LeaderboardPage: React.FC = () => {
@@ -171,7 +172,7 @@ export const LeaderboardPage: React.FC = () => {
                       <tr
                         key={`${student.rank}-${student.studentName}`}
                         className={`hover:bg-slate-50/80 transition-colors ${
-                          isTop1 ? 'bg-amber-50/30' : ''
+                          student.isMe ? 'bg-brand-50 ring-2 ring-inset ring-brand-300' : isTop1 ? 'bg-amber-50/30' : ''
                         }`}
                       >
                         {/* Rank */}
@@ -195,6 +196,7 @@ export const LeaderboardPage: React.FC = () => {
                         <td className="py-4 px-6">
                           <span className="font-bold text-primaryText block">
                             {student.studentName}
+                            {student.isMe && <span className="ml-2 text-[10px] font-black px-1.5 py-0.5 rounded bg-brand-600 text-white align-middle">YOU</span>}
                           </span>
                         </td>
 

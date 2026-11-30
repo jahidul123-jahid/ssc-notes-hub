@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Mail, Send, CheckCircle2, MapPin, MessageCircle, ExternalLink, GraduationCap } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { getSupabaseClient } from '../supabase/config';
+import { OWNER_CONFIG } from '../firebase/config';
 
 export const ContactPage: React.FC = () => {
   const { isBn } = useLanguage();
@@ -10,8 +12,37 @@ export const ContactPage: React.FC = () => {
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [sending, setSending] = useState(false);
+
+  // Messages are stored in the database (owner gets a Telegram alert).
+  // If the server is unavailable, the student's email app opens instead —
+  // a message is never silently lost.
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSending(true);
+    let saved = false;
+    const sb = getSupabaseClient();
+    if (sb) {
+      try {
+        const { error } = await sb.from('contact_messages').insert({
+          name: name.trim().slice(0, 100),
+          email: email.trim().slice(0, 200),
+          subject: subject.trim().slice(0, 200),
+          message: message.trim().slice(0, 4000)
+        });
+        saved = !error;
+      } catch {
+        saved = false;
+      }
+    }
+    setSending(false);
+    if (!saved) {
+      const body = encodeURIComponent(`${message}
+
+— ${name} (${email})`);
+      window.location.href = `mailto:${OWNER_CONFIG.email}?subject=${encodeURIComponent(subject || 'SSC Note Box message')}&body=${body}`;
+      return;
+    }
     setSubmitted(true);
   };
 
@@ -178,7 +209,7 @@ export const ContactPage: React.FC = () => {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-500 to-violetAccent text-white px-8 py-3.5 rounded-xl font-bold shadow-soft hover:shadow-soft-hover transition-all min-h-[48px] active:scale-95 touch-manipulation select-none"
                 >
                   <Send className="w-4 h-4" />
-                  <span>{isBn ? 'বার্তা প্রেরণ করুন' : 'Send Message'}</span>
+                  <span>{sending ? 'Sending...' : 'Send Message'}</span>
                 </button>
               </div>
             </form>

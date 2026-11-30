@@ -55,6 +55,7 @@ export interface LeaderboardRow {
   completedExams: number;
   totalScore: number;
   avgPercentage: number;
+  isMe?: boolean;
 }
 
 const MODEL_TEST_SIZE = 25;
@@ -368,14 +369,15 @@ export const examService = {
     const sb = getSupabaseClient();
     if (sb) {
       try {
-        const { data, error } = await sb.rpc('get_leaderboard', { p_limit: 100 });
+        const { data, error } = await sb.rpc('get_leaderboard', { p_limit: 200, p_student_id: studentService.getStudentId() });
         if (!error && Array.isArray(data)) {
           return data.map((r: any) => ({
             rank: Number(r.rank),
             studentName: r.student_name,
             completedExams: Number(r.completed_exams),
             totalScore: Number(r.total_score),
-            avgPercentage: Number(r.avg_percentage)
+            avgPercentage: Number(r.avg_percentage),
+            isMe: !!r.is_me
           }));
         }
       } catch {
@@ -395,7 +397,8 @@ export const examService = {
       studentName: attempts[0].studentName,
       completedExams: list.length,
       totalScore: list.reduce((s, a) => s + a.score, 0),
-      avgPercentage: Math.round((list.reduce((s, a) => s + a.percentage, 0) / list.length) * 10) / 10
+      avgPercentage: Math.round((list.reduce((s, a) => s + a.percentage, 0) / list.length) * 10) / 10,
+      isMe: true
     }];
   },
 
