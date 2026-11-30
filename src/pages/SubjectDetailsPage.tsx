@@ -305,6 +305,11 @@ export const SubjectDetailsPage: React.FC<SubjectDetailsPageProps> = ({
                           Notes {noteCount}
                         </span>
                       )}
+                      {noteCount === 0 && (
+                        <span className="hidden min-[400px]:inline-flex items-center px-2 py-1 rounded-lg bg-slate-50 text-slate-500 text-[11px] font-bold border border-slate-200">
+                          Coming soon
+                        </span>
+                      )}
                       {exam && (
                         <Link
                           to={`/exams/${exam.examId}`}
