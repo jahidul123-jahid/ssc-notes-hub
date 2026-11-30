@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { AlertTriangle, Loader2 } from 'lucide-react';
+import { AlertTriangle, Loader2, ZoomIn, ZoomOut, Maximize2 } from 'lucide-react';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -20,6 +20,9 @@ export const PdfPageReader: React.FC<Props> = ({ url, onFallbackDownload }) => {
   const [doc, setDoc] = useState<PDFDocumentProxy | null>(null);
   const [error, setError] = useState('');
   const [progress, setProgress] = useState(0);
+  const [zoom, setZoom] = useState(1);
+  const [currentPage, setCurrentPage] = useState(1);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -71,12 +74,51 @@ export const PdfPageReader: React.FC<Props> = ({ url, onFallbackDownload }) => {
     );
   }
 
+  const changeZoom = (next: number) => setZoom(Math.min(3, Math.max(1, Math.round(next * 4) / 4)));
+
+  // Track which page is in view for the page counter
+  const onScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const pages = el.querySelectorAll<HTMLElement>('[data-page]');
+    const mid = el.scrollTop + el.clientHeight / 3;
+    let current = 1;
+    pages.forEach(p => {
+      if (p.offsetTop <= mid) current = Number(p.dataset.page);
+    });
+    setCurrentPage(current);
+  };
+
   return (
-    <div className="flex-1 overflow-y-auto bg-slate-200 px-2 py-3 sm:px-4" style={{ WebkitOverflowScrolling: 'touch' }}>
-      <div className="mx-auto max-w-3xl space-y-3">
-        {Array.from({ length: doc.numPages }, (_, i) => (
-          <PdfPage key={i} doc={doc} pageNumber={i + 1} total={doc.numPages} />
-        ))}
+    <div className="flex-1 flex flex-col min-h-0 bg-slate-200 relative">
+      <div
+        ref={scrollRef}
+        onScroll={onScroll}
+        className="flex-1 overflow-auto px-2 py-3 sm:px-4"
+        style={{ WebkitOverflowScrolling: 'touch' }}
+      >
+        <div className="mx-auto space-y-3" style={{ width: zoom === 1 ? undefined : `${zoom * 100}%`, maxWidth: zoom === 1 ? '48rem' : 'none' }}>
+          {Array.from({ length: doc.numPages }, (_, i) => (
+            <PdfPage key={`${zoom}-${i}`} doc={doc} pageNumber={i + 1} total={doc.numPages} />
+          ))}
+        </div>
+      </div>
+
+      {/* Floating zoom + page controls */}
+      <div className="absolute right-3 bottom-3 flex items-center gap-1 bg-slate-900/85 text-white rounded-full px-1.5 py-1 shadow-lg">
+        <button type="button" aria-label="Zoom out" onClick={() => changeZoom(zoom - 0.5)} disabled={zoom <= 1} className="p-2 rounded-full hover:bg-white/15 disabled:opacity-40 cursor-pointer">
+          <ZoomOut className="w-4 h-4" />
+        </button>
+        <span className="text-[11px] font-bold w-10 text-center">{Math.round(zoom * 100)}%</span>
+        <button type="button" aria-label="Zoom in" onClick={() => changeZoom(zoom + 0.5)} disabled={zoom >= 3} className="p-2 rounded-full hover:bg-white/15 disabled:opacity-40 cursor-pointer">
+          <ZoomIn className="w-4 h-4" />
+        </button>
+        {zoom !== 1 && (
+          <button type="button" aria-label="Fit to width" onClick={() => setZoom(1)} className="p-2 rounded-full hover:bg-white/15 cursor-pointer">
+            <Maximize2 className="w-4 h-4" />
+          </button>
+        )}
+        <span className="text-[11px] font-semibold px-2 border-l border-white/20">{currentPage} / {doc.numPages}</span>
       </div>
     </div>
   );
@@ -138,7 +180,7 @@ const PdfPage: React.FC<{ doc: PDFDocumentProxy; pageNumber: number; total: numb
   }, [visible, doc, pageNumber]);
 
   return (
-    <div ref={wrapRef} className="relative bg-white shadow rounded-sm overflow-hidden">
+    <div ref={wrapRef} data-page={pageNumber} className="relative bg-white shadow rounded-sm overflow-hidden">
       <canvas
         ref={canvasRef}
         className="block w-full h-auto"

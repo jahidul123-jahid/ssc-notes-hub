@@ -144,7 +144,8 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-primaryText text-xs font-bold transition-all shrink-0 active:scale-95"
               >
                 <ArrowLeft className="w-4 h-4 text-brand-600" />
-                <span>{'Back to Info'}</span>
+                <span className="hidden sm:inline">Back to Info</span>
+                <span className="sm:hidden">Back</span>
               </button>
             ) : (
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
@@ -152,8 +153,8 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
               </div>
             )}
 
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="min-w-0 flex-1">
+              <div className={`items-center gap-1.5 sm:gap-2 ${viewStep === 'reading' ? 'hidden sm:flex' : 'flex'}`}>
                 <span className="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase tracking-wider">
                   PDF Note
                 </span>
@@ -215,7 +216,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
 
             <button
               onClick={handleCopyLink}
-              className="min-h-[40px] min-w-[40px] flex items-center justify-center text-secondaryText hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-colors relative active:scale-95"
+              className={`min-h-[40px] min-w-[40px] ${viewStep === 'reading' ? 'hidden sm:flex' : 'flex'} items-center justify-center text-secondaryText hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-colors relative active:scale-95`}
               title={t('tooltip_copy')}
               aria-label="Copy link"
             >
@@ -229,7 +230,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
 
             <button
               onClick={handleShare}
-              className="min-h-[40px] min-w-[40px] flex items-center justify-center text-secondaryText hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-colors active:scale-95"
+              className={`min-h-[40px] min-w-[40px] ${viewStep === 'reading' ? 'hidden sm:flex' : 'flex'} items-center justify-center text-secondaryText hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-colors active:scale-95`}
               title={t('tooltip_share')}
               aria-label="Share note"
             >
@@ -239,7 +240,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
             {onReport && (
               <button
                 onClick={() => onReport(note)}
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center text-secondaryText hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors active:scale-95"
+                className={`min-h-[40px] min-w-[40px] ${viewStep === 'reading' ? 'hidden sm:flex' : 'flex'} items-center justify-center text-secondaryText hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors active:scale-95`}
                 title={t('tooltip_report')}
                 aria-label="Report note"
               >
