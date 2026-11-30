@@ -91,13 +91,17 @@ export const ExamTakingPage: React.FC = () => {
   // Lock the AI assistant while an exam is running
   useEffect(() => {
     if (phase !== 'running') return;
-    sessionStorage.setItem('ssc_active_exam_in_progress', 'true');
-    localStorage.setItem('ssc_active_exam_id', examId);
+    // Lock expires on its own when the exam time is over (even if the tab is closed)
+    const until = startedAt + (meta?.durationMinutes || 30) * 60 * 1000;
+    try {
+      localStorage.setItem('ssc_active_exam_lock', JSON.stringify({ examId, until }));
+    } catch {
+      // ignore
+    }
     return () => {
-      sessionStorage.removeItem('ssc_active_exam_in_progress');
-      localStorage.removeItem('ssc_active_exam_id');
+      localStorage.removeItem('ssc_active_exam_lock');
     };
-  }, [phase, examId]);
+  }, [phase, examId, startedAt, meta]);
 
   // Persist progress so a refresh does not lose answers
   useEffect(() => {

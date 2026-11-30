@@ -46,10 +46,17 @@ export const SSC_AI_PROMPTS: AISubjectPrompt[] = [
 export function isExamActive(): boolean {
   if (typeof window === 'undefined') return false;
   try {
-    const inSession = Boolean(sessionStorage.getItem('ssc_active_exam_in_progress'));
-    const inPath = window.location.pathname.startsWith('/exams/') && !window.location.pathname.includes('/result');
-    const activeExamId = localStorage.getItem('ssc_active_exam_id');
-    return Boolean(inSession || inPath || activeExamId);
+    // Old builds stored a lock that never expired; clear it
+    localStorage.removeItem('ssc_active_exam_id');
+    sessionStorage.removeItem('ssc_active_exam_in_progress');
+    const raw = localStorage.getItem('ssc_active_exam_lock');
+    if (!raw) return false;
+    const lock = JSON.parse(raw) as { until: number };
+    if (!lock?.until || Date.now() > lock.until) {
+      localStorage.removeItem('ssc_active_exam_lock');
+      return false;
+    }
+    return true;
   } catch {
     return false;
   }
