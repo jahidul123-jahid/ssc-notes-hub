@@ -6,7 +6,7 @@ export type NoteGroupKey = 'hard' | 'soft' | 'hand' | 'other';
 
 // Order matters: the clear AI-made notes come first, then the handwritten copy.
 const GROUPS: { key: NoteGroupKey; title: string; hint: string }[] = [
-  { key: 'soft', title: '📘 Complete clear notes (AI-made)', hint: 'Easy-to-read typed notes for the whole chapter' },
+  { key: 'soft', title: '📘 Complete clear notes', hint: 'Easy-to-read typed notes for the whole chapter' },
   { key: 'hard', title: '✍️ Original handwritten notes', hint: 'Full scanned handwritten copy' },
   { key: 'hand', title: '📒 Handnotes & summaries', hint: 'Key parts of the chapter' },
   { key: 'other', title: '📎 Other notes shared by students', hint: 'Approved student uploads' }
