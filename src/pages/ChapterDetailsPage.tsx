@@ -272,6 +272,7 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
           onOpenUpload={() => onOpenUpload(subject.subjectId, chapter.chapterId)}
           backLink={`/subject/${subject.subjectId}`}
           backLinkText={`Back to ${displaySubjectName} chapters`}
+          comingSoon={notes.length === 0}
         />
       ) : (
         <GroupedNotes
