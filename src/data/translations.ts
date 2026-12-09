@@ -17,9 +17,9 @@ export const translations: Record<Language, Record<string, string>> = {
     owner_panel: "Owner Control Panel",
 
     // Hero
-    hero_title_1: "Chapter-wise SSC notes",
-    hero_title_2: "Read, share and test yourself",
-    hero_subtitle: "An open note-sharing platform for SSC students. Read chapter notes, share your own and practise with model tests.",
+    hero_title_1: "Learn Together,",
+    hero_title_2: "Grow Together",
+    hero_subtitle: "An open note-sharing educational platform for SSC students. Share your notes, learn from fellow classmates across the nation.",
     hero_view_subjects: "Explore Subjects",
     hero_share_note: "Share Notes",
 
@@ -137,9 +137,9 @@ export const translations: Record<Language, Record<string, string>> = {
     owner_panel: "মালিক কন্ট্রোল প্যানেল",
 
     // Hero
-    hero_title_1: "SSC-র নোট, অধ্যায় ধরে ধরে",
-    hero_title_2: "পড়ো, শেয়ার করো, যাচাই করো",
-    hero_subtitle: "SSC শিক্ষার্থীদের জন্য উন্মুক্ত নোট শেয়ারিং প্ল্যাটফর্ম। অধ্যায়ের নোট পড়ো, নিজের নোট শেয়ার করো, মডেল টেস্টে নিজেকে যাচাই করো।",
+    hero_title_1: "একসাথে শিখি,",
+    hero_title_2: "একসাথে এগিয়ে যাই",
+    hero_subtitle: "SSC শিক্ষার্থীদের জন্য একটি উন্মুক্ত নোট শেয়ারিং প্ল্যাটফর্ম। নিজের নোট শেয়ার করো, অন্যদের নোট থেকে শিখো।",
     hero_view_subjects: "সকল বিষয় দেখুন",
     hero_share_note: "নোট শেয়ার করুন",
 
