@@ -134,20 +134,17 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
       </nav>
 
       {/* Hero Banner */}
-      <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent p-6 sm:p-10 text-white shadow-soft border border-white/20 backdrop-blur-md overflow-hidden flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        {/* Ambient blur lighting */}
-        <div className="absolute -top-12 -left-12 w-48 h-48 bg-white/20 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-12 -right-12 w-56 h-56 bg-brand-400/30 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative rounded-2xl sm:rounded-3xl bg-white p-6 sm:p-10 text-primaryText border border-cardBorder border border-cardBorder overflow-hidden flex flex-col md:flex-row md:items-center md:justify-between gap-6">
 
         <div className="relative z-10 space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white border border-white/25 text-xs font-bold backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-primaryText border border-cardBorder text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
             <span>NCTB SSC resource library</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-black text-white leading-tight drop-shadow-xs">
+          <h1 className="text-2xl sm:text-4xl font-semibold text-primaryText leading-tight">
             SSC Study Resource Center
           </h1>
-          <p className="text-white/90 text-xs sm:text-sm leading-relaxed font-medium">
+          <p className="text-secondaryText text-xs sm:text-sm leading-relaxed font-medium">
             Previous years' board questions from every board, creative (CQ) and MCQ sheets, chapter-wise shortcut suggestions and model tests — download in one click.
           </p>
         </div>
@@ -155,7 +152,7 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
         <div className="relative z-10 shrink-0">
           <button
             onClick={() => onOpenUpload()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-50 text-brand-700 px-6 py-3.5 rounded-xl font-black text-sm sm:text-base shadow-soft transition-all cursor-pointer active:scale-95 border border-white/40"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-700 text-brand-700 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base shadow-soft transition-colors cursor-pointer active:scale-[0.98] border border-cardBorder"
           >
             <Share2 className="w-5 h-5 text-brand-600" />
             <span>Share your resource</span>
@@ -172,7 +169,7 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                 isActive
                   ? 'bg-brand-600 text-white shadow-soft'
                   : 'bg-white text-secondaryText hover:text-primaryText border border-cardBorder hover:bg-slate-50'
@@ -247,7 +244,7 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
       {/* Results Count & Current Filter Badge */}
       <div className="flex items-center justify-between text-xs sm:text-sm font-semibold text-secondaryText px-1">
         <span>
-          Found <strong className="text-brand-600 font-bold">{filteredResources.length}</strong> resources
+          Found <strong className="text-brand-600 font-semibold">{filteredResources.length}</strong> resources
         </span>
         {(selectedCategory !== 'all' || selectedSubjectId !== 'all' || searchQuery) && (
           <button
@@ -286,7 +283,7 @@ export const ResourceCenterPage: React.FC<ResourceCenterPageProps> = ({
       ) : (
         <div className="bg-white rounded-2xl border border-cardBorder p-12 text-center space-y-3">
           <BookOpen className="w-12 h-12 text-slate-300 mx-auto" />
-          <h3 className="text-lg font-bold text-primaryText">No resources found</h3>
+          <h3 className="text-lg font-semibold text-primaryText">No resources found</h3>
           <p className="text-xs sm:text-sm text-secondaryText max-w-md mx-auto">
             No resources match your filters or search. Reset the filters and try again.
           </p>

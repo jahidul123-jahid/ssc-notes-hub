@@ -113,15 +113,12 @@ export const StudentDashboardPage: React.FC = () => {
       <div className="max-w-6xl mx-auto space-y-8">
 
         {/* Dashboard Hero Header */}
-        <div className="bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent rounded-3xl p-6 sm:p-8 text-white shadow-soft border border-white/20 relative overflow-hidden backdrop-blur-md">
-          {/* Ambient blur lighting */}
-          <div className="absolute -top-12 -left-12 w-48 h-48 bg-white/20 rounded-full blur-2xl pointer-events-none" />
-          <div className="absolute -bottom-12 -right-12 w-56 h-56 bg-brand-400/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-white rounded-2xl p-6 sm:p-8 text-primaryText border border-cardBorder border border-cardBorder relative overflow-hidden">
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-semibold border border-white/25 backdrop-blur-md">
-                <Sparkles className="w-3.5 h-3.5 text-white" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-primaryText text-xs font-semibold border border-cardBorder">
+                <Sparkles className="w-3.5 h-3.5 text-primaryText" />
                 My Progress Dashboard
               </div>
               <div className="flex items-center gap-2">
@@ -147,7 +144,7 @@ export const StudentDashboardPage: React.FC = () => {
                     />
                     <button
                       type="submit"
-                      className="p-1.5 rounded-xl bg-emerald-500 text-white hover:bg-emerald-600 shadow-xs"
+                      className="p-1.5 rounded-xl bg-emerald-500 text-primaryText hover:bg-emerald-600 shadow-xs"
                       title="Save"
                     >
                       <Save className="w-4 h-4" />
@@ -155,7 +152,7 @@ export const StudentDashboardPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setIsEditingName(false)}
-                      className="p-1.5 rounded-xl bg-white/20 text-white hover:bg-white/30"
+                      className="p-1.5 rounded-xl bg-slate-100 text-primaryText hover:bg-slate-100"
                       title="Cancel"
                     >
                       <CloseIcon className="w-4 h-4" />
@@ -163,7 +160,7 @@ export const StudentDashboardPage: React.FC = () => {
                   </form>
                 ) : (
                   <>
-                    <h1 className="text-2xl sm:text-3xl font-black">
+                    <h1 className="text-2xl sm:text-3xl font-semibold">
                       Welcome, {studentName}! 👋
                     </h1>
                     <button
@@ -171,7 +168,7 @@ export const StudentDashboardPage: React.FC = () => {
                         setTempName(studentName);
                         setIsEditingName(true);
                       }}
-                      className="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white/90 hover:text-white transition-colors"
+                      className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-100 text-secondaryText hover:text-white transition-colors"
                       title="Change name"
                     >
                       <Edit2 className="w-4 h-4" />
@@ -179,32 +176,32 @@ export const StudentDashboardPage: React.FC = () => {
                   </>
                 )}
               </div>
-              <p className="text-white/90 text-xs sm:text-sm max-w-xl">
+              <p className="text-secondaryText text-xs sm:text-sm max-w-xl">
                 See your exam results, strong and weak topics, and study streak at a glance.
               </p>
             </div>
 
             {/* Streak & Quick Score Badge */}
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-3 bg-white/15 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/25 shadow-xs">
-                <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-amber-300">
-                  <Flame className="w-6 h-6 animate-bounce" />
+              <div className="flex items-center gap-3 bg-slate-100 px-5 py-3 rounded-2xl border border-cardBorder shadow-xs">
+                <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-brand-600">
+                  <Flame className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="text-xs text-white/80 font-medium">Daily streak</div>
-                  <div className="text-xl font-black text-amber-300">
+                  <div className="text-xs text-secondaryText font-medium">Daily streak</div>
+                  <div className="text-xl font-semibold text-brand-600">
                     {totalExams > 0 ? '3 days 🔥' : '1 day'}
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 bg-white/15 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/25 shadow-xs">
-                <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-emerald-300">
+              <div className="flex items-center gap-3 bg-slate-100 px-5 py-3 rounded-2xl border border-cardBorder shadow-xs">
+                <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-emerald-300">
                   <Zap className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="text-xs text-white/80 font-medium">Average score</div>
-                  <div className="text-xl font-black text-white">{avgPercentage}%</div>
+                  <div className="text-xs text-secondaryText font-medium">Average score</div>
+                  <div className="text-xl font-semibold text-primaryText">{avgPercentage}%</div>
                 </div>
               </div>
             </div>
@@ -219,7 +216,7 @@ export const StudentDashboardPage: React.FC = () => {
             </div>
             <div>
               <div className="text-xs text-slate-500 font-medium">Exams taken</div>
-              <div className="text-2xl font-black text-slate-800">{totalExams}</div>
+              <div className="text-2xl font-semibold text-slate-800">{totalExams}</div>
             </div>
           </div>
 
@@ -229,7 +226,7 @@ export const StudentDashboardPage: React.FC = () => {
             </div>
             <div>
               <div className="text-xs text-slate-500 font-medium">Correct answers</div>
-              <div className="text-2xl font-black text-emerald-600">{totalCorrect}</div>
+              <div className="text-2xl font-semibold text-emerald-600">{totalCorrect}</div>
             </div>
           </div>
 
@@ -239,7 +236,7 @@ export const StudentDashboardPage: React.FC = () => {
             </div>
             <div>
               <div className="text-xs text-slate-500 font-medium">Wrong answers</div>
-              <div className="text-2xl font-black text-rose-600">{totalIncorrect}</div>
+              <div className="text-2xl font-semibold text-rose-600">{totalIncorrect}</div>
             </div>
           </div>
 
@@ -249,23 +246,23 @@ export const StudentDashboardPage: React.FC = () => {
             </div>
             <div>
               <div className="text-xs text-slate-500 font-medium">Total practice time</div>
-              <div className="text-2xl font-black text-slate-800">{totalMinutesSpent} min</div>
+              <div className="text-2xl font-semibold text-slate-800">{totalMinutesSpent} min</div>
             </div>
           </div>
         </div>
 
         {/* ================= MY RANK & LEADERBOARD SECTION ================= */}
-        <div className="bg-gradient-to-r from-amber-500/10 via-brand-50/50 to-amber-500/10 rounded-3xl p-5 sm:p-7 border border-amber-200/80 shadow-soft space-y-4">
+        <div className="bg-amber-500/10 rounded-2xl p-5 sm:p-7 border border-amber-200/80 shadow-soft space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-amber-200/60">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-md">
                 <Trophy className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-xs font-bold text-amber-800 uppercase tracking-wider block">
+                <span className="text-xs font-semibold text-amber-800 block">
                   My Ranking
                 </span>
-                <h3 className="text-lg sm:text-xl font-black text-primaryText">
+                <h3 className="text-lg sm:text-xl font-semibold text-primaryText">
                   {totalExams > 0 
                     ? `Global position: #${totalExams > 0 ? Math.max(1, 9 - Math.min(8, Math.floor((totalScore * 10) / 200))) : 9} (${Math.round(totalScore * 10)} points)`
                     : 'Take an exam to join the national ranking'}
@@ -278,7 +275,7 @@ export const StudentDashboardPage: React.FC = () => {
 
             <Link
               to="/leaderboard"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-soft transition-all shrink-0 active:scale-95"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm shadow-soft transition-colors shrink-0 active:scale-[0.98]"
             >
               <span>View full leaderboard</span>
               <ChevronRight className="w-4 h-4" />
@@ -289,35 +286,35 @@ export const StudentDashboardPage: React.FC = () => {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-1 text-center">
             <div className="bg-white/80 p-3 rounded-2xl border border-amber-200/70 shadow-xs">
               <span className="text-[11px] font-semibold text-slate-500 block">Global rank</span>
-              <span className="text-base font-black text-amber-900">
+              <span className="text-base font-semibold text-amber-900">
                 #{totalExams > 0 ? Math.max(1, 9 - Math.min(8, Math.floor((totalScore * 10) / 200))) : 9}
               </span>
             </div>
             <div className="bg-white/80 p-3 rounded-2xl border border-amber-200/70 shadow-xs">
               <span className="text-[11px] font-semibold text-slate-500 block">Weekly rank</span>
-              <span className="text-base font-black text-brand-700">
+              <span className="text-base font-semibold text-brand-700">
                 #{totalExams > 0 ? Math.max(1, Math.max(1, 9 - Math.min(8, Math.floor((totalScore * 10) / 200))) - 1) : 8}
               </span>
             </div>
             <div className="bg-white/80 p-3 rounded-2xl border border-amber-200/70 shadow-xs">
               <span className="text-[11px] font-semibold text-slate-500 block">Monthly rank</span>
-              <span className="text-base font-black text-indigo-700">
+              <span className="text-base font-semibold text-indigo-700">
                 #{totalExams > 0 ? Math.max(1, 9 - Math.min(8, Math.floor((totalScore * 10) / 200))) : 9}
               </span>
             </div>
             <div className="bg-white/80 p-3 rounded-2xl border border-amber-200/70 shadow-xs">
               <span className="text-[11px] font-semibold text-slate-500 block">Subject rank</span>
-              <span className="text-base font-black text-emerald-700">
+              <span className="text-base font-semibold text-emerald-700">
                 #{totalExams > 0 ? Math.max(1, Math.floor(Math.max(1, 9 - Math.min(8, Math.floor((totalScore * 10) / 200))) / 2) + 1) : 5}
               </span>
             </div>
             <div className="bg-white/80 p-3 rounded-2xl border border-amber-200/70 shadow-xs">
               <span className="text-[11px] font-semibold text-slate-500 block">Total points</span>
-              <span className="text-base font-black text-amber-600">{Math.round(totalScore * 10)}</span>
+              <span className="text-base font-semibold text-amber-600">{Math.round(totalScore * 10)}</span>
             </div>
             <div className="bg-white/80 p-3 rounded-2xl border border-amber-200/70 shadow-xs">
               <span className="text-[11px] font-semibold text-slate-500 block">Students ahead</span>
-              <span className="text-base font-black text-slate-700">
+              <span className="text-base font-semibold text-slate-700">
                 {Math.max(0, (totalExams > 0 ? Math.max(1, 9 - Math.min(8, Math.floor((totalScore * 10) / 200))) : 9) - 1)}
               </span>
             </div>
@@ -329,9 +326,9 @@ export const StudentDashboardPage: React.FC = () => {
 
           {/* Left 2 Cols: Recent Exam History */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs">
+            <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
               <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                <h2 className="text-lg font-bold text-slate-800 flex items-center gap-2">
+                <h2 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
                   <BarChart2 className="w-5 h-5 text-emerald-600" />
                   Recent exam history
                 </h2>
@@ -354,7 +351,7 @@ export const StudentDashboardPage: React.FC = () => {
                   <p className="text-sm font-medium">You haven't taken any exam yet.</p>
                   <Link
                     to="/exams"
-                    className="inline-block mt-2 px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold"
+                    className="inline-block mt-2 px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-semibold"
                   >
                     Start an exam now
                   </Link>
@@ -370,7 +367,7 @@ export const StudentDashboardPage: React.FC = () => {
                     return (
                       <div key={attId} className="py-4 flex items-center justify-between gap-4">
                         <div className="space-y-1">
-                          <h4 className="font-bold text-slate-800 text-sm">{title}</h4>
+                          <h4 className="font-semibold text-slate-800 text-sm">{title}</h4>
                           <div className="flex items-center gap-3 text-xs text-slate-500">
                             <span className="flex items-center gap-1">
                               <Calendar className="w-3 h-3 text-slate-400" />
@@ -383,7 +380,7 @@ export const StudentDashboardPage: React.FC = () => {
 
                         <div className="flex items-center gap-3 shrink-0">
                           <div className="text-right">
-                            <div className={`font-black text-sm ${
+                            <div className={`font-semibold text-sm ${
                               isPassed ? 'text-emerald-600' : 'text-rose-600'
                             }`}>
                               {att.score} / {att.totalMarks}
@@ -411,8 +408,8 @@ export const StudentDashboardPage: React.FC = () => {
 
           {/* Right 1 Col: Badges & Gamification */}
           <div className="space-y-4">
-            <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-4">
-              <h2 className="text-lg font-bold text-slate-800 flex items-center gap-2">
+            <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+              <h2 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
                 <Award className="w-5 h-5 text-amber-500" />
                 Badges & Medals
               </h2>
@@ -426,7 +423,7 @@ export const StudentDashboardPage: React.FC = () => {
                   return (
                     <div
                       key={b.id}
-                      className={`p-3.5 rounded-2xl border transition-all flex items-center gap-3.5 ${
+                      className={`p-3.5 rounded-2xl border transition-colors flex items-center gap-3.5 ${
                         isUnlocked
                           ? 'border-amber-200 bg-amber-50/40 text-slate-800'
                           : 'border-slate-100 bg-slate-50/60 opacity-60'
@@ -437,9 +434,9 @@ export const StudentDashboardPage: React.FC = () => {
                       </span>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
-                          <h4 className="font-bold text-xs sm:text-sm text-slate-900 truncate">{b.name}</h4>
+                          <h4 className="font-semibold text-xs sm:text-sm text-slate-900 truncate">{b.name}</h4>
                           {isUnlocked && (
-                            <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">
+                            <span className="text-[10px] font-semibold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">
                               Unlocked
                             </span>
                           )}

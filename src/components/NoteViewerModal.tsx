@@ -122,11 +122,11 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5 pb-safe animate-fade-in"
+      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/75 flex items-center justify-center p-2 sm:p-5 pb-safe animate-fade-in"
       onClick={handleClose}
     >
       <div
-        className={`relative bg-white w-full rounded-2xl sm:rounded-3xl shadow-2xl border border-cardBorder overflow-hidden my-auto flex flex-col transition-all duration-300 ${
+        className={`relative bg-white w-full rounded-2xl sm:rounded-3xl shadow-2xl border border-cardBorder overflow-hidden my-auto flex flex-col transition-colors duration-300 ${
           viewStep === 'reading' 
             ? 'max-w-5xl h-[94vh] h-[94dvh]' 
             : 'max-w-3xl max-h-[90vh] max-h-[90dvh]'
@@ -141,7 +141,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
             {viewStep === 'reading' ? (
               <button
                 onClick={() => setViewStep('overview')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-primaryText text-xs font-bold transition-all shrink-0 active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-primaryText text-xs font-semibold transition-colors shrink-0 active:scale-[0.98]"
               >
                 <ArrowLeft className="w-4 h-4 text-brand-600" />
                 <span className="hidden sm:inline">Back to Info</span>
@@ -155,7 +155,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
 
             <div className="min-w-0 flex-1">
               <div className={`items-center gap-1.5 sm:gap-2 ${viewStep === 'reading' ? 'hidden sm:flex' : 'flex'}`}>
-                <span className="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase tracking-wider">
+                <span className="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                   PDF Note
                 </span>
                 {subject && (
@@ -169,7 +169,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                   </span>
                 )}
               </div>
-              <h2 className="text-sm sm:text-base font-bold text-primaryText truncate mt-0.5">
+              <h2 className="text-sm sm:text-base font-semibold text-primaryText truncate mt-0.5">
                 {note.title}
               </h2>
             </div>
@@ -179,7 +179,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
             {/* AI Audio Reader Button */}
             <button
               onClick={handleToggleAudio}
-              className={`min-h-[40px] px-3 flex items-center gap-1.5 rounded-xl font-bold text-xs transition-all active:scale-95 ${
+              className={`min-h-[40px] px-3 flex items-center gap-1.5 rounded-xl font-semibold text-xs transition-colors active:scale-[0.98] ${
                 isCurrentNotePlaying
                   ? 'bg-brand-600 text-white shadow-soft animate-pulse'
                   : 'bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200/80'
@@ -206,7 +206,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                 href={note.fileURL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[40px] px-3 hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-primaryText text-xs font-bold transition-colors"
+                className="min-h-[40px] px-3 hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-primaryText text-xs font-semibold transition-colors"
                 title="Read full screen in a new tab"
               >
                 <Maximize2 className="w-3.5 h-3.5 text-brand-600" />
@@ -216,7 +216,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
 
             <button
               onClick={handleCopyLink}
-              className={`min-h-[40px] min-w-[40px] ${viewStep === 'reading' ? 'hidden sm:flex' : 'flex'} items-center justify-center text-secondaryText hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-colors relative active:scale-95`}
+              className={`min-h-[40px] min-w-[40px] ${viewStep === 'reading' ? 'hidden sm:flex' : 'flex'} items-center justify-center text-secondaryText hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-colors relative active:scale-[0.98]`}
               title={t('tooltip_copy')}
               aria-label="Copy link"
             >
@@ -230,7 +230,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
 
             <button
               onClick={handleShare}
-              className={`min-h-[40px] min-w-[40px] ${viewStep === 'reading' ? 'hidden sm:flex' : 'flex'} items-center justify-center text-secondaryText hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-colors active:scale-95`}
+              className={`min-h-[40px] min-w-[40px] ${viewStep === 'reading' ? 'hidden sm:flex' : 'flex'} items-center justify-center text-secondaryText hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-colors active:scale-[0.98]`}
               title={t('tooltip_share')}
               aria-label="Share note"
             >
@@ -240,7 +240,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
             {onReport && (
               <button
                 onClick={() => onReport(note)}
-                className={`min-h-[40px] min-w-[40px] ${viewStep === 'reading' ? 'hidden sm:flex' : 'flex'} items-center justify-center text-secondaryText hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors active:scale-95`}
+                className={`min-h-[40px] min-w-[40px] ${viewStep === 'reading' ? 'hidden sm:flex' : 'flex'} items-center justify-center text-secondaryText hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors active:scale-[0.98]`}
                 title={t('tooltip_report')}
                 aria-label="Report note"
               >
@@ -250,7 +250,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
 
             <button
               onClick={handleClose}
-              className="min-h-[40px] min-w-[40px] flex items-center justify-center text-secondaryText hover:text-primaryText hover:bg-slate-100 rounded-xl transition-colors active:scale-95"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center text-secondaryText hover:text-primaryText hover:bg-slate-100 rounded-xl transition-colors active:scale-[0.98]"
               aria-label="Close viewer"
             >
               <X className="w-5 h-5" />
@@ -266,7 +266,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
             {/* Top Clean Smart Card */}
             <div className="bg-white rounded-2xl p-5 sm:p-6 border border-cardBorder shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1.5">
-                <h3 className="text-lg sm:text-xl font-bold text-primaryText leading-snug">
+                <h3 className="text-lg sm:text-xl font-semibold text-primaryText leading-snug">
                   {note.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-secondaryText font-medium">
@@ -278,7 +278,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
               <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
                 <button
                   onClick={() => setViewStep('reading')}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow-soft hover:shadow-soft-hover transition-all active:scale-95 min-h-[44px]"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-soft hover:shadow-soft-hover transition-colors active:scale-[0.98] min-h-[44px]"
                 >
                   <BookOpen className="w-4 h-4" />
                   <span>Read PDF</span>
@@ -287,9 +287,9 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                 <button
                   onClick={handleDownloadClick}
                   disabled={isDownloading}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-primaryText font-bold px-4 py-2.5 rounded-xl text-sm transition-all active:scale-95 disabled:opacity-75 min-h-[44px]"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-primaryText font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors active:scale-[0.98] disabled:opacity-75 min-h-[44px]"
                 >
-                  <Download className={`w-4 h-4 ${isDownloading ? 'animate-bounce text-brand-600' : ''}`} />
+                  <Download className={`w-4 h-4 ${isDownloading ? ' text-brand-600' : ''}`} />
                   <span>{isDownloading ? 'Downloading...' : 'Download'}</span>
                 </button>
               </div>
@@ -299,7 +299,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
             <div className="bg-white p-5 rounded-2xl border border-cardBorder shadow-soft space-y-4">
               <div className="flex items-center gap-2 pb-3 border-b border-cardBorder/60">
                 <User className="w-4 h-4 text-brand-600" />
-                <h4 className="text-xs font-bold text-primaryText uppercase tracking-wider">
+                <h4 className="text-xs font-semibold text-primaryText">
                   Student details
                 </h4>
               </div>
@@ -307,7 +307,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div>
                   <span className="text-xs text-secondaryText block mb-0.5">Student name</span>
-                  <span className="font-bold text-primaryText text-base">{note.studentName || '—'}</span>
+                  <span className="font-semibold text-primaryText text-base">{note.studentName || '—'}</span>
                 </div>
 
                 <div>
@@ -377,9 +377,9 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                 <button
                   onClick={handleDownloadClick}
                   disabled={isDownloading}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-all shadow active:scale-95 disabled:opacity-75"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-colors shadow active:scale-[0.98] disabled:opacity-75"
                 >
-                  <Download className={`w-3.5 h-3.5 ${isDownloading ? 'animate-bounce' : ''}`} />
+                  <Download className={`w-3.5 h-3.5 ${isDownloading ? '' : ''}`} />
                   <span>{isDownloading ? 'Downloading...' : 'Download (PDF)'}</span>
                 </button>
               </div>
@@ -394,7 +394,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
           <div className="p-3 sm:p-4 border-t border-cardBorder bg-white flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shrink-0">
             <button
               onClick={handleClose}
-              className="w-full sm:w-auto min-h-[42px] px-4 py-2 text-xs sm:text-sm font-semibold text-secondaryText hover:text-primaryText transition-colors active:scale-95 touch-manipulation text-center"
+              className="w-full sm:w-auto min-h-[42px] px-4 py-2 text-xs sm:text-sm font-semibold text-secondaryText hover:text-primaryText transition-colors active:scale-[0.98] touch-manipulation text-center"
             >
               {t('btn_close')}
             </button>
@@ -405,7 +405,7 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
                   href={note.fileURL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-primaryText text-xs sm:text-sm font-bold transition-all active:scale-95 touch-manipulation text-center"
+                  className="flex-1 sm:flex-initial min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-primaryText text-xs sm:text-sm font-semibold transition-colors active:scale-[0.98] touch-manipulation text-center"
                 >
                   <ExternalLink className="w-4 h-4 text-brand-600 shrink-0" />
                   <span className="truncate">Open in another new tab</span>
@@ -415,9 +415,9 @@ export const NoteViewerModal: React.FC<NoteViewerModalProps> = ({
               <button
                 onClick={handleDownloadClick}
                 disabled={isDownloading}
-                className="flex-1 sm:flex-initial min-h-[42px] inline-flex items-center justify-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-soft transition-all active:scale-95 disabled:opacity-75 touch-manipulation text-center"
+                className="flex-1 sm:flex-initial min-h-[42px] inline-flex items-center justify-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-soft transition-colors active:scale-[0.98] disabled:opacity-75 touch-manipulation text-center"
               >
-                <Download className={`w-4 h-4 shrink-0 ${isDownloading ? 'animate-bounce' : ''}`} />
+                <Download className={`w-4 h-4 shrink-0 ${isDownloading ? '' : ''}`} />
                 <span className="truncate">{isDownloading ? 'Downloading...' : 'Download'}</span>
               </button>
             </div>

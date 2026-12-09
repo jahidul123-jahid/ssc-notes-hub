@@ -49,7 +49,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-cardBorder shadow-soft hover:shadow-soft-hover transition-all duration-200 flex flex-col justify-between overflow-hidden group">
+    <div className="bg-white rounded-2xl border border-cardBorder shadow-soft hover:shadow-soft-hover transition-colors duration-200 flex flex-col justify-between overflow-hidden group">
       {/* Note Header & Title - Clickable for fast reading */}
       <div 
         onClick={() => onView(note)}
@@ -57,13 +57,13 @@ export const NoteCard: React.FC<NoteCardProps> = ({
       >
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200/80">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200/80">
               <FileText className="w-3 h-3" />
               <span>{getFileTypeLabel(note.fileType)}</span>
             </span>
 
             {note.resourceType && note.resourceType !== 'note' && (
-              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                 note.resourceType === 'board_question'
                   ? 'bg-amber-50 text-amber-800 border border-amber-200'
                   : note.resourceType === 'cq'
@@ -84,7 +84,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({
             )}
 
             {note.boardName && (
-              <span className="text-[10px] font-bold px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded-md">
+              <span className="text-[10px] font-semibold px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded-md">
                 {note.boardName} {note.boardYear || ''}
               </span>
             )}
@@ -100,7 +100,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({
           <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={handleAudioClick}
-              className={`min-h-[36px] px-2.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1 touch-manipulation active:scale-95 ${
+              className={`min-h-[36px] px-2.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1 touch-manipulation active:scale-[0.98] ${
                 isPlaying
                   ? 'bg-brand-600 text-white shadow-xs'
                   : 'text-secondaryText hover:text-brand-600 hover:bg-brand-50 border border-transparent hover:border-brand-200/60'
@@ -117,7 +117,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({
             {onReport && (
               <button
                 onClick={() => onReport(note)}
-                className="text-secondaryText/60 hover:text-rose-500 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg hover:bg-rose-50 transition-colors touch-manipulation active:scale-95"
+                className="text-secondaryText/60 hover:text-rose-500 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg hover:bg-rose-50 transition-colors touch-manipulation active:scale-[0.98]"
                 title={t('tooltip_report')}
                 aria-label="Report note"
               >
@@ -127,7 +127,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({
           </div>
         </div>
 
-        <h3 className="text-base sm:text-lg font-bold text-primaryText group-hover:text-brand-600 transition-colors line-clamp-2 leading-snug">
+        <h3 className="text-base sm:text-lg font-semibold text-primaryText group-hover:text-brand-600 transition-colors line-clamp-2 leading-snug">
           {note.title}
         </h3>
 
@@ -151,7 +151,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({
       <div className="p-3.5 sm:p-4 pt-0 grid grid-cols-2 gap-2 sm:gap-2.5 bg-white">
         <button
           onClick={() => onView(note)}
-          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-all border border-brand-200/60 active:scale-95 touch-manipulation shadow-xs select-none"
+          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-colors border border-brand-200/60 active:scale-[0.98] touch-manipulation shadow-xs select-none"
         >
           <Eye className="w-4 h-4 text-brand-600 shrink-0" />
           <span className="truncate">{t('btn_view_note')}</span>
@@ -159,7 +159,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({
 
         <button
           onClick={() => onDownload(note)}
-          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-all shadow-soft hover:shadow-soft-hover active:scale-95 touch-manipulation select-none"
+          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white font-medium py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-colors shadow-soft hover:shadow-soft-hover active:scale-[0.98] touch-manipulation select-none"
         >
           <Download className="w-4 h-4 shrink-0" />
           <span className="truncate">{t('btn_download')}</span>

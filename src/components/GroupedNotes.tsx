@@ -40,7 +40,7 @@ export const GroupedNotes: React.FC<Props> = ({ notes, onView, onDownload, onRep
       {GROUPS.filter(g => buckets[g.key].length > 0).map(g => (
         <section key={g.key} className="space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3 border-b border-cardBorder pb-2">
-            <h3 className="text-base sm:text-lg font-black text-primaryText">{g.title}</h3>
+            <h3 className="text-base sm:text-lg font-semibold text-primaryText">{g.title}</h3>
             <span className="text-xs text-secondaryText sm:shrink-0">{g.hint} • {buckets[g.key].length}</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

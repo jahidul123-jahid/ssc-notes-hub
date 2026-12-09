@@ -65,9 +65,9 @@ export const ExamListPage: React.FC = () => {
     <div className="min-h-screen bg-slate-50 py-6 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto space-y-6">
         {/* Header */}
-        <div className="bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent rounded-3xl p-6 sm:p-8 text-white shadow-soft">
-          <h1 className="text-2xl sm:text-3xl font-black">Chapter-wise MCQ Exams</h1>
-          <p className="text-sm text-white/90 mt-1">Pick a subject → pick a chapter → take the exam. Each wrong answer costs 0.25 marks.</p>
+        <div className="bg-white rounded-2xl p-6 sm:p-8 text-primaryText border border-cardBorder">
+          <h1 className="text-2xl sm:text-3xl font-semibold">Chapter-wise MCQ Exams</h1>
+          <p className="text-sm text-secondaryText mt-1">Pick a subject → pick a chapter → take the exam. Each wrong answer costs 0.25 marks.</p>
           <div className="grid grid-cols-3 gap-3 mt-5 max-w-md">
             <HeaderStat icon={<Layers className="w-4 h-4" />} label="Total exams" value={toBn(catalog.length)} />
             <HeaderStat icon={<CheckCircle2 className="w-4 h-4" />} label="You took" value={toBn(totalAttempts)} />
@@ -92,7 +92,7 @@ export const ExamListPage: React.FC = () => {
                     key={s.subjectId}
                     type="button"
                     onClick={() => pick(s.subjectId)}
-                    className={`shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold border transition-all cursor-pointer ${
+                    className={`shrink-0 px-4 py-2.5 rounded-2xl text-sm font-semibold border transition-colors cursor-pointer ${
                       active ? 'bg-primaryText text-white border-primaryText shadow-soft' : 'bg-white text-primaryText border-cardBorder hover:border-brand-300'
                     }`}
                   >
@@ -105,39 +105,39 @@ export const ExamListPage: React.FC = () => {
 
             {/* Model test */}
             {model && (
-              <div className="bg-white rounded-3xl border-2 border-amber-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+              <div className="bg-white rounded-2xl border-2 border-amber-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
                 <div>
-                  <span className="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-1">Model Test</span>
-                  <h2 className="text-lg font-black text-primaryText">{activeSubject?.englishName || activeSubject?.name} — Full Book</h2>
+                  <span className="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-1">Model Test</span>
+                  <h2 className="text-lg font-semibold text-primaryText">{activeSubject?.englishName || activeSubject?.name} — Full Book</h2>
                   <p className="text-xs text-secondaryText mt-0.5">
                     {toBn(model.questionCount)} random questions from all chapters • {toBn(model.durationMinutes)} min • chapter-wise weakness report at the end
                   </p>
                   {best(model.examId) && (
-                    <p className="text-xs font-bold text-emerald-700 mt-1">Best: {toBn(best(model.examId)!.score)}/{toBn(best(model.examId)!.totalMarks)}</p>
+                    <p className="text-xs font-semibold text-emerald-700 mt-1">Best: {toBn(best(model.examId)!.score)}/{toBn(best(model.examId)!.totalMarks)}</p>
                   )}
                 </div>
-                <Link to={`/exams/${model.examId}`} className="shrink-0 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-black px-5 py-3 rounded-2xl">
+                <Link to={`/exams/${model.examId}`} className="shrink-0 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold px-5 py-3 rounded-2xl">
                   <PlayCircle className="w-5 h-5" /> Start
                 </Link>
               </div>
             )}
 
             {/* Chapter list */}
-            <div className="bg-white rounded-3xl border border-cardBorder divide-y divide-cardBorder overflow-hidden shadow-sm">
+            <div className="bg-white rounded-2xl border border-cardBorder divide-y divide-cardBorder overflow-hidden shadow-sm">
               {chapterExams.map(m => {
                 const b = best(m.examId);
                 return (
                   <div key={m.examId} className="p-4 sm:p-5 flex items-center gap-4">
-                    <span className="shrink-0 w-10 h-10 rounded-2xl bg-brand-50 text-brand-700 font-black flex items-center justify-center">
+                    <span className="shrink-0 w-10 h-10 rounded-2xl bg-brand-50 text-brand-700 font-semibold flex items-center justify-center">
                       {toBn(m.chapterNumber || 0)}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <p className="font-bold text-primaryText text-sm sm:text-base leading-snug">{m.chapterName}</p>
+                      <p className="font-semibold text-primaryText text-sm sm:text-base leading-snug">{m.chapterName}</p>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-secondaryText mt-1">
                         <span className="inline-flex items-center gap-1"><HelpCircle className="w-3 h-3" />{toBn(m.questionCount)} questions</span>
                         <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3" />{toBn(m.durationMinutes)} min</span>
                         {b && (
-                          <Link to={`/exams/${m.examId}/result?attemptId=${encodeURIComponent(b.attemptId)}`} className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:underline">
+                          <Link to={`/exams/${m.examId}/result?attemptId=${encodeURIComponent(b.attemptId)}`} className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline">
                             <Trophy className="w-3 h-3" /> Best {toBn(b.score)}/{toBn(b.totalMarks)}
                           </Link>
                         )}
@@ -145,7 +145,7 @@ export const ExamListPage: React.FC = () => {
                     </div>
                     <Link
                       to={`/exams/${m.examId}`}
-                      className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold ${b ? 'bg-slate-100 text-primaryText' : 'bg-brand-600 text-white'}`}
+                      className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold ${b ? 'bg-slate-100 text-primaryText' : 'bg-brand-600 text-white'}`}
                     >
                       <PlayCircle className="w-4 h-4" /> {b ? 'Retake' : 'Start'}
                     </Link>
@@ -161,9 +161,9 @@ export const ExamListPage: React.FC = () => {
 };
 
 const HeaderStat: React.FC<{ icon: React.ReactNode; label: string; value: string }> = ({ icon, label, value }) => (
-  <div className="bg-white/15 rounded-2xl px-3 py-2.5 border border-white/20">
-    <div className="flex items-center gap-1 text-[11px] text-white/80">{icon}{label}</div>
-    <p className="text-lg font-black">{value}</p>
+  <div className="bg-paperBg rounded-xl px-3 py-2.5 border border-cardBorder">
+    <div className="flex items-center gap-1 text-[11px] text-secondaryText">{icon}{label}</div>
+    <p className="text-lg font-semibold tabular-nums">{value}</p>
   </div>
 );
 

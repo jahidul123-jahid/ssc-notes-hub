@@ -203,11 +203,11 @@ export const ExamTakingPage: React.FC = () => {
   if (phase === 'missing' || !meta) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-white rounded-3xl border border-cardBorder p-8 text-center space-y-4 shadow-soft">
+        <div className="max-w-md w-full bg-white rounded-2xl border border-cardBorder p-8 text-center space-y-4 shadow-soft">
           <BookOpen className="w-10 h-10 text-brand-500 mx-auto" />
-          <h1 className="text-xl font-black text-primaryText">This chapter's exam isn't ready yet</h1>
+          <h1 className="text-xl font-semibold text-primaryText">This chapter's exam isn't ready yet</h1>
           <p className="text-sm text-secondaryText">Questions will be added soon. You can take another chapter's exam meanwhile.</p>
-          <Link to="/exams" className="inline-flex items-center gap-2 bg-brand-600 text-white font-bold px-5 py-2.5 rounded-xl">
+          <Link to="/exams" className="inline-flex items-center gap-2 bg-brand-600 text-white font-semibold px-5 py-2.5 rounded-xl">
             <ArrowLeft className="w-4 h-4" /> All exams
           </Link>
         </div>
@@ -218,10 +218,10 @@ export const ExamTakingPage: React.FC = () => {
   if (phase === 'intro') {
     return (
       <div className="min-h-[80vh] bg-slate-50 py-8 px-4">
-        <div className="max-w-xl mx-auto bg-white rounded-3xl border border-cardBorder shadow-soft overflow-hidden">
-          <div className="bg-gradient-to-r from-brand-600 to-violetAccent text-white p-6 space-y-1">
-            <p className="text-xs font-bold opacity-90">{meta.subjectName}{meta.kind === 'model' ? ' • Model Test' : ''}</p>
-            <h1 className="text-xl sm:text-2xl font-black leading-snug">
+        <div className="max-w-xl mx-auto bg-white rounded-2xl border border-cardBorder shadow-soft overflow-hidden">
+          <div className="bg-brand-600 text-white p-6 space-y-1">
+            <p className="text-xs font-semibold opacity-90">{meta.subjectName}{meta.kind === 'model' ? ' • Model Test' : ''}</p>
+            <h1 className="text-xl sm:text-2xl font-semibold leading-snug">
               {meta.kind === 'model' ? 'Full Book Model Test' : meta.chapterName}
             </h1>
           </div>
@@ -229,15 +229,15 @@ export const ExamTakingPage: React.FC = () => {
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="rounded-2xl bg-slate-50 border border-cardBorder p-3">
                 <p className="text-[11px] text-secondaryText">Questions</p>
-                <p className="text-lg font-black text-primaryText">{toBn(meta.questionCount)}</p>
+                <p className="text-lg font-semibold text-primaryText">{toBn(meta.questionCount)}</p>
               </div>
               <div className="rounded-2xl bg-slate-50 border border-cardBorder p-3">
                 <p className="text-[11px] text-secondaryText">Time</p>
-                <p className="text-lg font-black text-primaryText">{toBn(meta.durationMinutes)} min</p>
+                <p className="text-lg font-semibold text-primaryText">{toBn(meta.durationMinutes)} min</p>
               </div>
               <div className="rounded-2xl bg-slate-50 border border-cardBorder p-3">
                 <p className="text-[11px] text-secondaryText">Full marks</p>
-                <p className="text-lg font-black text-primaryText">{toBn(meta.questionCount)}</p>
+                <p className="text-lg font-semibold text-primaryText">{toBn(meta.questionCount)}</p>
               </div>
             </div>
             <ul className="text-sm text-primaryText space-y-2">
@@ -251,11 +251,11 @@ export const ExamTakingPage: React.FC = () => {
               <button
                 type="button"
                 onClick={start}
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 to-violetAccent text-white font-black py-3.5 rounded-2xl shadow-soft active:scale-95 cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 bg-brand-600 text-white font-semibold py-3.5 rounded-2xl shadow-soft active:scale-[0.98] cursor-pointer"
               >
                 <PlayCircle className="w-5 h-5" /> Start Exam
               </button>
-              <Link to="/exams" className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl border border-cardBorder text-secondaryText font-bold">
+              <Link to="/exams" className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl border border-cardBorder text-secondaryText font-semibold">
                 <ArrowLeft className="w-4 h-4" /> Go back
               </Link>
             </div>
@@ -278,30 +278,30 @@ export const ExamTakingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 pb-28">
       {/* Sticky exam bar */}
-      <div className="sticky z-30 bg-white/95 backdrop-blur border-b border-cardBorder" style={{ top: headerH }}>
+      <div className="sticky z-30 bg-white/95 border-b border-cardBorder" style={{ top: headerH }}>
         <div className="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[11px] text-secondaryText truncate">{meta.subjectName}</p>
-            <p className="text-sm font-black text-primaryText truncate">
+            <p className="text-sm font-semibold text-primaryText truncate">
               {meta.kind === 'model' ? 'Model Test' : meta.chapterName}
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono font-black text-sm ${lowTime ? 'bg-rose-100 text-rose-700 animate-pulse' : 'bg-brand-50 text-brand-700'}`}>
+            <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono font-semibold text-sm ${lowTime ? 'bg-rose-100 text-rose-700 animate-pulse' : 'bg-brand-50 text-brand-700'}`}>
               <Clock className="w-4 h-4" /> {formatTime(timeLeft)}
             </span>
             <button
               type="button"
               onClick={() => setShowConfirm(true)}
               disabled={phase === 'submitting'}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm disabled:opacity-60 cursor-pointer"
             >
               <Send className="w-4 h-4" /> Submit
             </button>
           </div>
         </div>
         <div className="h-1 bg-slate-100">
-          <div className="h-1 bg-gradient-to-r from-brand-500 to-violetAccent transition-all" style={{ width: `${(answeredCount / Math.max(1, questions.length)) * 100}%` }} />
+          <div className="h-1 bg-brand-500 transition-colors" style={{ width: `${(answeredCount / Math.max(1, questions.length)) * 100}%` }} />
         </div>
       </div>
 
@@ -318,7 +318,7 @@ export const ExamTakingPage: React.FC = () => {
             return (
               <div key={q.questionId} id={`q-${i}`} className="bg-white rounded-2xl border border-cardBorder p-4 sm:p-5 shadow-sm">
                 <div className="flex items-start gap-3 mb-3">
-                  <span className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-black ${locked ? 'bg-brand-600 text-white' : 'bg-slate-100 text-primaryText'}`}>
+                  <span className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${locked ? 'bg-brand-600 text-white' : 'bg-slate-100 text-primaryText'}`}>
                     {toBn(i + 1)}
                   </span>
                   <p className="text-[15px] sm:text-base font-semibold text-primaryText leading-relaxed pt-0.5">{q.questionText}</p>
@@ -332,15 +332,15 @@ export const ExamTakingPage: React.FC = () => {
                         type="button"
                         disabled={locked || phase === 'submitting'}
                         onClick={() => choose(q.questionId, oi)}
-                        className={`flex items-center gap-3 text-left px-3.5 py-3 rounded-xl border-2 transition-all text-sm ${
+                        className={`flex items-center gap-3 text-left px-3.5 py-3 rounded-xl border-2 transition-colors text-sm ${
                           isChosen
-                            ? 'border-brand-600 bg-brand-50 text-brand-800 font-bold'
+                            ? 'border-brand-600 bg-brand-50 text-brand-800 font-semibold'
                             : locked
                               ? 'border-slate-100 bg-slate-50 text-slate-400'
                               : 'border-cardBorder hover:border-brand-400 hover:bg-brand-50/40 text-primaryText cursor-pointer'
                         }`}
                       >
-                        <span className={`shrink-0 w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs font-black ${isChosen ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300'}`}>
+                        <span className={`shrink-0 w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs font-semibold ${isChosen ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300'}`}>
                           {OPTION_LABELS[oi]}
                         </span>
                         <span>{opt}</span>
@@ -359,7 +359,7 @@ export const ExamTakingPage: React.FC = () => {
             type="button"
             onClick={() => setShowConfirm(true)}
             disabled={phase === 'submitting'}
-            className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 rounded-2xl shadow-soft disabled:opacity-60 cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-4 rounded-2xl shadow-soft disabled:opacity-60 cursor-pointer"
           >
             <Send className="w-5 h-5" /> {phase === 'submitting' ? 'Submitting...' : 'Submit Exam'}
           </button>
@@ -377,7 +377,7 @@ export const ExamTakingPage: React.FC = () => {
       <button
         type="button"
         onClick={() => setShowPalette(true)}
-        className="lg:hidden fixed bottom-24 right-4 z-40 inline-flex items-center gap-2 bg-primaryText text-white font-bold px-4 py-3 rounded-2xl shadow-lg cursor-pointer"
+        className="lg:hidden fixed bottom-24 right-4 z-40 inline-flex items-center gap-2 bg-primaryText text-white font-semibold px-4 py-3 rounded-2xl shadow-lg cursor-pointer"
       >
         <LayoutGrid className="w-4 h-4" /> {toBn(answeredCount)}/{toBn(questions.length)}
       </button>
@@ -385,7 +385,7 @@ export const ExamTakingPage: React.FC = () => {
         <div className="lg:hidden fixed inset-0 z-50 bg-black/40 flex items-end" onClick={() => setShowPalette(false)}>
           <div className="w-full bg-white rounded-t-3xl p-5 max-h-[70vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="flex justify-between items-center mb-3">
-              <p className="font-black text-primaryText">Questions</p>
+              <p className="font-semibold text-primaryText">Questions</p>
               <button type="button" onClick={() => setShowPalette(false)} className="p-1 cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
             <Palette questions={questions} answers={answers} onJump={jumpTo} />
@@ -396,17 +396,17 @@ export const ExamTakingPage: React.FC = () => {
       {/* Submit confirmation */}
       {showConfirm && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center px-4">
-          <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-4 text-center">
-            <h2 className="text-lg font-black text-primaryText">Submit the exam?</h2>
+          <div className="bg-white rounded-2xl p-6 max-w-sm w-full space-y-4 text-center">
+            <h2 className="text-lg font-semibold text-primaryText">Submit the exam?</h2>
             <p className="text-sm text-secondaryText">
               Answered <strong className="text-emerald-600">{toBn(answeredCount)}</strong>, remaining{' '}
               <strong className="text-rose-600">{toBn(questions.length - answeredCount)}</strong>.
             </p>
             <div className="flex gap-3">
-              <button type="button" onClick={() => setShowConfirm(false)} className="flex-1 py-3 rounded-xl border border-cardBorder font-bold text-secondaryText cursor-pointer">
+              <button type="button" onClick={() => setShowConfirm(false)} className="flex-1 py-3 rounded-xl border border-cardBorder font-semibold text-secondaryText cursor-pointer">
                 Go back
               </button>
-              <button type="button" onClick={submit} className="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">
+              <button type="button" onClick={submit} className="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-semibold cursor-pointer">
                 Yes, submit
               </button>
             </div>
@@ -425,7 +425,7 @@ const Palette: React.FC<{ questions: PaperQuestion[]; answers: Record<string, nu
           key={q.questionId}
           type="button"
           onClick={() => onJump(i)}
-          className={`h-9 rounded-lg text-xs font-black cursor-pointer ${answers[q.questionId] !== undefined ? 'bg-brand-600 text-white' : 'bg-slate-100 text-primaryText hover:bg-slate-200'}`}
+          className={`h-9 rounded-lg text-xs font-semibold cursor-pointer ${answers[q.questionId] !== undefined ? 'bg-brand-600 text-white' : 'bg-slate-100 text-primaryText hover:bg-slate-200'}`}
         >
           {toBn(i + 1)}
         </button>

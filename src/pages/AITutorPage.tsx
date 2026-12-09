@@ -95,18 +95,18 @@ export const AITutorPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 py-6 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto h-[85vh] flex flex-col bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+      <div className="max-w-4xl mx-auto h-[85vh] flex flex-col bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
         
         {/* Tutor Top Bar */}
-        <div className="bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent px-6 py-4 text-white flex items-center justify-between shadow-soft border-b border-white/20 backdrop-blur-md">
+        <div className="bg-brand-600 px-6 py-4 text-white flex items-center justify-between shadow-soft border-b border-white/20">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center backdrop-blur-md border border-white/25">
+            <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center border border-white/25">
               <Bot className="w-6 h-6 text-white" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-bold text-base sm:text-lg">SSC AI Study Assistant</h1>
-                <span className="text-[10px] bg-white/25 text-white font-black px-2 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-md border border-white/30">
+                <h1 className="font-semibold text-base sm:text-lg">SSC AI Study Assistant</h1>
+                <span className="text-[10px] bg-white/25 text-white font-semibold px-2 py-0.5 rounded-full border border-white/30">
                   NCTB 24/7
                 </span>
               </div>
@@ -128,7 +128,7 @@ export const AITutorPage: React.FC = () => {
 
         {/* Quick Topic Prompts Bar */}
         <div className="bg-slate-100/80 px-4 py-2.5 border-b border-slate-200 flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <div className="text-[11px] font-bold text-slate-500 shrink-0 flex items-center gap-1">
+          <div className="text-[11px] font-semibold text-slate-500 shrink-0 flex items-center gap-1">
             <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
             Quick topics:
           </div>
@@ -139,7 +139,7 @@ export const AITutorPage: React.FC = () => {
                 setSelectedSubject(p.name);
                 handleSend(p.starterPrompt);
               }}
-              className="text-xs whitespace-nowrap bg-white hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200 px-3 py-1 rounded-xl text-slate-700 font-medium transition-all shadow-2xs"
+              className="text-xs whitespace-nowrap bg-white hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200 px-3 py-1 rounded-xl text-slate-700 font-medium transition-colors shadow-2xs"
             >
               {p.icon} {p.name}
             </button>
@@ -162,7 +162,7 @@ export const AITutorPage: React.FC = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <div className={`p-4 rounded-3xl text-sm leading-relaxed ${
+                  <div className={`p-4 rounded-2xl text-sm leading-relaxed ${
                     isBot 
                       ? 'bg-slate-100/90 text-slate-800 rounded-tl-sm' 
                       : 'bg-emerald-600 text-white rounded-tr-sm shadow-xs'
@@ -200,8 +200,8 @@ export const AITutorPage: React.FC = () => {
               <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
                 <Bot className="w-4 h-4" />
               </div>
-              <div className="bg-slate-100 p-3.5 rounded-3xl rounded-tl-sm flex items-center gap-2 text-xs text-slate-500">
-                <div className="w-2 h-2 rounded-full bg-emerald-600 animate-ping" />
+              <div className="bg-slate-100 p-3.5 rounded-2xl rounded-tl-sm flex items-center gap-2 text-xs text-slate-500">
+                <div className="w-2 h-2 rounded-full bg-emerald-600" />
                 <span>The tutor is writing an answer...</span>
               </div>
             </div>
@@ -238,7 +238,7 @@ export const AITutorPage: React.FC = () => {
             <button
               type="submit"
               disabled={!inputText.trim() || loading || examLocked || isExamActive()}
-              className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold rounded-2xl disabled:opacity-40 shadow-xs transition-all flex items-center gap-1.5 shrink-0"
+              className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold rounded-2xl disabled:opacity-40 shadow-xs transition-colors flex items-center gap-1.5 shrink-0"
             >
               <Send className="w-4 h-4" />
               <span className="hidden sm:inline">Send</span>

@@ -41,11 +41,11 @@ export const LeaderboardPage: React.FC = () => {
         
         {/* Minimal Clean Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-bold border border-brand-200/60 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-semibold border border-brand-200/60 shadow-xs">
             <Trophy className="w-4 h-4 text-amber-500" />
             SSC Merit List
           </div>
-          <h1 className="text-2xl sm:text-4xl font-black text-primaryText tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-semibold text-primaryText tracking-tight">
             Leaderboard
           </h1>
           <p className="text-xs sm:text-sm text-secondaryText font-medium">
@@ -59,17 +59,17 @@ export const LeaderboardPage: React.FC = () => {
             
             {/* 2nd Position */}
             {secondPlace && (
-              <div className="order-2 sm:order-1 bg-white rounded-3xl p-6 border border-slate-200/80 shadow-soft text-center flex flex-col items-center justify-center relative">
+              <div className="order-2 sm:order-1 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft text-center flex flex-col items-center justify-center relative">
                 <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center mb-3 shadow-xs">
                   <Medal className="w-6 h-6 text-slate-400" />
                 </div>
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">
+                <span className="text-[11px] font-semibold text-slate-500 mb-1">
                   2nd Position
                 </span>
-                <h3 className="text-lg font-black text-primaryText truncate max-w-[200px]">
+                <h3 className="text-lg font-semibold text-primaryText truncate max-w-[200px]">
                   {secondPlace.studentName}
                 </h3>
-                <div className="mt-3 px-3 py-1 bg-slate-100 rounded-full text-xs font-bold text-slate-700">
+                <div className="mt-3 px-3 py-1 bg-slate-100 rounded-full text-xs font-semibold text-slate-700">
                   {secondPlace.totalScore ?? 0} marks • {secondPlace.completedExams} exams
                 </div>
               </div>
@@ -77,20 +77,20 @@ export const LeaderboardPage: React.FC = () => {
 
             {/* 1st Position (Champion) */}
             {firstPlace && (
-              <div className="order-1 sm:order-2 bg-gradient-to-b from-amber-50/80 to-white rounded-3xl p-6 sm:p-7 border-2 border-amber-300 shadow-soft text-center flex flex-col items-center justify-center relative scale-100 sm:scale-105 z-10">
-                <div className="absolute -top-3.5 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-black text-[10px] tracking-wider uppercase shadow-xs flex items-center gap-1">
+              <div className="order-1 sm:order-2 bg-amber-50/80 rounded-2xl p-6 sm:p-7 border-2 border-amber-300 shadow-soft text-center flex flex-col items-center justify-center relative scale-100 sm:scale-105 z-10">
+                <div className="absolute -top-3.5 px-3 py-0.5 rounded-full bg-amber-400 text-slate-900 font-semibold text-[10px] shadow-xs flex items-center gap-1">
                   <Crown className="w-3 h-3" /> Champion
                 </div>
                 <div className="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3 shadow-sm mt-1">
                   <Trophy className="w-7 h-7 text-amber-500" />
                 </div>
-                <span className="text-[11px] font-bold text-amber-600 uppercase tracking-wider mb-1">
+                <span className="text-[11px] font-semibold text-amber-600 mb-1">
                   1st Position
                 </span>
-                <h3 className="text-xl font-black text-primaryText truncate max-w-[220px]">
+                <h3 className="text-xl font-semibold text-primaryText truncate max-w-[220px]">
                   {firstPlace.studentName}
                 </h3>
-                <div className="mt-3 px-4 py-1.5 bg-amber-400/20 text-amber-900 rounded-full text-xs font-extrabold">
+                <div className="mt-3 px-4 py-1.5 bg-amber-400/20 text-amber-900 rounded-full text-xs font-semibold">
                   {firstPlace.totalScore ?? 0} marks • {firstPlace.completedExams} exams
                 </div>
               </div>
@@ -98,17 +98,17 @@ export const LeaderboardPage: React.FC = () => {
 
             {/* 3rd Position */}
             {thirdPlace && (
-              <div className="order-3 sm:order-3 bg-white rounded-3xl p-6 border border-slate-200/80 shadow-soft text-center flex flex-col items-center justify-center relative">
+              <div className="order-3 sm:order-3 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft text-center flex flex-col items-center justify-center relative">
                 <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3 shadow-xs">
                   <Medal className="w-6 h-6 text-amber-600" />
                 </div>
-                <span className="text-[11px] font-bold text-amber-700/80 uppercase tracking-wider mb-1">
+                <span className="text-[11px] font-semibold text-amber-700/80 mb-1">
                   3rd Position
                 </span>
-                <h3 className="text-lg font-black text-primaryText truncate max-w-[200px]">
+                <h3 className="text-lg font-semibold text-primaryText truncate max-w-[200px]">
                   {thirdPlace.studentName}
                 </h3>
-                <div className="mt-3 px-3 py-1 bg-amber-50 rounded-full text-xs font-bold text-amber-800">
+                <div className="mt-3 px-3 py-1 bg-amber-50 rounded-full text-xs font-semibold text-amber-800">
                   {thirdPlace.totalScore ?? 0} marks • {thirdPlace.completedExams} exams
                 </div>
               </div>
@@ -118,9 +118,9 @@ export const LeaderboardPage: React.FC = () => {
         )}
 
         {/* Minimal Responsive Leaderboard Table */}
-        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft overflow-hidden">
+        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-            <h2 className="text-base font-bold text-primaryText flex items-center gap-2">
+            <h2 className="text-base font-semibold text-primaryText flex items-center gap-2">
               <GraduationCap className="w-5 h-5 text-brand-600" />
               Full Merit List
             </h2>
@@ -139,14 +139,14 @@ export const LeaderboardPage: React.FC = () => {
                 <Trophy className="w-7 h-7 text-brand-500" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-primaryText">No exam records yet</h3>
+                <h3 className="text-base font-semibold text-primaryText">No exam records yet</h3>
                 <p className="text-xs text-secondaryText max-w-sm mx-auto">
                   Be the first student to take an MCQ exam and put your name at the top of the leaderboard!
                 </p>
               </div>
               <Link
                 to="/exams"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-violetAccent text-white text-xs font-bold shadow-soft hover:shadow-soft-hover transition-all active:scale-95"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-500 text-white text-xs font-semibold shadow-soft hover:shadow-soft-hover transition-colors active:scale-[0.98]"
               >
                 <span>Start an Exam</span>
                 <ArrowRight className="w-4 h-4" />
@@ -156,7 +156,7 @@ export const LeaderboardPage: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-slate-50/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-100">
+                  <tr className="bg-slate-50/80 text-[11px] font-semibold text-slate-500 border-b border-slate-100">
                     <th className="py-3.5 px-6 w-20">Rank</th>
                     <th className="py-3.5 px-6">Student Name</th>
                     <th className="py-3.5 px-6 text-right w-44">Total marks</th>
@@ -176,9 +176,9 @@ export const LeaderboardPage: React.FC = () => {
                         }`}
                       >
                         {/* Rank */}
-                        <td className="py-4 px-6 font-bold">
+                        <td className="py-4 px-6 font-semibold">
                           <span
-                            className={`inline-flex items-center justify-center w-7 h-7 rounded-xl text-xs font-black ${
+                            className={`inline-flex items-center justify-center w-7 h-7 rounded-xl text-xs font-semibold ${
                               isTop1
                                 ? 'bg-amber-400 text-slate-900 shadow-xs'
                                 : isTop2
@@ -194,14 +194,14 @@ export const LeaderboardPage: React.FC = () => {
 
                         {/* Student Name */}
                         <td className="py-4 px-6">
-                          <span className="font-bold text-primaryText block">
+                          <span className="font-semibold text-primaryText block">
                             {student.studentName}
-                            {student.isMe && <span className="ml-2 text-[10px] font-black px-1.5 py-0.5 rounded bg-brand-600 text-white align-middle">YOU</span>}
+                            {student.isMe && <span className="ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-brand-600 text-white align-middle">YOU</span>}
                           </span>
                         </td>
 
                         {/* Score */}
-                        <td className="py-4 px-6 text-right font-black text-slate-800 font-mono">
+                        <td className="py-4 px-6 text-right font-semibold text-slate-800 font-mono">
                           {Number(student.totalScore ?? 0)}
                           <span className="block text-[10px] font-semibold text-secondaryText">{student.completedExams} exams • avg {student.avgPercentage ?? 0}%</span>
                         </td>

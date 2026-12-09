@@ -45,7 +45,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fade-in"
+      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 flex items-center justify-center p-3 sm:p-6 animate-fade-in"
       onClick={onClose}
     >
       <div
@@ -53,7 +53,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-3 border-b border-cardBorder">
-          <div className="flex items-center gap-2.5 text-rose-600 font-bold text-base">
+          <div className="flex items-center gap-2.5 text-rose-600 font-semibold text-base">
             <Flag className="w-5 h-5" />
             <span>Report Note</span>
           </div>
@@ -70,7 +70,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
             <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-7 h-7" />
             </div>
-            <h4 className="text-lg font-bold text-primaryText">Report received</h4>
+            <h4 className="text-lg font-semibold text-primaryText">Report received</h4>
             <p className="text-xs text-secondaryText leading-relaxed">
               Thanks for reporting. The admin will review it and take action soon.
             </p>
@@ -160,14 +160,14 @@ export const ReportModal: React.FC<ReportModalProps> = ({ note, onClose }) => {
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-sm font-semibold text-secondaryText hover:text-primaryText touch-manipulation active:scale-95 text-center"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-sm font-semibold text-secondaryText hover:text-primaryText touch-manipulation active:scale-[0.98] text-center"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto min-h-[44px] bg-rose-600 hover:bg-rose-700 text-white font-bold px-5 py-2 rounded-xl text-sm shadow-sm transition-all touch-manipulation active:scale-95 text-center"
+                className="w-full sm:w-auto min-h-[44px] bg-rose-600 hover:bg-rose-700 text-white font-semibold px-5 py-2 rounded-xl text-sm shadow-sm transition-colors touch-manipulation active:scale-[0.98] text-center"
               >
                 {loading ? 'Sending...' : 'Submit Report'}
               </button>

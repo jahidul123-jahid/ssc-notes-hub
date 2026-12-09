@@ -58,15 +58,15 @@ export const NotificationCenterModal: React.FC<NotificationModalProps> = ({ isOp
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-start justify-end p-4 sm:p-6">
-      <div className="bg-white rounded-3xl w-full max-w-sm sm:max-w-md shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-200">
+    <div className="fixed inset-0 z-50 bg-black/40 flex items-start justify-end p-4 sm:p-6">
+      <div className="bg-white rounded-2xl w-full max-w-sm sm:max-w-md shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-200">
         
         {/* Header */}
         <div className="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Bell className="w-4 h-4 text-emerald-400" />
-            <h3 className="font-bold text-sm">Notifications</h3>
-            <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
+            <h3 className="font-semibold text-sm">Notifications</h3>
+            <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-semibold px-2 py-0.5 rounded-full border border-emerald-500/30">
               {notifications.filter(n => !n.read).length} new
             </span>
           </div>
@@ -113,7 +113,7 @@ export const NotificationCenterModal: React.FC<NotificationModalProps> = ({ isOp
                   </div>
                   <div className="flex-1 space-y-1">
                     <div className="flex items-start justify-between gap-1">
-                      <h4 className="text-xs font-bold text-slate-800 leading-snug">{n.title}</h4>
+                      <h4 className="text-xs font-semibold text-slate-800 leading-snug">{n.title}</h4>
                       {!n.read && (
                         <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 mt-1" />
                       )}

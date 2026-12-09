@@ -171,7 +171,7 @@ export const OwnerControlPage: React.FC = () => {
   const [newSubEngName, setNewSubEngName] = useState('');
   const [newSubBadge, setNewSubBadge] = useState('NCTB সিলেবাস');
   const [newSubDesc, setNewSubDesc] = useState('');
-  const newSubGradient = 'from-indigo-950 via-purple-900 to-slate-900';
+  const newSubGradient = 'bg-indigo-950  ';
 
   // Add Chapter State
   const [selectedSubForChapter, setSelectedSubForChapter] = useState('');
@@ -524,26 +524,26 @@ export const OwnerControlPage: React.FC = () => {
   // ================= 1. UNAUTHENTICATED / OWNER LOGIN VIEW =================
   if (!isOwner) {
     return (
-      <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-gradient-to-b from-brand-50/50 via-white to-brand-50/30">
-        <div className="bg-white max-w-md w-full rounded-3xl border border-cardBorder shadow-2xl p-8 space-y-6">
+      <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-brand-50/50">
+        <div className="bg-white max-w-md w-full rounded-2xl border border-cardBorder shadow-2xl p-8 space-y-6">
           {/* Top Quick Return Link to Main Website */}
           <div className="flex items-center justify-between pb-3 border-b border-cardBorder/60">
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-secondaryText hover:text-brand-600 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 rounded-xl border border-cardBorder transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondaryText hover:text-brand-600 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 rounded-xl border border-cardBorder transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>মূল ওয়েবসাইটে ফিরে যান</span>
             </button>
-            <span className="text-xs font-extrabold text-brand-600">SSC Note Box</span>
+            <span className="text-xs font-semibold text-brand-600">SSC Note Box</span>
           </div>
 
           <div className="text-center space-y-2">
             <div className="w-16 h-16 rounded-2xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center mx-auto shadow-soft">
               <Lock className="w-8 h-8" />
             </div>
-            <h1 className="text-2xl font-black text-primaryText">
+            <h1 className="text-2xl font-semibold text-primaryText">
               মালিক কন্ট্রোল প্যানেল
             </h1>
             <p className="text-xs text-secondaryText leading-relaxed">
@@ -568,14 +568,14 @@ export const OwnerControlPage: React.FC = () => {
           {step2FA ? (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
               <div className="p-3 bg-violet-50 border border-violet-200 rounded-2xl text-violet-900 text-xs text-center space-y-1">
-                <p className="font-extrabold text-sm text-violet-700">🔐 Google Authenticator ২FA যাচাইকরণ</p>
+                <p className="font-semibold text-sm text-violet-700">🔐 Google Authenticator ২FA যাচাইকরণ</p>
                 <p className="text-[11px] text-violet-600">
                   আপনার <strong>Google Authenticator</strong> অ্যাপের প্রতি ৩০ সেকেন্ডে বদলে যাওয়া ৬ ডিজিটের কোডটি দিন:
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-primaryText mb-1 text-center">
+                <label className="block text-xs font-semibold text-primaryText mb-1 text-center">
                   ৬ ডিজিটের অথেনটিকেশন কোড লিখুন
                 </label>
                 <input
@@ -586,14 +586,14 @@ export const OwnerControlPage: React.FC = () => {
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value.replace(/[^0-9]/g, ''))}
                   placeholder="••••••"
-                  className="w-full px-4 py-3 text-center text-xl font-mono tracking-widest rounded-xl border-2 border-brand-500 focus:outline-none bg-slate-50 font-black text-brand-700"
+                  className="w-full px-4 py-3 text-center text-xl font-mono rounded-xl border-2 border-brand-500 focus:outline-none bg-slate-50 font-semibold text-brand-700"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={verifyingOtp || otpCode.length < 6}
-                className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-3 px-4 rounded-xl shadow-soft transition-all text-sm disabled:opacity-50 cursor-pointer active:scale-95"
+                className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl shadow-soft transition-colors text-sm disabled:opacity-50 cursor-pointer active:scale-[0.98]"
               >
                 <CheckCircle className="w-4 h-4" />
                 <span>{verifyingOtp ? 'যাচাই করা হচ্ছে...' : 'ভেরিফাই করে ড্যাশবোর্ডে প্রবেশ করুন'}</span>
@@ -645,7 +645,7 @@ export const OwnerControlPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loggingIn || lockoutRemainingSeconds > 0}
-                className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 to-violetAccent hover:from-brand-700 hover:to-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-soft hover:shadow-soft-hover transition-all text-sm disabled:opacity-50 cursor-pointer active:scale-95"
+                className="w-full inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-4 rounded-xl shadow-soft hover:shadow-soft-hover transition-colors text-sm disabled:opacity-50 cursor-pointer active:scale-[0.98]"
               >
                 <Lock className="w-4 h-4" />
                 <span>{loggingIn ? 'যাচাই করা হচ্ছে...' : 'অ্যাডমিন প্যানেলে প্রবেশ করুন'}</span>
@@ -673,17 +673,17 @@ export const OwnerControlPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Top Header Bar */}
-      <div className="bg-white rounded-3xl border border-cardBorder p-6 sm:p-8 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white rounded-2xl border border-cardBorder p-6 sm:p-8 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 uppercase tracking-wide">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 tracking-wide">
               মালিক সেশন সক্রিয়
             </span>
             <span className="text-xs text-secondaryText">
               {isFirebaseConfigured ? '🔥 লাইভ ফায়ারবেস সংযুক্ত' : '💾 লোকাল ডেভ সিমুলেশন'}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-primaryText">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-primaryText">
             মালিক ড্যাশবোর্ড — {ownerName}
           </h1>
           <p className="text-xs sm:text-sm text-secondaryText">
@@ -696,7 +696,7 @@ export const OwnerControlPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-600 to-violetAccent hover:from-brand-700 hover:to-indigo-700 text-white font-bold px-4 py-2.5 rounded-xl shadow-soft hover:shadow-soft-hover transition-all text-xs sm:text-sm cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-4 py-2.5 rounded-xl shadow-soft hover:shadow-soft-hover transition-colors text-xs sm:text-sm cursor-pointer active:scale-[0.98]"
             title="ওয়েবসাইটের মূল পাতায় ফিরে যান"
           >
             <Home className="w-4 h-4" />
@@ -717,7 +717,7 @@ export const OwnerControlPage: React.FC = () => {
               logout();
               navigate('/');
             }}
-            className="inline-flex items-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold px-4 py-2.5 rounded-xl border border-rose-200 transition-colors text-xs sm:text-sm cursor-pointer"
+            className="inline-flex items-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold px-4 py-2.5 rounded-xl border border-rose-200 transition-colors text-xs sm:text-sm cursor-pointer"
             title="লগআউট করে সাধারণ ওয়েবসাইটে ফিরে যান"
           >
             <LogOut className="w-4 h-4" />
@@ -744,16 +744,16 @@ export const OwnerControlPage: React.FC = () => {
         {/* Pending Notes */}
         <div
           onClick={() => setActiveTab('pending')}
-          className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+          className={`p-4 rounded-2xl border cursor-pointer transition-colors ${
             activeTab === 'pending'
               ? 'bg-amber-50 border-amber-300 shadow-soft ring-2 ring-amber-400/40'
               : 'bg-white border-cardBorder hover:shadow'
           }`}
         >
-          <span className="text-xs font-bold text-amber-700 uppercase block mb-1">
+          <span className="text-xs font-semibold text-amber-700 block mb-1">
             পেন্ডিং নোট
           </span>
-          <div className="text-2xl font-black text-amber-700">
+          <div className="text-2xl font-semibold text-amber-700">
             {pendingNotes.length}
           </div>
           <span className="text-[10px] text-secondaryText">অনুমোদনের অপেক্ষায়</span>
@@ -762,16 +762,16 @@ export const OwnerControlPage: React.FC = () => {
         {/* Active Approved Notes */}
         <div
           onClick={() => setActiveTab('activeNotes')}
-          className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+          className={`p-4 rounded-2xl border cursor-pointer transition-colors ${
             activeTab === 'activeNotes'
               ? 'bg-brand-50 border-brand-300 shadow-soft ring-2 ring-brand-400/40'
               : 'bg-white border-cardBorder hover:shadow'
           }`}
         >
-          <span className="text-xs font-bold text-brand-700 uppercase block mb-1">
+          <span className="text-xs font-semibold text-brand-700 block mb-1">
             অনুমোদিত নোট
           </span>
-          <div className="text-2xl font-black text-brand-700">
+          <div className="text-2xl font-semibold text-brand-700">
             {activeNotes.length}
           </div>
           <span className="text-[10px] text-secondaryText">পাবলিকলি দৃশ্যমান</span>
@@ -780,16 +780,16 @@ export const OwnerControlPage: React.FC = () => {
         {/* Total Subjects */}
         <div
           onClick={() => setActiveTab('curriculum')}
-          className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+          className={`p-4 rounded-2xl border cursor-pointer transition-colors ${
             activeTab === 'curriculum'
               ? 'bg-violet-50 border-violet-300 shadow-soft ring-2 ring-violet-400/40'
               : 'bg-white border-cardBorder hover:shadow'
           }`}
         >
-          <span className="text-xs font-bold text-violet-700 uppercase block mb-1">
+          <span className="text-xs font-semibold text-violet-700 block mb-1">
             মোট বিষয়
           </span>
-          <div className="text-2xl font-black text-violet-700">
+          <div className="text-2xl font-semibold text-violet-700">
             {subjects.length}
           </div>
           <span className="text-[10px] text-secondaryText">{chapters.length} টি অধ্যায়</span>
@@ -797,10 +797,10 @@ export const OwnerControlPage: React.FC = () => {
 
         {/* Contributors */}
         <div className="bg-white p-4 rounded-2xl border border-cardBorder">
-          <span className="text-xs font-bold text-secondaryText uppercase block mb-1">
+          <span className="text-xs font-semibold text-secondaryText block mb-1">
             অবদানকারী
           </span>
-          <div className="text-2xl font-black text-primaryText">
+          <div className="text-2xl font-semibold text-primaryText">
             {stats ? stats.totalContributors : '০'}
           </div>
           <span className="text-[10px] text-secondaryText">শিক্ষার্থী সংখ্যা</span>
@@ -808,10 +808,10 @@ export const OwnerControlPage: React.FC = () => {
 
         {/* Total Downloads */}
         <div className="bg-white p-4 rounded-2xl border border-cardBorder">
-          <span className="text-xs font-bold text-secondaryText uppercase block mb-1">
+          <span className="text-xs font-semibold text-secondaryText block mb-1">
             মোট ডাউনলোড
           </span>
-          <div className="text-2xl font-black text-primaryText">
+          <div className="text-2xl font-semibold text-primaryText">
             {stats ? stats.totalDownloads.toLocaleString() : '০'}
           </div>
           <span className="text-[10px] text-secondaryText">সর্বমোট নোট সংগ্রহ</span>
@@ -820,16 +820,16 @@ export const OwnerControlPage: React.FC = () => {
         {/* Reports */}
         <div
           onClick={() => setActiveTab('reports')}
-          className={`p-4 rounded-2xl border cursor-pointer transition-all ${
+          className={`p-4 rounded-2xl border cursor-pointer transition-colors ${
             activeTab === 'reports'
               ? 'bg-rose-50 border-rose-300 shadow-soft ring-2 ring-rose-400/40'
               : 'bg-white border-cardBorder hover:shadow'
           }`}
         >
-          <span className="text-xs font-bold text-rose-700 uppercase block mb-1">
+          <span className="text-xs font-semibold text-rose-700 block mb-1">
             রিপোর্ট
           </span>
-          <div className="text-2xl font-black text-rose-700">
+          <div className="text-2xl font-semibold text-rose-700">
             {reports.filter(r => r.status === 'pending').length}
           </div>
           <span className="text-[10px] text-secondaryText">অপেক্ষমাণ অভিযোগ</span>
@@ -840,7 +840,7 @@ export const OwnerControlPage: React.FC = () => {
       <div className="flex flex-wrap items-center gap-2 border-b border-cardBorder pb-2">
         <button
           onClick={() => setActiveTab('pending')}
-          className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 ${
+          className={`px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 ${
             activeTab === 'pending'
               ? 'bg-brand-600 text-white shadow-soft'
               : 'bg-white text-secondaryText hover:text-primaryText border border-cardBorder'
@@ -852,7 +852,7 @@ export const OwnerControlPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('activeNotes')}
-          className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 ${
+          className={`px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 ${
             activeTab === 'activeNotes'
               ? 'bg-brand-600 text-white shadow-soft'
               : 'bg-white text-secondaryText hover:text-primaryText border border-cardBorder'
@@ -864,7 +864,7 @@ export const OwnerControlPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('curriculum')}
-          className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 ${
+          className={`px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 ${
             activeTab === 'curriculum'
               ? 'bg-brand-600 text-white shadow-soft'
               : 'bg-white text-secondaryText hover:text-primaryText border border-cardBorder'
@@ -876,7 +876,7 @@ export const OwnerControlPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('reports')}
-          className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 ${
+          className={`px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 ${
             activeTab === 'reports'
               ? 'bg-brand-600 text-white shadow-soft'
               : 'bg-white text-secondaryText hover:text-primaryText border border-cardBorder'
@@ -888,7 +888,7 @@ export const OwnerControlPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('exams')}
-          className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 ${
+          className={`px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 ${
             activeTab === 'exams'
               ? 'bg-brand-600 text-white shadow-soft'
               : 'bg-white text-secondaryText hover:text-primaryText border border-cardBorder'
@@ -900,7 +900,7 @@ export const OwnerControlPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('community')}
-          className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 ${
+          className={`px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 ${
             activeTab === 'community'
               ? 'bg-brand-600 text-white shadow-soft'
               : 'bg-white text-secondaryText hover:text-primaryText border border-cardBorder'
@@ -912,7 +912,7 @@ export const OwnerControlPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('system')}
-          className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 ${
+          className={`px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 ${
             activeTab === 'system'
               ? 'bg-brand-600 text-white shadow-soft'
               : 'bg-white text-secondaryText hover:text-primaryText border border-cardBorder'
@@ -927,7 +927,7 @@ export const OwnerControlPage: React.FC = () => {
       {activeTab === 'pending' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-primaryText">
+            <h2 className="text-lg font-semibold text-primaryText">
               অনুমোদনের জন্য অপেক্ষমাণ নোট ({pendingNotes.length} টি)
             </h2>
             <span className="text-xs text-secondaryText">
@@ -936,9 +936,9 @@ export const OwnerControlPage: React.FC = () => {
           </div>
 
           {pendingNotes.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-cardBorder p-12 text-center shadow-soft">
+            <div className="bg-white rounded-2xl border border-cardBorder p-12 text-center shadow-soft">
               <CheckCircle className="w-12 h-12 text-emerald-500 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-primaryText">কোনো পেন্ডিং নোট নেই</h3>
+              <h3 className="text-lg font-semibold text-primaryText">কোনো পেন্ডিং নোট নেই</h3>
               <p className="text-xs sm:text-sm text-secondaryText mt-1">
                 সকল নতুন আপলোড যথাযথভাবে পর্যালোচনা ও অনুমোদন করা হয়েছে।
               </p>
@@ -961,14 +961,14 @@ export const OwnerControlPage: React.FC = () => {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+                          <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
                             ⏳ অনুমোদনের অপেক্ষায়
                           </span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
                             {note.fileType.toUpperCase()}
                           </span>
                         </div>
-                        <h3 className="text-base font-bold text-primaryText mt-2">
+                        <h3 className="text-base font-semibold text-primaryText mt-2">
                           {note.title}
                         </h3>
                       </div>
@@ -984,7 +984,7 @@ export const OwnerControlPage: React.FC = () => {
                     <div className="p-3.5 bg-slate-50 rounded-xl space-y-1.5 text-xs text-secondaryText border border-cardBorder">
                       <div className="flex items-center justify-between pb-1 border-b border-slate-200/60">
                         <span className="font-semibold text-slate-500">শিক্ষার্থী:</span>
-                        <strong className="text-primaryText font-bold text-sm">{note.studentName}</strong>
+                        <strong className="text-primaryText font-semibold text-sm">{note.studentName}</strong>
                       </div>
                       <div className="grid grid-cols-2 gap-2 pt-1">
                         <div>
@@ -1002,7 +1002,7 @@ export const OwnerControlPage: React.FC = () => {
                       </div>
                       {note.whatsappNumber ? (
                         <div className="flex items-center justify-between pt-1 bg-emerald-50/60 p-2 rounded-lg border border-emerald-200/80">
-                          <span className="text-emerald-950 font-bold flex items-center gap-1.5 text-xs">
+                          <span className="text-emerald-950 font-semibold flex items-center gap-1.5 text-xs">
                             <MessageCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                             <span>হোয়াটসঅ্যাপ:</span>
                             <span className="font-mono text-emerald-800 font-semibold">{note.whatsappNumber}</span>
@@ -1011,7 +1011,7 @@ export const OwnerControlPage: React.FC = () => {
                             href={`https://wa.me/${(note.whatsappNumber || '').replace(/[^0-9]/g, '').startsWith('880') ? (note.whatsappNumber || '').replace(/[^0-9]/g, '') : (note.whatsappNumber || '').replace(/[^0-9]/g, '').startsWith('0') ? '88' + (note.whatsappNumber || '').replace(/[^0-9]/g, '') : (note.whatsappNumber || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`আসসালামু আলাইকুম ${note.studentName}, SSC Note Box-এ আপনার "${note.title}" নোট সংক্রান্ত:`)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 rounded-md shadow-2xs transition-all active:scale-95"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 rounded-md shadow-2xs transition-colors active:scale-[0.98]"
                             title="শিক্ষার্থীর হোয়াটসঅ্যাপে সরাসরি মেসেজ পাঠান"
                           >
                             <span>মেসেজ দিন</span>
@@ -1020,7 +1020,7 @@ export const OwnerControlPage: React.FC = () => {
                         </div>
                       ) : null}
                       <div className="pt-1.5 border-t border-slate-200/60 flex items-center justify-between text-[11px]">
-                        <span className="text-brand-800 font-bold">
+                        <span className="text-brand-800 font-semibold">
                           {sub?.name || note.subjectId} • {chap?.chapterName || note.chapterId}
                         </span>
                         <span className="text-slate-400">{uploadDate}</span>
@@ -1032,7 +1032,7 @@ export const OwnerControlPage: React.FC = () => {
                         href={note.fileURL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 px-3 py-2 rounded-xl border border-brand-200 transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 px-3 py-2 rounded-xl border border-brand-200 transition-colors"
                         title="নতুন ট্যাবে সম্পূর্ণ নোটের ফাইলটি খুলে পরীক্ষা করুন"
                       >
                         <Eye className="w-4 h-4" />
@@ -1042,7 +1042,7 @@ export const OwnerControlPage: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => handleRejectNote(note.noteId)}
-                          className="px-3 py-2 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors"
+                          className="px-3 py-2 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors"
                           title="এই নোটটি বাতিল ও ডাটাবেজ থেকে মুছে ফেলুন"
                         >
                           বাতিল করুন
@@ -1050,7 +1050,7 @@ export const OwnerControlPage: React.FC = () => {
 
                         <button
                           onClick={() => handleApproveNote(note.noteId)}
-                          className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition-all flex items-center gap-1.5 active:scale-95"
+                          className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition-colors flex items-center gap-1.5 active:scale-[0.98]"
                           title="অনুমোদন করুন, এর সাথে সাথেই নোটটি সবার জন্য ওয়েবসাইটে লাইভ হয়ে যাবে"
                         >
                           <CheckCircle className="w-4 h-4" />
@@ -1087,7 +1087,7 @@ export const OwnerControlPage: React.FC = () => {
 
           <div className="bg-white rounded-2xl border border-cardBorder shadow-soft overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-cardBorder text-secondaryText uppercase text-[11px] font-bold">
+              <thead className="bg-slate-50 border-b border-cardBorder text-secondaryText text-[11px] font-semibold">
                 <tr>
                   <th className="p-3.5">শিরোনাম ও বিবরণ</th>
                   <th className="p-3.5">বিষয় ও অধ্যায়</th>
@@ -1110,7 +1110,7 @@ export const OwnerControlPage: React.FC = () => {
                     return (
                       <tr key={note.noteId} className="hover:bg-slate-50/60">
                         <td className="p-3.5 max-w-xs">
-                          <span className="font-bold text-primaryText block line-clamp-1">{note.title}</span>
+                          <span className="font-semibold text-primaryText block line-clamp-1">{note.title}</span>
                           <span className="text-[11px] text-secondaryText block line-clamp-1 mt-0.5">{note.description}</span>
                           <span className="text-[10px] text-brand-700 font-semibold">{note.fileType.toUpperCase()} • {note.fileSize}</span>
                         </td>
@@ -1126,7 +1126,7 @@ export const OwnerControlPage: React.FC = () => {
                               href={`https://wa.me/${(note.whatsappNumber || '').replace(/[^0-9]/g, '').startsWith('880') ? (note.whatsappNumber || '').replace(/[^0-9]/g, '') : (note.whatsappNumber || '').replace(/[^0-9]/g, '').startsWith('0') ? '88' + (note.whatsappNumber || '').replace(/[^0-9]/g, '') : (note.whatsappNumber || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`আসসালামু আলাইকুম ${note.studentName}, SSC Note Box-এ আপনার "${note.title}" নোট সংক্রান্ত:`)}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-bold hover:underline mt-0.5"
+                              className="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-semibold hover:underline mt-0.5"
                               title="শিক্ষার্থীর সাথে হোয়াটসঅ্যাপে চ্যাট করুন"
                             >
                               <MessageCircle className="w-3 h-3 text-emerald-600" />
@@ -1134,7 +1134,7 @@ export const OwnerControlPage: React.FC = () => {
                             </a>
                           )}
                         </td>
-                        <td className="p-3.5 font-bold text-primaryText">
+                        <td className="p-3.5 font-semibold text-primaryText">
                           {note.downloadCount}
                         </td>
                         <td className="p-3.5 text-right">
@@ -1168,13 +1168,13 @@ export const OwnerControlPage: React.FC = () => {
       {activeTab === 'curriculum' && (
         <div className="space-y-6">
           {/* Top Curriculum Banner */}
-          <div className="bg-gradient-to-r from-brand-900 to-indigo-950 text-white p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-soft">
+          <div className="bg-brand-900 text-white p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-soft">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-2">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-2">
                 <CheckCircle className="w-3.5 h-3.5" />
                 <span>NCTB অফিসিয়াল ডাটাবেজ • SSC 2027 প্রস্তুত</span>
               </div>
-              <h2 className="text-xl font-bold">পাঠ্যক্রম ও বিষয়ভিত্তিক কারিকুলাম ব্যবস্থাপনা</h2>
+              <h2 className="text-xl font-semibold">পাঠ্যক্রম ও বিষয়ভিত্তিক কারিকুলাম ব্যবস্থাপনা</h2>
               <p className="text-xs text-white/80 mt-0.5">
                 পরিমার্জিত জাতীয় শিক্ষাক্রম ২০১২ • বিজ্ঞান, মানবিক, ব্যবসায় শিক্ষা ও ঐচ্ছিক বিষয়সমূহ
               </p>
@@ -1188,7 +1188,7 @@ export const OwnerControlPage: React.FC = () => {
                   loadDashboardData();
                 }
               }}
-              className="inline-flex items-center gap-2 bg-white text-brand-900 hover:bg-slate-100 text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow"
+              className="inline-flex items-center gap-2 bg-white text-brand-900 hover:bg-slate-100 text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors shadow"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>NCTB ফ্রেশ কারিকুলাম রি-সিড</span>
@@ -1198,7 +1198,7 @@ export const OwnerControlPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Add Subject Form */}
             <div className="bg-white p-6 rounded-2xl border border-cardBorder shadow-soft space-y-4">
-              <h3 className="text-base font-bold text-primaryText flex items-center gap-2">
+              <h3 className="text-base font-semibold text-primaryText flex items-center gap-2">
                 <Plus className="w-4 h-4 text-brand-600" />
                 <span>নতুন বিষয় সংযুক্ত করুন</span>
               </h3>
@@ -1252,7 +1252,7 @@ export const OwnerControlPage: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full bg-brand-600 text-white font-bold py-2.5 rounded-xl shadow-soft"
+                  className="w-full bg-brand-600 text-white font-semibold py-2.5 rounded-xl shadow-soft"
                 >
                   বিষয় যুক্ত করুন
                 </button>
@@ -1260,14 +1260,14 @@ export const OwnerControlPage: React.FC = () => {
 
               {/* List of existing subjects */}
               <div className="pt-4 border-t border-cardBorder space-y-2">
-                <h4 className="text-xs font-bold text-secondaryText uppercase">বর্তমান বিষয়সমূহ ({subjects.length})</h4>
+                <h4 className="text-xs font-semibold text-secondaryText">বর্তমান বিষয়সমূহ ({subjects.length})</h4>
                 <div className="max-h-72 overflow-y-auto divide-y divide-cardBorder">
                   {subjects.map(s => (
                     <div key={s.subjectId} className="py-2 flex items-center justify-between text-xs">
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="font-bold text-primaryText">{s.name}</span>
-                          <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-brand-50 text-brand-700">
+                          <span className="font-semibold text-primaryText">{s.name}</span>
+                          <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-brand-50 text-brand-700">
                             {s.group}
                           </span>
                         </div>
@@ -1288,7 +1288,7 @@ export const OwnerControlPage: React.FC = () => {
 
             {/* Add Chapter Form */}
             <div className="bg-white p-6 rounded-2xl border border-cardBorder shadow-soft space-y-4">
-              <h3 className="text-base font-bold text-primaryText flex items-center gap-2">
+              <h3 className="text-base font-semibold text-primaryText flex items-center gap-2">
                 <Plus className="w-4 h-4 text-brand-600" />
                 <span>নতুন অধ্যায় / গদ্য / পদ্য সংযুক্ত করুন</span>
               </h3>
@@ -1360,7 +1360,7 @@ export const OwnerControlPage: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full bg-brand-600 text-white font-bold py-2.5 rounded-xl shadow-soft"
+                  className="w-full bg-brand-600 text-white font-semibold py-2.5 rounded-xl shadow-soft"
                 >
                   অধ্যায় সংরক্ষণ করুন
                 </button>
@@ -1368,7 +1368,7 @@ export const OwnerControlPage: React.FC = () => {
 
               {/* List of chapters under selected subject */}
               <div className="pt-4 border-t border-cardBorder space-y-2">
-                <h4 className="text-xs font-bold text-secondaryText uppercase">
+                <h4 className="text-xs font-semibold text-secondaryText">
                   নির্বাচিত বিষয়ের অধ্যায়সমূহ ({chapters.filter(c => c.subjectId === selectedSubForChapter).length})
                 </h4>
                 <div className="max-h-72 overflow-y-auto divide-y divide-cardBorder">
@@ -1405,14 +1405,14 @@ export const OwnerControlPage: React.FC = () => {
       {/* ================= TAB 4: STUDENT REPORTS ================= */}
       {activeTab === 'reports' && (
         <div className="space-y-4">
-          <h2 className="text-lg font-bold text-primaryText">
+          <h2 className="text-lg font-semibold text-primaryText">
             শিক্ষার্থীদের জমাকৃত অভিযোগ ও রিপোর্টসমূহ ({reports.length} টি)
           </h2>
 
           {reports.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-cardBorder p-12 text-center shadow-soft">
+            <div className="bg-white rounded-2xl border border-cardBorder p-12 text-center shadow-soft">
               <CheckCircle className="w-12 h-12 text-emerald-500 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-primaryText">কোনো অমীমাংসিত রিপোর্ট নেই</h3>
+              <h3 className="text-lg font-semibold text-primaryText">কোনো অমীমাংসিত রিপোর্ট নেই</h3>
               <p className="text-xs text-secondaryText mt-1">সবকিছু স্বাভাবিকভাবে পরিচালিত হচ্ছে।</p>
             </div>
           ) : (
@@ -1421,10 +1421,10 @@ export const OwnerControlPage: React.FC = () => {
                 <div key={rep.reportId} className="bg-white p-5 rounded-2xl border border-rose-200 shadow-soft space-y-3">
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-rose-100 text-rose-700">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-rose-100 text-rose-700">
                         {rep.reasonText}
                       </span>
-                      <h4 className="font-bold text-primaryText text-sm mt-1">
+                      <h4 className="font-semibold text-primaryText text-sm mt-1">
                         নোট: {rep.noteTitle}
                       </h4>
                     </div>
@@ -1452,7 +1452,7 @@ export const OwnerControlPage: React.FC = () => {
                       </button>
                       <button
                         onClick={() => handleResolveReport(rep.reportId, 'resolved')}
-                        className="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold"
+                        className="px-3 py-1 rounded-lg bg-emerald-600 text-white font-semibold"
                       >
                         সমাধান চিহ্নিত করুন
                       </button>
@@ -1469,10 +1469,10 @@ export const OwnerControlPage: React.FC = () => {
       {activeTab === 'system' && (
         <div className="space-y-8">
           {/* GOOGLE AUTHENTICATOR (2FA) SETUP CARD */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-indigo-200 shadow-soft space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-indigo-200 shadow-soft space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-cardBorder">
               <div>
-                <h2 className="text-xl font-bold text-primaryText flex items-center gap-2">
+                <h2 className="text-xl font-semibold text-primaryText flex items-center gap-2">
                   <ShieldAlert className="w-5 h-5 text-indigo-600" />
                   <span>গুগল অথেন্টিকেটর (Google Authenticator 2FA) সিকিউরিটি</span>
                 </h2>
@@ -1483,12 +1483,12 @@ export const OwnerControlPage: React.FC = () => {
 
               <div className="shrink-0">
                 {is2FAEnabled ? (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     <span>২FA সম্পূর্ণ সক্রিয় (Protected)</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                     <span className="w-2 h-2 rounded-full bg-amber-500" />
                     <span>২FA নিষ্ক্রিয়</span>
                   </span>
@@ -1505,13 +1505,13 @@ export const OwnerControlPage: React.FC = () => {
             {!is2FAEnabled && !totpSetupData && (
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
                 <div className="text-xs text-indigo-900">
-                  <p className="font-bold">Google Authenticator ২FA সেটআপ করতে চান?</p>
+                  <p className="font-semibold">Google Authenticator ২FA সেটআপ করতে চান?</p>
                   <p className="text-secondaryText text-[11px] mt-0.5">লগইন করার সময় পাসওয়ার্ডের পর মোবাইল অ্যাপের ৬ ডিজিটের কোড প্রয়োজন হবে।</p>
                 </div>
                 <button
                   type="button"
                   onClick={handleStartTotpSetup}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-soft transition-all shrink-0 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-soft transition-colors shrink-0 cursor-pointer"
                 >
                   QR কোড দেখুন ও সেটআপ শুরু করুন
                 </button>
@@ -1536,17 +1536,17 @@ export const OwnerControlPage: React.FC = () => {
 
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-xs font-bold text-primaryText mb-1">
+                      <label className="block text-xs font-semibold text-primaryText mb-1">
                         ম্যানুয়াল এন্ট্রি সিক্রেট কি (Secret Key):
                       </label>
                       <div className="flex items-center gap-2">
-                        <code className="flex-1 px-3 py-2 text-xs font-mono bg-white rounded-xl border border-cardBorder font-bold text-brand-700 break-all select-all">
+                        <code className="flex-1 px-3 py-2 text-xs font-mono bg-white rounded-xl border border-cardBorder font-semibold text-brand-700 break-all select-all">
                           {totpSetupData.secret}
                         </code>
                         <button
                           type="button"
                           onClick={() => handleCopySecret(totpSetupData.secret)}
-                          className="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-xs font-bold text-primaryText flex items-center gap-1 shrink-0 cursor-pointer"
+                          className="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-xs font-semibold text-primaryText flex items-center gap-1 shrink-0 cursor-pointer"
                         >
                           {copiedSecret ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                           <span>{copiedSecret ? 'কপি হয়েছে' : 'কপি'}</span>
@@ -1555,7 +1555,7 @@ export const OwnerControlPage: React.FC = () => {
                     </div>
 
                     <form onSubmit={handleConfirmTotp} className="space-y-3">
-                      <label className="block text-xs font-bold text-primaryText">
+                      <label className="block text-xs font-semibold text-primaryText">
                         অ্যাপের ৬ ডিজিটের কোডটি লিখে কনফার্ম করুন:
                       </label>
                       <div className="flex gap-2">
@@ -1566,12 +1566,12 @@ export const OwnerControlPage: React.FC = () => {
                           value={totpVerificationInput}
                           onChange={(e) => setTotpVerificationInput(e.target.value.replace(/[^0-9]/g, ''))}
                           placeholder="123456"
-                          className="flex-1 px-3.5 py-2 text-sm font-mono tracking-widest text-center font-bold rounded-xl border border-cardBorder bg-white focus:outline-none focus:border-indigo-500"
+                          className="flex-1 px-3.5 py-2 text-sm font-mono text-center font-semibold rounded-xl border border-cardBorder bg-white focus:outline-none focus:border-indigo-500"
                         />
                         <button
                           type="submit"
                           disabled={totpVerificationInput.length < 6}
-                          className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs disabled:opacity-50 cursor-pointer"
+                          className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs disabled:opacity-50 cursor-pointer"
                         >
                           সক্রিয় করুন
                         </button>
@@ -1585,7 +1585,7 @@ export const OwnerControlPage: React.FC = () => {
             {is2FAEnabled && (
               <div className="flex items-center justify-between p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
                 <div className="text-xs text-emerald-900">
-                  <p className="font-extrabold flex items-center gap-1.5">
+                  <p className="font-semibold flex items-center gap-1.5">
                     <CheckCircle className="w-4 h-4 text-emerald-600" />
                     <span>Google Authenticator আপনার অ্যাকাউন্টে সক্রিয় আছে</span>
                   </p>
@@ -1598,7 +1598,7 @@ export const OwnerControlPage: React.FC = () => {
                       disable2FA().then(r => setTotpMessage(r.success ? '২FA নিষ্ক্রিয় করা হয়েছে।' : (r.error || "Failed")));
                     }
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs cursor-pointer"
                 >
                   নিষ্ক্রিয় করুন
                 </button>
@@ -1606,10 +1606,10 @@ export const OwnerControlPage: React.FC = () => {
             )}
           </div>
           {/* CLOUDFLARE (D1 & R2) INTEGRATION CARD */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-orange-200 shadow-soft space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-orange-200 shadow-soft space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-cardBorder">
               <div>
-                <h2 className="text-xl font-bold text-primaryText flex items-center gap-2">
+                <h2 className="text-xl font-semibold text-primaryText flex items-center gap-2">
                   <Database className="w-5 h-5 text-orange-600" />
                   <span>ক্লাউডফ্লেয়ার (Cloudflare D1 & R2) হাই-স্পিড ব্যাকএন্ড</span>
                 </h2>
@@ -1620,12 +1620,12 @@ export const OwnerControlPage: React.FC = () => {
 
               <div className="shrink-0">
                 {cfApiUrl ? (
-                  <span className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold ${cfTestStatus === 'connected' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-orange-50 text-orange-700 border border-orange-200'}`}>
+                  <span className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold ${cfTestStatus === 'connected' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-orange-50 text-orange-700 border border-orange-200'}`}>
                     <span className={`w-2 h-2 rounded-full ${cfTestStatus === 'connected' ? 'bg-emerald-500' : 'bg-orange-500'} animate-pulse`} />
                     <span>{cfTestStatus === 'connected' ? 'ক্লাউডফ্লেয়ার সংযুক্ত' : 'কনফিগার করা আছে'}</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
                     <span className="w-2 h-2 rounded-full bg-slate-400" />
                     <span>কনফিগার করা নেই</span>
                   </span>
@@ -1642,7 +1642,7 @@ export const OwnerControlPage: React.FC = () => {
             {/* Cloudflare Configuration Form */}
             <form onSubmit={handleSaveCloudflareConfig} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-primaryText mb-1.5">
+                <label className="block text-xs font-semibold text-primaryText mb-1.5">
                   Cloudflare Worker API URL *
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2.5">
@@ -1655,7 +1655,7 @@ export const OwnerControlPage: React.FC = () => {
                   />
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-1.5"
+                    className="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm shadow-md transition-colors flex items-center justify-center gap-1.5"
                   >
                     <Save className="w-4 h-4" />
                     <span>সংরক্ষণ ও সংযোগ পরীক্ষা</span>
@@ -1669,10 +1669,10 @@ export const OwnerControlPage: React.FC = () => {
           </div>
 
           {/* SUPABASE LIVE CLOUD INTEGRATION CARD */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-cardBorder shadow-soft space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-cardBorder shadow-soft space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-cardBorder">
               <div>
-                <h2 className="text-xl font-bold text-primaryText flex items-center gap-2">
+                <h2 className="text-xl font-semibold text-primaryText flex items-center gap-2">
                   <Database className="w-5 h-5 text-emerald-600" />
                   <span>সুপাবেস (Supabase) লাইভ ক্লাউড ডাটাবেজ ও ফাইল স্টোরেজ</span>
                 </h2>
@@ -1683,12 +1683,12 @@ export const OwnerControlPage: React.FC = () => {
 
               <div className="shrink-0">
                 {supabaseUrl && supabaseAnonKey ? (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     <span>সুপাবেস কনফিগার করা হয়েছে</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                     <span className="w-2 h-2 rounded-full bg-amber-500" />
                     <span>সুপাবেস কী যুক্ত করুন</span>
                   </span>
@@ -1700,7 +1700,7 @@ export const OwnerControlPage: React.FC = () => {
             <form onSubmit={handleSaveSupabaseConfig} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-primaryText mb-1.5">
+                  <label className="block text-xs font-semibold text-primaryText mb-1.5">
                     Supabase Project URL *
                   </label>
                   <input
@@ -1717,7 +1717,7 @@ export const OwnerControlPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-primaryText mb-1.5">
+                  <label className="block text-xs font-semibold text-primaryText mb-1.5">
                     Supabase Anon Public Key *
                   </label>
                   <input
@@ -1738,7 +1738,7 @@ export const OwnerControlPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCopySupabaseSql}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-brand-200 bg-brand-50 text-brand-700 hover:bg-brand-100 text-xs font-bold transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-brand-200 bg-brand-50 text-brand-700 hover:bg-brand-100 text-xs font-semibold transition-colors"
                 >
                   {copiedSql ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-brand-600" />}
                   <span>{copiedSql ? 'SQL স্ক্রিপ্ট কপি হয়েছে!' : '১-ক্লিকে SQL টেবিল স্ক্রিপ্ট কপি করুন'}</span>
@@ -1747,7 +1747,7 @@ export const OwnerControlPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={supabaseSaveStatus === 'saving'}
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-soft transition-all disabled:opacity-50"
+                  className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-xl font-semibold text-sm shadow-soft transition-colors disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />
                   <span>{supabaseSaveStatus === 'saving' ? 'সংরক্ষণ হচ্ছে...' : 'সুপাবেস সংরক্ষণ ও কানেক্ট করুন'}</span>
@@ -1757,10 +1757,10 @@ export const OwnerControlPage: React.FC = () => {
           </div>
 
           {/* TELEGRAM DUAL BOT NOTIFICATIONS CARD */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-cardBorder shadow-soft space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-cardBorder shadow-soft space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-cardBorder/60">
               <div>
-                <h2 className="text-xl font-bold text-primaryText flex items-center gap-2">
+                <h2 className="text-xl font-semibold text-primaryText flex items-center gap-2">
                   <Bell className="w-5 h-5 text-sky-500" />
                   <span>টেলিগ্রাম পৃথক নোটিফিকেশন বট সিস্টেম (Dual Bots)</span>
                 </h2>
@@ -1770,11 +1770,11 @@ export const OwnerControlPage: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-semibold">
                   <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
                   <span>ভিজিটর বট: @note_book_note_bot</span>
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span>আপলোড বট: @note_submit_bot</span>
                 </div>
@@ -1783,7 +1783,7 @@ export const OwnerControlPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl bg-sky-50/60 border border-sky-100 space-y-1.5">
-                <h4 className="text-xs font-bold text-sky-900 flex items-center gap-1.5">
+                <h4 className="text-xs font-semibold text-sky-900 flex items-center gap-1.5">
                   <span>🌐 ১. ভিজিটর নোটিফিকেশন বট</span>
                 </h4>
                 <p className="text-xs text-sky-800 leading-relaxed">
@@ -1792,7 +1792,7 @@ export const OwnerControlPage: React.FC = () => {
                     href="https://t.me/note_book_note_bot" 
                     target="_blank" 
                     rel="noreferrer" 
-                    className="font-bold underline text-sky-700 hover:text-sky-900"
+                    className="font-semibold underline text-sky-700 hover:text-sky-900"
                   >
                     @note_book_note_bot
                   </a>
@@ -1800,7 +1800,7 @@ export const OwnerControlPage: React.FC = () => {
               </div>
 
               <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-100 space-y-1.5">
-                <h4 className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                <h4 className="text-xs font-semibold text-emerald-900 flex items-center gap-1.5">
                   <span>📚 ২. নোট আপলোড অ্যালার্ট বট</span>
                 </h4>
                 <p className="text-xs text-emerald-800 leading-relaxed">
@@ -1809,7 +1809,7 @@ export const OwnerControlPage: React.FC = () => {
                     href="https://t.me/note_submit_bot" 
                     target="_blank" 
                     rel="noreferrer" 
-                    className="font-bold underline text-emerald-700 hover:text-emerald-900"
+                    className="font-semibold underline text-emerald-700 hover:text-emerald-900"
                   >
                     @note_submit_bot
                   </a>
@@ -1820,7 +1820,7 @@ export const OwnerControlPage: React.FC = () => {
             <form onSubmit={handleSaveTelegramConfig} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-primaryText mb-1.5">
+                  <label className="block text-xs font-semibold text-primaryText mb-1.5">
                     ভিজিটর বট টোকেন (Visitor Bot Token)
                   </label>
                   <input
@@ -1837,7 +1837,7 @@ export const OwnerControlPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-primaryText mb-1.5">
+                  <label className="block text-xs font-semibold text-primaryText mb-1.5">
                     নোট আপলোড বট টোকেন (Upload Bot Token)
                   </label>
                   <input
@@ -1854,7 +1854,7 @@ export const OwnerControlPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-primaryText mb-1.5">
+                  <label className="block text-xs font-semibold text-primaryText mb-1.5">
                     আপনার Telegram Chat ID
                   </label>
                   <input
@@ -1887,7 +1887,7 @@ export const OwnerControlPage: React.FC = () => {
                     type="button"
                     onClick={() => handleTestTelegramAlert('visitor')}
                     disabled={tgTesting}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100 text-xs font-bold transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100 text-xs font-semibold transition-colors disabled:opacity-50"
                   >
                     <Send className="w-4 h-4 text-sky-600" />
                     <span>{tgTesting ? 'পরীক্ষা চলছে...' : 'ভিজিটর বট টেস্ট করুন'}</span>
@@ -1897,7 +1897,7 @@ export const OwnerControlPage: React.FC = () => {
                     type="button"
                     onClick={() => handleTestTelegramAlert('upload')}
                     disabled={tgTesting}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-bold transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold transition-colors disabled:opacity-50"
                   >
                     <Send className="w-4 h-4 text-emerald-600" />
                     <span>{tgTesting ? 'পরীক্ষা চলছে...' : 'আপলোড বট টেস্ট করুন'}</span>
@@ -1906,7 +1906,7 @@ export const OwnerControlPage: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-soft transition-all"
+                  className="inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 text-white px-6 py-2.5 rounded-xl font-semibold text-sm shadow-soft transition-colors"
                 >
                   <Save className="w-4 h-4" />
                   <span>টেলিগ্রাম সেটিংস সংরক্ষণ করুন</span>
@@ -1916,14 +1916,14 @@ export const OwnerControlPage: React.FC = () => {
           </div>
 
           {/* GOOGLE SHEETS AUTOMATIC SYNC CARD */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-cardBorder shadow-soft space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-cardBorder shadow-soft space-y-6">
             <div>
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                   <Database className="w-5 h-5 text-emerald-600" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-primaryText">
+                  <h2 className="text-xl font-semibold text-primaryText">
                     Google Sheets অটোমেটিক ডাটা সিঙ্ক
                   </h2>
                   <p className="text-xs text-secondaryText mt-0.5">
@@ -1935,7 +1935,7 @@ export const OwnerControlPage: React.FC = () => {
 
             <form onSubmit={handleSaveGoogleSheet} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-primaryText mb-1.5">
+                <label className="block text-xs font-semibold text-primaryText mb-1.5">
                   Google Apps Script Web App URL
                 </label>
                 <input
@@ -1965,7 +1965,7 @@ export const OwnerControlPage: React.FC = () => {
                   type="button"
                   onClick={handleTestGoogleSheet}
                   disabled={sheetTesting}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   <Send className="w-4 h-4 text-emerald-600" />
                   <span>{sheetTesting ? 'পাঠানো হচ্ছে...' : 'শিটে টেস্ট ডাটা পাঠান'}</span>
@@ -1973,7 +1973,7 @@ export const OwnerControlPage: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-soft transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-xl font-semibold text-sm shadow-soft transition-colors cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>Google Sheet লিংক সংরক্ষণ করুন</span>
@@ -1983,9 +1983,9 @@ export const OwnerControlPage: React.FC = () => {
           </div>
 
           {/* FIREBASE INTEGRATION CARD */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-cardBorder shadow-soft space-y-8">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-cardBorder shadow-soft space-y-8">
             <div>
-              <h2 className="text-xl font-bold text-primaryText flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-primaryText flex items-center gap-2">
                 <Database className="w-5 h-5 text-brand-600" />
                 <span>ফায়ারবেস ব্যাকএন্ড ইন্টিগ্রেশন ও সিকিউরিটি রুলস</span>
               </h2>
@@ -1997,10 +1997,10 @@ export const OwnerControlPage: React.FC = () => {
             {/* Connection Status Box */}
             <div className="p-4 rounded-2xl bg-slate-50 border border-cardBorder flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-bold text-secondaryText uppercase tracking-wider block">
+                <span className="text-xs font-semibold text-secondaryText block">
                   বর্তমান সংযোগ স্ট্যাটাস:
                 </span>
-                <span className="text-base font-bold text-primaryText flex items-center gap-2 mt-0.5">
+                <span className="text-base font-semibold text-primaryText flex items-center gap-2 mt-0.5">
                   {isFirebaseConfigured ? (
                     <>
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -2017,7 +2017,7 @@ export const OwnerControlPage: React.FC = () => {
 
               <button
                 onClick={handleResetDatabase}
-                className="inline-flex items-center gap-2 bg-slate-200 hover:bg-slate-300 text-primaryText text-xs font-bold px-4 py-2.5 rounded-xl transition-colors"
+                className="inline-flex items-center gap-2 bg-slate-200 hover:bg-slate-300 text-primaryText text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>ডাটাবেজ রি-সিড করুন</span>
@@ -2027,12 +2027,12 @@ export const OwnerControlPage: React.FC = () => {
           {/* Copyable Firestore Rules */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-primaryText">
+              <h3 className="text-sm font-semibold text-primaryText">
                 ১. Cloud Firestore Security Rules (কপি করে পেস্ট করুন)
               </h3>
               <button
                 onClick={() => handleCopyRules('firestore')}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-800 bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-200"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-800 bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-200"
               >
                 {copiedRules === 'firestore' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedRules === 'firestore' ? 'কপি হয়েছে!' : 'রুলস কপি করুন'}</span>
@@ -2046,12 +2046,12 @@ export const OwnerControlPage: React.FC = () => {
           {/* Copyable Storage Rules */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-primaryText">
+              <h3 className="text-sm font-semibold text-primaryText">
                 ২. Firebase Storage Security Rules (কপি করে পেস্ট করুন)
               </h3>
               <button
                 onClick={() => handleCopyRules('storage')}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-800 bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-200"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-800 bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-200"
               >
                 {copiedRules === 'storage' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedRules === 'storage' ? 'কপি হয়েছে!' : 'রুলস কপি করুন'}</span>
@@ -2070,20 +2070,20 @@ export const OwnerControlPage: React.FC = () => {
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-cardBorder">
             <div>
-              <h2 className="text-lg font-bold text-primaryText">অনলাইন পরীক্ষা ও প্রশ্ন ব্যাংক ব্যবস্থাপনা</h2>
+              <h2 className="text-lg font-semibold text-primaryText">অনলাইন পরীক্ষা ও প্রশ্ন ব্যাংক ব্যবস্থাপনা</h2>
               <p className="text-xs text-secondaryText">শিক্ষার্থীদের জন্য অধ্যায়ভিত্তিক পরীক্ষা, প্রশ্ন তৈরি, বাল্ক ইমপোর্ট ও পরিচালনা করুন</p>
             </div>
             <div className="flex items-center gap-2.5">
               <button
                 onClick={() => setShowAddQuestionModal(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 text-white font-bold text-xs shadow-soft hover:bg-brand-700 transition-all"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 text-white font-semibold text-xs shadow-soft hover:bg-brand-700 transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>নতুন প্রশ্ন যোগ</span>
               </button>
               <button
                 onClick={() => setShowBulkImportModal(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs transition-all"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs transition-colors"
               >
                 <FileText className="w-4 h-4 text-brand-600" />
                 <span>বাল্ক ইমপোর্ট</span>
@@ -2096,7 +2096,7 @@ export const OwnerControlPage: React.FC = () => {
             {adminExams.map((exam) => (
               <div key={exam.id || exam.examId} className="bg-white p-5 rounded-2xl border border-cardBorder shadow-soft space-y-3">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100">
+                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100">
                     {exam.subject || exam.subjectId}
                   </span>
                   <span className="text-[11px] font-semibold text-secondaryText">
@@ -2104,20 +2104,20 @@ export const OwnerControlPage: React.FC = () => {
                   </span>
                 </div>
 
-                <h3 className="font-bold text-primaryText text-base">{exam.title}</h3>
+                <h3 className="font-semibold text-primaryText text-base">{exam.title}</h3>
                 {exam.chapter && (
                   <p className="text-xs text-secondaryText">{exam.chapter}</p>
                 )}
 
                 <div className="grid grid-cols-2 gap-2 pt-2 border-t border-cardBorder text-xs text-secondaryText">
-                  <div>প্রশ্ন সংখ্যা: <span className="font-bold text-primaryText">{exam.totalQuestions || 30} টি</span></div>
-                  <div>পূর্ণমান: <span className="font-bold text-primaryText">{exam.totalMarks || 30}</span></div>
-                  <div>ভুল উত্তর কর্তন: <span className="font-bold text-rose-600">-{exam.negativeMark || exam.negativeMarking || 0.25}</span></div>
-                  <div>পাস নম্বর: <span className="font-bold text-emerald-600">{exam.passMarks || 12}</span></div>
+                  <div>প্রশ্ন সংখ্যা: <span className="font-semibold text-primaryText">{exam.totalQuestions || 30} টি</span></div>
+                  <div>পূর্ণমান: <span className="font-semibold text-primaryText">{exam.totalMarks || 30}</span></div>
+                  <div>ভুল উত্তর কর্তন: <span className="font-semibold text-rose-600">-{exam.negativeMark || exam.negativeMarking || 0.25}</span></div>
+                  <div>পাস নম্বর: <span className="font-semibold text-emerald-600">{exam.passMarks || 12}</span></div>
                 </div>
 
                 <div className="pt-2 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
                     <CheckCircle className="w-3 h-3" />
                     প্রকাশিত
                   </span>
@@ -2125,7 +2125,7 @@ export const OwnerControlPage: React.FC = () => {
                     href={`/exams/${exam.id || exam.examId}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-800"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-800"
                   >
                     লাইভ পরীক্ষা দেখুন
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -2139,7 +2139,7 @@ export const OwnerControlPage: React.FC = () => {
           <div className="bg-white rounded-2xl border border-cardBorder p-5 shadow-soft space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="font-bold text-base text-primaryText">সংরক্ষিত প্রশ্ন ব্যাংক (Question Bank Repository)</h3>
+                <h3 className="font-semibold text-base text-primaryText">সংরক্ষিত প্রশ্ন ব্যাংক (Question Bank Repository)</h3>
                 <p className="text-xs text-secondaryText">মোট প্রশ্ন: {adminQuestions.length} টি</p>
               </div>
               <div className="relative w-full sm:w-64">
@@ -2157,7 +2157,7 @@ export const OwnerControlPage: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-cardBorder font-bold text-secondaryText">
+                  <tr className="bg-slate-50 border-b border-cardBorder font-semibold text-secondaryText">
                     <th className="py-3 px-3">ক্রমিক</th>
                     <th className="py-3 px-4">প্রশ্ন ও অপশনসমূহ</th>
                     <th className="py-3 px-3">বিষয় / অধ্যায়</th>
@@ -2173,12 +2173,12 @@ export const OwnerControlPage: React.FC = () => {
                       const correctIdx = q.correctOption !== undefined ? q.correctOption : (q.correctAnswer ?? 0);
                       return (
                         <tr key={q.questionId || idx} className="hover:bg-slate-50/60">
-                          <td className="py-3 px-3 font-bold text-slate-500">{idx + 1}</td>
+                          <td className="py-3 px-3 font-semibold text-slate-500">{idx + 1}</td>
                           <td className="py-3 px-4 space-y-1.5">
-                            <div className="font-bold text-primaryText text-xs sm:text-sm">{q.questionText || q.question}</div>
+                            <div className="font-semibold text-primaryText text-xs sm:text-sm">{q.questionText || q.question}</div>
                             <div className="grid grid-cols-2 gap-1 text-[11px] text-secondaryText">
                               {q.options.map((opt, oIdx) => (
-                                <div key={oIdx} className={oIdx === correctIdx ? 'font-bold text-emerald-600' : ''}>
+                                <div key={oIdx} className={oIdx === correctIdx ? 'font-semibold text-emerald-600' : ''}>
                                   {['ক', 'খ', 'গ', 'ঘ'][oIdx]}: {opt} {oIdx === correctIdx && '✓'}
                                 </div>
                               ))}
@@ -2193,7 +2193,7 @@ export const OwnerControlPage: React.FC = () => {
                             <span className="block">{q.subjectId}</span>
                             <span className="text-[10px] text-slate-400">{q.chapterId || ''}</span>
                           </td>
-                          <td className="py-3 px-3 text-center font-black text-emerald-600">
+                          <td className="py-3 px-3 text-center font-semibold text-emerald-600">
                             {['ক', 'খ', 'গ', 'ঘ'][correctIdx]}
                           </td>
                           <td className="py-3 px-3 text-right">
@@ -2224,10 +2224,10 @@ export const OwnerControlPage: React.FC = () => {
 
       {/* ================= ADD NEW QUESTION MODAL ================= */}
       {showAddQuestionModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-cardBorder space-y-4 animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-cardBorder space-y-4 animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="font-bold text-base text-primaryText">নতুন MCQ প্রশ্ন তৈরি করুন</h3>
+              <h3 className="font-semibold text-base text-primaryText">নতুন MCQ প্রশ্ন তৈরি করুন</h3>
               <button
                 onClick={() => setShowAddQuestionModal(false)}
                 className="p-1 text-slate-400 hover:text-slate-600 rounded-full"
@@ -2238,7 +2238,7 @@ export const OwnerControlPage: React.FC = () => {
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-slate-700 block mb-1">বিষয় নির্বাচন করুন</label>
+                <label className="font-semibold text-slate-700 block mb-1">বিষয় নির্বাচন করুন</label>
                 <select
                   value={newQuestionForm.subjectId}
                   onChange={(e) => {
@@ -2246,7 +2246,7 @@ export const OwnerControlPage: React.FC = () => {
                     const first = chapters.filter(c => c.subjectId === sid).sort((a, b) => a.chapterNumber - b.chapterNumber)[0];
                     setNewQuestionForm({ ...newQuestionForm, subjectId: sid, chapterId: first?.chapterId || '' });
                   }}
-                  className="w-full p-2.5 bg-slate-50 border border-cardBorder rounded-xl font-bold"
+                  className="w-full p-2.5 bg-slate-50 border border-cardBorder rounded-xl font-semibold"
                 >
                   <option value="physics">পদার্থবিজ্ঞান (Physics)</option>
                   <option value="chemistry">রসায়ন বিজ্ঞান (Chemistry)</option>
@@ -2263,11 +2263,11 @@ export const OwnerControlPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">অধ্যায় নির্বাচন করুন</label>
+                <label className="font-semibold text-slate-700 block mb-1">অধ্যায় নির্বাচন করুন</label>
                 <select
                   value={newQuestionForm.chapterId}
                   onChange={(e) => setNewQuestionForm({ ...newQuestionForm, chapterId: e.target.value })}
-                  className="w-full p-2.5 bg-slate-50 border border-cardBorder rounded-xl font-bold"
+                  className="w-full p-2.5 bg-slate-50 border border-cardBorder rounded-xl font-semibold"
                 >
                   {chapters
                     .filter(c => c.subjectId === newQuestionForm.subjectId)
@@ -2279,7 +2279,7 @@ export const OwnerControlPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">প্রশ্ন (Question Text)</label>
+                <label className="font-semibold text-slate-700 block mb-1">প্রশ্ন (Question Text)</label>
                 <textarea
                   rows={2}
                   value={newQuestionForm.questionText}
@@ -2291,7 +2291,7 @@ export const OwnerControlPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">অপশন ক (Option A)</label>
+                  <label className="font-semibold text-slate-700 block mb-1">অপশন ক (Option A)</label>
                   <input
                     type="text"
                     value={newQuestionForm.optionA}
@@ -2301,7 +2301,7 @@ export const OwnerControlPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">অপশন খ (Option B)</label>
+                  <label className="font-semibold text-slate-700 block mb-1">অপশন খ (Option B)</label>
                   <input
                     type="text"
                     value={newQuestionForm.optionB}
@@ -2311,7 +2311,7 @@ export const OwnerControlPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">অপশন গ (Option C)</label>
+                  <label className="font-semibold text-slate-700 block mb-1">অপশন গ (Option C)</label>
                   <input
                     type="text"
                     value={newQuestionForm.optionC}
@@ -2321,7 +2321,7 @@ export const OwnerControlPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">অপশন ঘ (Option D)</label>
+                  <label className="font-semibold text-slate-700 block mb-1">অপশন ঘ (Option D)</label>
                   <input
                     type="text"
                     value={newQuestionForm.optionD}
@@ -2333,11 +2333,11 @@ export const OwnerControlPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">সঠিক উত্তর কোনটি?</label>
+                <label className="font-semibold text-slate-700 block mb-1">সঠিক উত্তর কোনটি?</label>
                 <select
                   value={newQuestionForm.correctOption}
                   onChange={(e) => setNewQuestionForm({ ...newQuestionForm, correctOption: parseInt(e.target.value, 10) })}
-                  className="w-full p-2 bg-slate-50 border border-cardBorder rounded-lg font-bold text-emerald-700"
+                  className="w-full p-2 bg-slate-50 border border-cardBorder rounded-lg font-semibold text-emerald-700"
                 >
                   <option value={0}>অপশন ক (A)</option>
                   <option value={1}>অপশন খ (B)</option>
@@ -2347,7 +2347,7 @@ export const OwnerControlPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">ব্যাখ্যা (Explanation in Bengali)</label>
+                <label className="font-semibold text-slate-700 block mb-1">ব্যাখ্যা (Explanation in Bengali)</label>
                 <input
                   type="text"
                   value={newQuestionForm.explanation}
@@ -2380,7 +2380,7 @@ export const OwnerControlPage: React.FC = () => {
                     setTimeout(() => setSystemMessage(''), 3000);
                   }).catch((err: any) => alert('সংরক্ষণ ব্যর্থ: ' + err.message));
                 }}
-                className="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-soft transition-all"
+                className="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl shadow-soft transition-colors"
               >
                 সংরক্ষণ করুন
               </button>
@@ -2391,10 +2391,10 @@ export const OwnerControlPage: React.FC = () => {
 
       {/* ================= BULK IMPORT MODAL ================= */}
       {showBulkImportModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-cardBorder space-y-4 animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-cardBorder space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="font-bold text-base text-primaryText">বাল্ক প্রশ্ন ইমপোর্ট (JSON / Text Format)</h3>
+              <h3 className="font-semibold text-base text-primaryText">বাল্ক প্রশ্ন ইমপোর্ট (JSON / Text Format)</h3>
               <button
                 onClick={() => setShowBulkImportModal(false)}
                 className="p-1 text-slate-400 hover:text-slate-600 rounded-full"
@@ -2454,7 +2454,7 @@ export const OwnerControlPage: React.FC = () => {
                   alert('ভুল JSON ফরম্যাট! অনুগ্রহ করে সঠিক JSON ফরম্যাট প্রদান করুন।');
                 }
               }}
-              className="w-full py-2.5 bg-brand-600 text-white font-bold text-xs rounded-xl shadow-soft hover:bg-brand-700"
+              className="w-full py-2.5 bg-brand-600 text-white font-semibold text-xs rounded-xl shadow-soft hover:bg-brand-700"
             >
               ইমপোর্ট সম্পন্ন করুন
             </button>
@@ -2467,10 +2467,10 @@ export const OwnerControlPage: React.FC = () => {
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-cardBorder">
             <div>
-              <h2 className="text-lg font-bold text-primaryText">শিক্ষার্থী ফোরাম ও পোস্ট মডারেশন</h2>
+              <h2 className="text-lg font-semibold text-primaryText">শিক্ষার্থী ফোরাম ও পোস্ট মডারেশন</h2>
               <p className="text-xs text-secondaryText">স্প্যাম, আপত্তিকর কনটেন্ট বা ব্যক্তিগত তথ্য শেয়ার প্রতিরোধ করুন</p>
             </div>
-            <div className="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1.5 rounded-xl border border-teal-200">
+            <div className="text-xs font-semibold text-teal-700 bg-teal-50 px-3 py-1.5 rounded-xl border border-teal-200">
               মোট আলোচনা: {adminPosts.length} টি
             </div>
           </div>
@@ -2480,12 +2480,12 @@ export const OwnerControlPage: React.FC = () => {
               <div key={post.id} className="bg-white p-4 sm:p-5 rounded-2xl border border-cardBorder shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-primaryText">{post.authorName}</span>
+                    <span className="text-xs font-semibold text-primaryText">{post.authorName}</span>
                     <span className="text-[10px] bg-slate-100 text-secondaryText px-2 py-0.5 rounded">
                       {post.subject} {post.chapter ? `• ${post.chapter}` : ''}
                     </span>
                   </div>
-                  <h4 className="font-bold text-sm text-primaryText">{post.title}</h4>
+                  <h4 className="font-semibold text-sm text-primaryText">{post.title}</h4>
                   <p className="text-xs text-secondaryText line-clamp-2">{post.content}</p>
                 </div>
 
@@ -2517,9 +2517,9 @@ export const OwnerControlPage: React.FC = () => {
 
       {/* Edit Note Modal */}
       {editingNote && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
           <div className="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl space-y-4">
-            <h3 className="text-lg font-bold text-primaryText">নোট সম্পাদনা করুন</h3>
+            <h3 className="text-lg font-semibold text-primaryText">নোট সম্পাদনা করুন</h3>
 
             <div>
               <label className="block text-xs font-semibold text-primaryText mb-1">শিরোনাম</label>
@@ -2572,7 +2572,7 @@ export const OwnerControlPage: React.FC = () => {
               </button>
               <button
                 onClick={handleSaveNoteEdit}
-                className="inline-flex items-center gap-1.5 bg-brand-600 text-white font-bold px-4 py-2 rounded-xl text-xs"
+                className="inline-flex items-center gap-1.5 bg-brand-600 text-white font-semibold px-4 py-2 rounded-xl text-xs"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>সংরক্ষণ করুন</span>

@@ -76,28 +76,28 @@ export const AIAssistantWidget: React.FC = () => {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="group relative flex items-center gap-2.5 bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent text-white px-4 py-3 rounded-full shadow-soft-hover hover:shadow-2xl hover:scale-105 active:scale-95 transition-all border border-white/20 backdrop-blur-md"
+          className="group relative flex items-center gap-2.5 bg-brand-600 text-white px-4 py-3 rounded-full shadow-soft-hover hover:shadow-2xl active:scale-[0.98] transition-colors border border-white/20"
         >
           <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
             <Bot className="w-5 h-5 text-white group-hover:rotate-12 transition-transform" />
           </div>
-          <span className="text-xs sm:text-sm font-bold pr-1">AI Tutor</span>
+          <span className="text-xs sm:text-sm font-semibold pr-1">AI Tutor</span>
           <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-amber-400 rounded-full border-2 border-white animate-pulse" />
         </button>
       )}
 
       {/* Floating Chat Modal */}
       {isOpen && (
-        <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-80 sm:w-96 h-[480px] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-80 sm:w-96 h-[480px] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
           
           {/* Header */}
-          <div className="bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent px-4 py-3.5 text-white flex items-center justify-between shadow-soft border-b border-white/20 backdrop-blur-md">
+          <div className="bg-brand-600 px-4 py-3.5 text-white flex items-center justify-between shadow-soft border-b border-white/20">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
                 <Sparkles className="w-4 h-4 text-emerald-200" />
               </div>
               <div>
-                <h3 className="font-bold text-sm">SSC AI Helper</h3>
+                <h3 className="font-semibold text-sm">SSC AI Helper</h3>
                 <span className="text-[10px] text-emerald-200 font-medium">Live study assistant</span>
               </div>
             </div>
@@ -127,7 +127,7 @@ export const AIAssistantWidget: React.FC = () => {
             ))}
             {loading && (
               <div className="text-[11px] text-slate-400 p-2 italic flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 Finding an answer...
               </div>
             )}

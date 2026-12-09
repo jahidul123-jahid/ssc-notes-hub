@@ -16,17 +16,17 @@ export const AboutPage: React.FC = () => {
           {/* Photo & Signature Column */}
           <div className="lg:col-span-5 flex flex-col items-center text-center space-y-4">
             <div className="relative group">
-              <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden border-4 border-brand-200 shadow-soft relative bg-gradient-to-tr from-brand-50 to-brand-100 group-hover:border-brand-500 transition-all duration-300">
+              <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden border-4 border-brand-200 shadow-soft relative bg-brand-50 group-hover:border-brand-500 transition-colors duration-300">
                 <img
                   src="/assets/jahidul-profile.jpg?v=20261121"
                   alt="Jahidul Islam"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-top transition-transform duration-500"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = '/assets/jahidul-profile.png';
                   }}
                 />
               </div>
-              <div className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-600 to-violetAccent text-white font-bold text-xs px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
+              <div className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 bg-brand-600 text-white font-semibold text-xs px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
                 {'Founder • SSC Note Box'}
               </div>
             </div>
@@ -35,7 +35,7 @@ export const AboutPage: React.FC = () => {
             <div className="pt-3 flex flex-col items-center select-none">
               <svg
                 viewBox="0 0 260 70"
-                className="w-48 sm:w-56 h-auto text-primaryText drop-shadow-sm fill-none stroke-current"
+                className="w-48 sm:w-56 h-auto text-primaryText fill-none stroke-current"
                 style={{ strokeLinecap: 'round', strokeLinejoin: 'round' }}
                 aria-label="Jahidul Islam Signature"
               >
@@ -56,7 +56,7 @@ export const AboutPage: React.FC = () => {
           {/* Details & Direct Story Column */}
           <div className="lg:col-span-7 space-y-5">
             <div>
-              <h1 className="text-3xl sm:text-4xl font-black text-primaryText tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-semibold text-primaryText tracking-tight">
                 {'Jahidul Islam'}
               </h1>
               <p className="text-base sm:text-lg font-semibold text-brand-600 mt-1">
@@ -100,7 +100,7 @@ export const AboutPage: React.FC = () => {
                 href="https://www.facebook.com/share/1ML38tfbaT/?mibextid=wwXIfr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-2xl bg-slate-50 hover:bg-[#1877F2] text-[#1877F2] hover:text-white border border-cardBorder hover:border-[#1877F2] flex items-center justify-center transition-all duration-200 shadow-sm hover:shadow-soft hover:-translate-y-0.5 active:scale-95"
+                className="w-11 h-11 rounded-2xl bg-slate-50 hover:bg-[#1877F2] text-[#1877F2] hover:text-white border border-cardBorder hover:border-[#1877F2] flex items-center justify-center transition-colors duration-200 shadow-sm hover:shadow-soft active:scale-[0.98]"
                 title="Facebook"
                 aria-label="Facebook Profile"
               >
@@ -114,7 +114,7 @@ export const AboutPage: React.FC = () => {
                 href="https://www.instagram.com/xahidul_0_0/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-2xl bg-slate-50 hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] text-[#E1306C] hover:text-white border border-cardBorder hover:border-transparent flex items-center justify-center transition-all duration-200 shadow-sm hover:shadow-soft hover:-translate-y-0.5 active:scale-95"
+                className="w-11 h-11 rounded-2xl bg-slate-50 hover:bg-gradient-to-tr hover:bg-[#F58529] text-[#E1306C] hover:text-white border border-cardBorder hover:border-transparent flex items-center justify-center transition-colors duration-200 shadow-sm hover:shadow-soft active:scale-[0.98]"
                 title="Instagram"
                 aria-label="Instagram Profile"
               >
@@ -128,7 +128,7 @@ export const AboutPage: React.FC = () => {
                 href="https://wa.me/?text=Hello%20Jahidul"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-2xl bg-slate-50 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-cardBorder hover:border-[#25D366] flex items-center justify-center transition-all duration-200 shadow-sm hover:shadow-soft hover:-translate-y-0.5 active:scale-95"
+                className="w-11 h-11 rounded-2xl bg-slate-50 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-cardBorder hover:border-[#25D366] flex items-center justify-center transition-colors duration-200 shadow-sm hover:shadow-soft active:scale-[0.98]"
                 title="WhatsApp"
                 aria-label="WhatsApp Chat"
               >
@@ -138,7 +138,7 @@ export const AboutPage: React.FC = () => {
               {/* Email */}
               <a
                 href="mailto:jahidulislamg.b.123@gmail.com"
-                className="w-11 h-11 rounded-2xl bg-slate-50 hover:bg-brand-600 text-brand-600 hover:text-white border border-cardBorder hover:border-brand-600 flex items-center justify-center transition-all duration-200 shadow-sm hover:shadow-soft hover:-translate-y-0.5 active:scale-95"
+                className="w-11 h-11 rounded-2xl bg-slate-50 hover:bg-brand-600 text-brand-600 hover:text-white border border-cardBorder hover:border-brand-600 flex items-center justify-center transition-colors duration-200 shadow-sm hover:shadow-soft active:scale-[0.98]"
                 title="Email"
                 aria-label="Send Email"
               >
