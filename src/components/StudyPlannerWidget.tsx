@@ -81,7 +81,7 @@ export const StudyPlannerWidget: React.FC = () => {
   const progressPercent = tasks.length > 0 ? Math.round((completedCount / tasks.length) * 100) : 0;
 
   return (
-    <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
+    <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
       {/* Title & Progress */}
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2">
@@ -89,16 +89,16 @@ export const StudyPlannerWidget: React.FC = () => {
             <Target className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="font-bold text-slate-800 text-sm sm:text-base">Daily Study Planner</h3>
+            <h3 className="font-semibold text-slate-800 text-sm sm:text-base">Daily Study Planner</h3>
             <span className="text-[11px] text-slate-400">Today's goals and tasks</span>
           </div>
         </div>
 
         <div className="text-right">
-          <span className="text-xs font-bold text-emerald-600">{progressPercent}% done</span>
+          <span className="text-xs font-semibold text-emerald-600">{progressPercent}% done</span>
           <div className="w-20 h-2 bg-slate-100 rounded-full overflow-hidden mt-1">
             <div 
-              className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+              className="h-full bg-emerald-500 rounded-full transition-colors duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -116,7 +116,7 @@ export const StudyPlannerWidget: React.FC = () => {
         />
         <button
           type="submit"
-          className="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition-all flex items-center gap-1 shrink-0"
+          className="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-xs transition-colors flex items-center gap-1 shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add</span>
@@ -131,7 +131,7 @@ export const StudyPlannerWidget: React.FC = () => {
           tasks.map(task => (
             <div
               key={task.id}
-              className={`p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
+              className={`p-3 rounded-2xl border transition-colors flex items-center justify-between gap-3 ${
                 task.completed
                   ? 'bg-emerald-50/50 border-emerald-200/60 text-slate-500'
                   : 'bg-white border-slate-200/70 text-slate-800 hover:border-slate-300'

@@ -49,7 +49,7 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8 sm:space-y-10">
       <div className="text-center space-y-2 sm:space-y-3 px-2">
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-primaryText">
+        <h1 className="text-2xl sm:text-4xl font-semibold text-primaryText">
           {isBn ? 'যোগাযোগ' : 'Contact Us'}
         </h1>
         <p className="text-sm sm:text-base text-secondaryText max-w-lg mx-auto">
@@ -66,7 +66,7 @@ export const ContactPage: React.FC = () => {
             <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
               <Mail className="w-5 h-5" />
             </div>
-            <h4 className="text-base font-bold text-primaryText">
+            <h4 className="text-base font-semibold text-primaryText">
               {isBn ? 'সরাসরি ইমেইল' : 'Direct Email'}
             </h4>
             <p className="text-xs text-secondaryText">
@@ -84,7 +84,7 @@ export const ContactPage: React.FC = () => {
             <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <MessageCircle className="w-5 h-5" />
             </div>
-            <h4 className="text-base font-bold text-primaryText">
+            <h4 className="text-base font-semibold text-primaryText">
               {isBn ? 'হোয়াটসঅ্যাপ চ্যাট' : 'WhatsApp Chat'}
             </h4>
             <p className="text-xs text-secondaryText">
@@ -94,7 +94,7 @@ export const ContactPage: React.FC = () => {
               href="https://wa.me/?text=Hello%20Jahidul"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-3.5 py-2.5 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition-colors min-h-[44px] touch-manipulation select-none"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3.5 py-2.5 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition-colors min-h-[44px] touch-manipulation select-none"
             >
               <span>{isBn ? 'হোয়াটসঅ্যাপে মেসেজ পাঠান' : 'Chat on WhatsApp'}</span>
               <ExternalLink className="w-3 h-3" />
@@ -105,7 +105,7 @@ export const ContactPage: React.FC = () => {
             <div className="w-10 h-10 rounded-xl bg-violet-50 text-violetAccent flex items-center justify-center">
               <GraduationCap className="w-5 h-5" />
             </div>
-            <h4 className="text-base font-bold text-primaryText">
+            <h4 className="text-base font-semibold text-primaryText">
               {isBn ? 'প্রতিষ্ঠান ও অবস্থান' : 'Institution & Location'}
             </h4>
             <p className="text-xs font-semibold text-primaryText">
@@ -125,7 +125,7 @@ export const ContactPage: React.FC = () => {
               <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
-              <h3 className="text-2xl font-bold text-primaryText">
+              <h3 className="text-2xl font-semibold text-primaryText">
                 {isBn ? 'বার্তা সফলভাবে পাঠানো হয়েছে!' : 'Message Sent Successfully!'}
               </h3>
               <p className="text-sm text-secondaryText max-w-md mx-auto">
@@ -135,14 +135,14 @@ export const ContactPage: React.FC = () => {
               </p>
               <button
                 onClick={() => setSubmitted(false)}
-                className="mt-4 px-6 py-2.5 bg-brand-600 text-white rounded-xl text-sm font-bold min-h-[44px]"
+                className="mt-4 px-6 py-2.5 bg-brand-600 text-white rounded-xl text-sm font-semibold min-h-[44px]"
               >
                 {isBn ? 'আরেকটি বার্তা পাঠান' : 'Send Another Message'}
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <h3 className="text-lg sm:text-xl font-bold text-primaryText mb-2">
+              <h3 className="text-lg sm:text-xl font-semibold text-primaryText mb-2">
                 {isBn ? 'বার্তা লিখুন' : 'Send a Message'}
               </h3>
 
@@ -206,7 +206,7 @@ export const ContactPage: React.FC = () => {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-500 to-violetAccent text-white px-8 py-3.5 rounded-xl font-bold shadow-soft hover:shadow-soft-hover transition-all min-h-[48px] active:scale-95 touch-manipulation select-none"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-500 text-white px-8 py-3.5 rounded-xl font-semibold shadow-soft hover:shadow-soft-hover transition-colors min-h-[48px] active:scale-[0.98] touch-manipulation select-none"
                 >
                   <Send className="w-4 h-4" />
                   <span>{sending ? 'Sending...' : 'Send Message'}</span>

@@ -102,28 +102,25 @@ export const CommunityPage: React.FC = () => {
       <div className="max-w-5xl mx-auto space-y-6">
 
         {/* Community Hero Header */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent rounded-3xl p-6 sm:p-8 text-white shadow-soft border border-white/20 backdrop-blur-md">
-          {/* Ambient blur lighting */}
-          <div className="absolute -top-12 -left-12 w-48 h-48 bg-white/20 rounded-full blur-2xl pointer-events-none" />
-          <div className="absolute -bottom-12 -right-12 w-56 h-56 bg-brand-400/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="relative overflow-hidden bg-white rounded-2xl p-6 sm:p-8 text-primaryText border border-cardBorder border border-cardBorder">
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-md border border-white/25">
-                <Users className="w-4 h-4 text-white" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-xs font-semibold border border-cardBorder">
+                <Users className="w-4 h-4 text-primaryText" />
                 SSC Student Forum
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black">
+              <h1 className="text-2xl sm:text-3xl font-semibold">
                 Q&A and Academic Discussion
               </h1>
-              <p className="text-white/90 text-xs sm:text-sm max-w-xl">
+              <p className="text-secondaryText text-xs sm:text-sm max-w-xl">
                 Stuck on a problem or concept? Discuss with classmates, ask questions and find the right answer.
               </p>
             </div>
 
             <button
               onClick={() => setShowAskModal(true)}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-brand-700 hover:bg-brand-50 active:scale-95 text-xs sm:text-sm font-bold shadow-lg transition-all self-start md:self-auto shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-brand-600 text-white hover:bg-brand-700 active:scale-[0.98] text-xs sm:text-sm font-semibold shadow-lg transition-colors self-start md:self-auto shrink-0"
             >
               <Plus className="w-4 h-4 text-brand-600" />
               Post a Question
@@ -149,7 +146,7 @@ export const CommunityPage: React.FC = () => {
               <button
                 key={s.id}
                 onClick={() => setSelectedSubject(s.id)}
-                className={`text-xs px-3.5 py-1.5 rounded-xl font-medium whitespace-nowrap transition-all ${
+                className={`text-xs px-3.5 py-1.5 rounded-xl font-medium whitespace-nowrap transition-colors ${
                   selectedSubject === s.id
                     ? 'bg-teal-700 text-white shadow-xs'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -167,13 +164,13 @@ export const CommunityPage: React.FC = () => {
             <div className="w-8 h-8 border-3 border-teal-600 border-t-transparent rounded-full animate-spin" />
           </div>
         ) : filteredPosts.length === 0 ? (
-          <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 text-slate-500 space-y-3">
+          <div className="bg-white rounded-2xl p-12 text-center border border-slate-200 text-slate-500 space-y-3">
             <MessageSquare className="w-10 h-10 text-slate-300 mx-auto" />
-            <h3 className="font-bold text-slate-700">No discussions found</h3>
+            <h3 className="font-semibold text-slate-700">No discussions found</h3>
             <p className="text-xs">Have a question? Be the first to post it!</p>
             <button
               onClick={() => setShowAskModal(true)}
-              className="px-4 py-2 bg-teal-600 text-white rounded-xl text-xs font-bold"
+              className="px-4 py-2 bg-teal-600 text-white rounded-xl text-xs font-semibold"
             >
               Ask now
             </button>
@@ -183,15 +180,15 @@ export const CommunityPage: React.FC = () => {
             {filteredPosts.map((post) => (
               <div 
                 key={post.id}
-                className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-all space-y-4"
+                className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-colors space-y-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-teal-50 text-teal-700 font-bold flex items-center justify-center text-sm border border-teal-100">
+                    <div className="w-10 h-10 rounded-2xl bg-teal-50 text-teal-700 font-semibold flex items-center justify-center text-sm border border-teal-100">
                       {post.authorName.charAt(0)}
                     </div>
                     <div>
-                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm">{post.authorName}</h4>
+                      <h4 className="font-semibold text-slate-900 text-xs sm:text-sm">{post.authorName}</h4>
                       <div className="flex items-center gap-2 text-[11px] text-slate-400">
                         <Clock className="w-3 h-3" />
                         <span>{new Date(post.createdAt).toLocaleDateString('en-GB')}</span>
@@ -212,7 +209,7 @@ export const CommunityPage: React.FC = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="text-base sm:text-lg font-bold text-slate-800 leading-snug">
+                  <h3 className="text-base sm:text-lg font-semibold text-slate-800 leading-snug">
                     {post.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-wrap">
@@ -250,10 +247,10 @@ export const CommunityPage: React.FC = () => {
 
       {/* Ask Question Modal */}
       {showAskModal && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="font-bold text-slate-900 text-base sm:text-lg">Start a new question or discussion</h3>
+              <h3 className="font-semibold text-slate-900 text-base sm:text-lg">Start a new question or discussion</h3>
               <button
                 onClick={() => setShowAskModal(false)}
                 className="p-1 hover:bg-slate-100 rounded-lg text-slate-500"
@@ -264,7 +261,7 @@ export const CommunityPage: React.FC = () => {
 
             <form onSubmit={handleCreatePost} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Your name</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Your name</label>
                 <input
                   type="text"
                   value={authorName}
@@ -276,7 +273,7 @@ export const CommunityPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Subject</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Subject</label>
                   <select
                     value={newSubject}
                     onChange={e => setNewSubject(e.target.value)}
@@ -292,7 +289,7 @@ export const CommunityPage: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Chapter (optional)</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Chapter (optional)</label>
                   <input
                     type="text"
                     value={newChapter}
@@ -304,7 +301,7 @@ export const CommunityPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Title</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Title</label>
                 <input
                   type="text"
                   required
@@ -316,7 +313,7 @@ export const CommunityPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Details</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Details</label>
                 <textarea
                   required
                   rows={4}
@@ -338,7 +335,7 @@ export const CommunityPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-xs disabled:opacity-50"
+                  className="px-5 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-semibold shadow-xs disabled:opacity-50"
                 >
                   {submitting ? 'Posting...' : 'Post'}
                 </button>

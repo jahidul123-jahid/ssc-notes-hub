@@ -111,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
     <>
       <header
         ref={headerRef}
-        className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cardBorder shadow-sm transition-all duration-200"
+        className="sticky top-0 z-40 bg-white border-b border-cardBorder shadow-sm transition-colors duration-200"
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14 sm:h-20 gap-2">
@@ -124,9 +124,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
               <img
                 src="/logo.png"
                 alt="SSC Note Box"
-                className="w-8 h-8 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform duration-200 shrink-0"
+                className="w-8 h-8 sm:w-10 sm:h-10 object-contain transition-transform duration-200 shrink-0"
               />
-              <span className="text-base sm:text-2xl font-bold tracking-tight text-primaryText group-hover:text-brand-600 transition-colors truncate">
+              <span className="text-base sm:text-2xl font-semibold tracking-tight text-primaryText group-hover:text-brand-600 transition-colors truncate">
                 SSC Note Box
               </span>
             </Link>
@@ -138,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
                   key={item.path}
                   to={item.path}
                   className={`text-sm font-semibold transition-colors py-2 ${
-                    isActive(item.path) ? 'text-brand-600 font-bold' : 'text-primaryText hover:text-brand-600'
+                    isActive(item.path) ? 'text-brand-600 font-semibold' : 'text-primaryText hover:text-brand-600'
                   }`}
                 >
                   {item.name}
@@ -148,19 +148,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
               {/* Notification Center Bell */}
               <button
                 onClick={() => setNotifOpen(true)}
-                className="relative p-2.5 rounded-xl border border-cardBorder bg-slate-50 hover:bg-slate-100 text-slate-700 transition-all active:scale-95 touch-manipulation"
+                className="relative p-2.5 rounded-xl border border-cardBorder bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors active:scale-[0.98] touch-manipulation"
                 title="Notifications"
                 aria-label="Notifications"
               >
                 <Bell className="w-4 h-4 text-slate-700" />
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full" />
                 <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-600 rounded-full" />
               </button>
 
               {/* Upload CTA */}
               <button
                 onClick={onOpenUpload}
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-500 to-violetAccent hover:from-brand-600 hover:to-indigo-600 text-white px-5 py-2.5 rounded-xl font-bold shadow-soft hover:shadow-soft-hover transition-all duration-200 hover:-translate-y-0.5 text-sm min-h-[44px] touch-manipulation"
+                className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-5 py-2.5 rounded-xl font-semibold shadow-soft hover:shadow-soft-hover transition-colors duration-200 text-sm min-h-[44px] touch-manipulation"
               >
                 <Upload className="w-4 h-4" />
                 <span>{t('nav_upload')}</span>
@@ -171,7 +171,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
                 <button
                   type="button"
                   onClick={handleAdminClick}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border transition-all min-h-[44px] cursor-pointer shadow-soft hover:scale-105 active:scale-95 bg-purple-100/90 hover:bg-purple-200 text-brand-700 border-brand-300 ring-2 ring-brand-400/20 font-bold text-xs touch-manipulation"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border transition-colors min-h-[44px] cursor-pointer shadow-soft active:scale-[0.98] bg-purple-100/90 hover:bg-purple-200 text-brand-700 border-brand-300 ring-2 ring-brand-400/20 font-semibold text-xs touch-manipulation"
                   title="Owner dashboard"
                   aria-label="Owner Control Panel"
                 >
@@ -188,19 +188,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
                 <button
                   type="button"
                   onClick={handleAdminClick}
-                  className="h-10 px-2.5 flex items-center justify-center gap-1 text-xs font-bold rounded-xl border transition-all active:scale-95 cursor-pointer bg-purple-100 hover:bg-purple-200 text-brand-700 border-brand-300 touch-manipulation shadow-xs"
+                  className="h-10 px-2.5 flex items-center justify-center gap-1 text-xs font-semibold rounded-xl border transition-colors active:scale-[0.98] cursor-pointer bg-purple-100 hover:bg-purple-200 text-brand-700 border-brand-300 touch-manipulation shadow-xs"
                   title="Owner dashboard"
                   aria-label="Owner Control Panel"
                 >
                   <ShieldAlert className="w-3.5 h-3.5 shrink-0 text-brand-600" />
-                  <span className="text-[11px] font-extrabold">Admin</span>
+                  <span className="text-[11px] font-semibold">Admin</span>
                 </button>
               )}
 
               {/* Mobile Notification Button */}
               <button
                 onClick={() => setNotifOpen(true)}
-                className="relative w-10 h-10 flex items-center justify-center rounded-xl border border-cardBorder bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors active:scale-95"
+                className="relative w-10 h-10 flex items-center justify-center rounded-xl border border-cardBorder bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors active:scale-[0.98]"
                 title="Notifications"
                 aria-label="Notifications"
               >
@@ -211,7 +211,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
               {/* Mobile Upload Note Button */}
               <button
                 onClick={onOpenUpload}
-                className="w-10 h-10 flex items-center justify-center text-brand-600 bg-brand-50 hover:bg-brand-100 rounded-xl transition-all active:scale-95 border border-brand-200/60 touch-manipulation shadow-xs"
+                className="w-10 h-10 flex items-center justify-center text-brand-600 bg-brand-50 hover:bg-brand-100 rounded-xl transition-colors active:scale-[0.98] border border-brand-200/60 touch-manipulation shadow-xs"
                 title={t('nav_upload')}
                 aria-label="Upload Note"
               >
@@ -221,7 +221,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
               {/* Mobile Menu Toggle Button */}
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className={`w-10 h-10 flex items-center justify-center rounded-xl transition-all active:scale-95 touch-manipulation select-none ${
+                className={`w-10 h-10 flex items-center justify-center rounded-xl transition-colors active:scale-[0.98] touch-manipulation select-none ${
                   isOpen
                     ? 'bg-brand-600 text-white shadow-soft ring-2 ring-brand-400/30'
                     : 'text-primaryText hover:text-brand-600 hover:bg-brand-50 bg-slate-100/90 border border-cardBorder'
@@ -239,7 +239,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
 
       {/* Mobile Slide-down Drawer Menu with Dynamic Viewport-Top Positioning */}
       <div
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ease-in-out ${
+        className={`fixed inset-0 z-40 lg:hidden transition-colors duration-300 ease-in-out ${
           isOpen
             ? 'opacity-100 pointer-events-auto visible'
             : 'opacity-0 pointer-events-none invisible'
@@ -249,11 +249,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
         aria-hidden={!isOpen}
       >
         {/* Backdrop overlay */}
-        <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300" />
+        <div className="absolute inset-0 bg-slate-900/60 transition-opacity duration-300" />
 
         {/* Drawer Panel */}
         <div
-          className={`relative bg-white border-b border-cardBorder shadow-2xl p-4 sm:p-6 space-y-4 max-h-[calc(100dvh-${headerBottom}px)] overflow-y-auto overscroll-contain pb-safe scroll-touch transition-all duration-300 ease-out transform ${
+          className={`relative bg-white border-b border-cardBorder shadow-2xl p-4 sm:p-6 space-y-4 max-h-[calc(100dvh-${headerBottom}px)] overflow-y-auto overscroll-contain pb-safe scroll-touch transition-colors duration-300 ease-out transform ${
             isOpen ? 'translate-y-0 opacity-100' : '-translate-y-4 opacity-0'
           }`}
           onClick={(e) => e.stopPropagation()}
@@ -264,7 +264,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
               setIsOpen(false);
               onOpenUpload();
             }}
-            className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-brand-500 to-violetAccent hover:from-brand-600 hover:to-indigo-600 text-white py-3 px-4 rounded-xl font-bold shadow-soft hover:shadow-soft-hover transition-all min-h-[48px] text-base active:scale-98 touch-manipulation"
+            className="w-full flex items-center justify-center gap-2.5 bg-brand-500 hover:bg-brand-600 text-white py-3 px-4 rounded-xl font-semibold shadow-soft hover:shadow-soft-hover transition-colors min-h-[48px] text-base active:scale-98 touch-manipulation"
           >
             <Upload className="w-5 h-5 shrink-0" />
             <span>{t('nav_upload_btn')}</span>
@@ -278,9 +278,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
                   key={item.path}
                   to={item.path}
                   onClick={handleLinkClick}
-                  className={`flex items-center justify-between min-h-[48px] py-3 px-3.5 rounded-xl text-base font-semibold transition-all touch-manipulation ${
+                  className={`flex items-center justify-between min-h-[48px] py-3 px-3.5 rounded-xl text-base font-semibold transition-colors touch-manipulation ${
                     active
-                      ? 'text-brand-600 bg-brand-50 font-bold'
+                      ? 'text-brand-600 bg-brand-50 font-semibold'
                       : 'text-primaryText hover:text-brand-600 hover:bg-brand-50/40 active:bg-brand-50'
                   }`}
                 >
@@ -295,7 +295,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUpload }) => {
               <button
                 type="button"
                 onClick={handleAdminClick}
-                className="w-full flex items-center justify-between min-h-[48px] py-3 px-3.5 rounded-xl text-base font-bold mt-2.5 border transition-all text-left cursor-pointer text-brand-800 bg-brand-50 border-brand-200 active:scale-98 touch-manipulation"
+                className="w-full flex items-center justify-between min-h-[48px] py-3 px-3.5 rounded-xl text-base font-semibold mt-2.5 border transition-colors text-left cursor-pointer text-brand-800 bg-brand-50 border-brand-200 active:scale-98 touch-manipulation"
               >
                 <div className="flex items-center gap-2.5">
                   <ShieldAlert className="w-5 h-5 text-brand-600 shrink-0" />

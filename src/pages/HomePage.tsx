@@ -24,7 +24,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onDownloadNote,
   onReportNote
 }) => {
-  const { t } = useLanguage();
+  const { t, isBn } = useLanguage();
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [notes, setNotes] = useState<Note[]>([]);
   const [loading, setLoading] = useState(true);
@@ -69,7 +69,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="space-y-10 sm:space-y-20 pb-12">
+    <div className="space-y-12 sm:space-y-20 pb-16 bg-paperBg">
       {/* Hero Section */}
       <Hero
         onOpenUpload={() => onOpenUpload()}
@@ -85,29 +85,30 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section ref={subjectsSectionRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4 mb-8">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-primaryText">
+            <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-semibold text-primaryText">
+              <span className="w-0.5 h-7 bg-margin" aria-hidden="true" />
               {t('class_10_subjects')}
             </h2>
           </div>
 
           <Link
             to="/subjects"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700 group transition-colors py-2 px-1 min-h-[40px] touch-manipulation select-none"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700 transition-colors py-2 px-1 min-h-[40px] touch-manipulation select-none"
           >
             <span>{t('all_subjects_link')}</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
           </Link>
         </div>
 
         {/* Responsive Grid of Subject Cards - 2 per row on mobile */}
         {loading ? (
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 animate-pulse">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 animate-pulse">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-40 sm:h-64 bg-slate-100 rounded-xl sm:rounded-2xl" />
+              <div key={i} className="h-24 sm:h-28 bg-slate-100 rounded-xl" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {subjects.map((sub) => (
               <SubjectCard
                 key={sub.subjectId}
@@ -124,56 +125,57 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="lg:col-span-2">
             <StudyPlannerWidget />
           </div>
-          <div className="bg-gradient-to-br from-brand-600 via-indigo-600 to-violetAccent rounded-3xl p-6 text-white shadow-soft border border-white/20 backdrop-blur-md flex flex-col justify-between space-y-4 relative overflow-hidden">
-            {/* Ambient blur lighting */}
-            <div className="absolute -top-10 -right-10 w-36 h-36 bg-white/20 rounded-full blur-2xl pointer-events-none" />
-
-            <div className="space-y-2 relative z-10">
-              <span className="text-xs bg-white/20 px-2.5 py-1 rounded-full font-bold backdrop-blur-md border border-white/25">24/7 Live Assistant</span>
-              <h3 className="text-xl font-black">SSC AI Study Tutor</h3>
-              <p className="text-xs text-white/90 leading-relaxed font-medium">
-                Get instant help from the AI tutor with any hard topic or problem in Math, Science or English.
+          <div className="bg-white rounded-2xl border border-cardBorder p-6 flex flex-col justify-between gap-6">
+            <div>
+              <p className="text-sm text-secondaryText mb-1">{isBn ? 'দিনরাত যেকোনো সময়' : 'Any time of day'}</p>
+              <h3 className="text-xl font-semibold text-primaryText">{isBn ? 'AI স্টাডি টিউটর' : 'AI study tutor'}</h3>
+              <p className="mt-2 text-sm text-secondaryText leading-relaxed">
+                {isBn
+                  ? 'গণিত, বিজ্ঞান বা ইংরেজির কঠিন টপিক বা অঙ্ক নিয়ে প্রশ্ন করো, ধাপে ধাপে ব্যাখ্যা পাবে।'
+                  : 'Ask about a hard topic or problem in Math, Science or English and get a step-by-step explanation.'}
               </p>
             </div>
             <Link
               to="/ai-tutor"
-              className="w-full py-3 bg-white text-brand-700 hover:bg-brand-50 text-center rounded-xl font-bold text-xs shadow-md transition-all relative z-10"
+              className="inline-flex items-center justify-center gap-2 h-11 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium transition-colors"
             >
-              Chat with the AI tutor →
+              {isBn ? 'টিউটরকে প্রশ্ন করো' : 'Ask the tutor'}
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </Link>
           </div>
         </div>
       </section>
 
       {/* Recent Notes Showcase */}
-      <section className="bg-slate-50/70 py-14 border-y border-cardBorder">
+      <section className="bg-white py-14 border-y border-cardBorder">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4 mb-8">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-primaryText">
+            <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-semibold text-primaryText">
+              <span className="w-0.5 h-7 bg-margin" aria-hidden="true" />
               {t('recent_notes')}
             </h2>
 
             <Link
               to="/search"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700 group transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700 transition-colors"
             >
               <span>{t('view_all_notes')}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </Link>
           </div>
 
           {notes.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-cardBorder p-10 text-center shadow-soft space-y-4">
+            <div className="bg-white rounded-2xl border border-cardBorder p-10 text-center shadow-soft space-y-4">
               <div className="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
                 <BookOpen className="w-7 h-7" />
               </div>
-              <h3 className="text-xl font-bold text-primaryText">
+              <h3 className="text-xl font-semibold text-primaryText">
                 {t('no_notes_yet')}
               </h3>
               <div className="pt-2">
                 <button
                   onClick={() => onOpenUpload()}
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-500 to-violetAccent text-white font-bold px-6 py-2.5 rounded-xl shadow-soft hover:shadow-soft-hover"
+                  className="inline-flex items-center gap-2 bg-brand-500 text-white font-semibold px-6 py-2.5 rounded-xl shadow-soft hover:shadow-soft-hover"
                 >
                   <Upload className="w-4 h-4" />
                   <span>{t('hero_share_note')}</span>

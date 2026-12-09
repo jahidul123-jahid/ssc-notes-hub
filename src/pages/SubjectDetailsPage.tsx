@@ -152,20 +152,24 @@ export const SubjectDetailsPage: React.FC<SubjectDetailsPageProps> = ({
 
       {/* Clean Subject Banner */}
       <div
-        className={`relative rounded-2xl sm:rounded-3xl bg-gradient-to-r ${subject.bannerGradient} p-5 sm:p-10 text-white shadow-soft overflow-hidden flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 sm:gap-6`}
+        className="relative rounded-2xl bg-white border border-cardBorder pl-8 sm:pl-12 pr-5 sm:pr-8 py-6 sm:py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 sm:gap-6"
       >
-        <div className="relative z-10 space-y-1.5 sm:space-y-2">
-          <h1 className="text-2xl sm:text-5xl font-extrabold text-amber-300 drop-shadow-md">
+        <span className="absolute left-4 sm:left-6 top-5 bottom-5 w-0.5 bg-margin rounded-full" aria-hidden="true" />
+        <div className="space-y-1">
+          <h1 className="text-2xl sm:text-4xl font-semibold text-primaryText">
             {displaySubjectName}
           </h1>
+          {subject.englishName && subject.englishName !== displaySubjectName && (
+            <p className="text-sm sm:text-base text-secondaryText">{subject.englishName}</p>
+          )}
         </div>
 
-        <div className="relative z-10 shrink-0">
+        <div className="shrink-0">
           <button
             onClick={() => onOpenUpload(subject.subjectId)}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-brand-700 hover:bg-brand-50 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-soft hover:shadow-soft-hover transition-all min-h-[48px] active:scale-95 touch-manipulation select-none"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 text-white hover:bg-brand-700 px-5 h-11 rounded-xl font-medium text-sm sm:text-base transition-colors active:scale-[0.98] touch-manipulation select-none"
           >
-            <Upload className="w-5 h-5 text-brand-600" />
+            <Upload className="w-[18px] h-[18px]" strokeWidth={1.5} />
             <span>{t('hero_share_note')}</span>
           </button>
         </div>
@@ -173,7 +177,7 @@ export const SubjectDetailsPage: React.FC<SubjectDetailsPageProps> = ({
 
       {/* Special Subject Guides / Notes (General notes not bound to a single chapter) */}
       {generalNotes.length > 0 && (
-        <div className="bg-gradient-to-r from-amber-500/10 via-brand-50/40 to-amber-500/10 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-amber-200/80 shadow-soft space-y-4">
+        <div className="bg-amber-50/60 p-5 sm:p-6 rounded-2xl border border-amber-200/80 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-amber-200/60">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">

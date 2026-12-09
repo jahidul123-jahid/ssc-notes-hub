@@ -56,7 +56,7 @@ export const PdfPageReader: React.FC<Props> = ({ url, onFallbackDownload }) => {
           <button
             type="button"
             onClick={onFallbackDownload}
-            className="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold cursor-pointer"
           >
             Download the PDF instead
           </button>
@@ -109,7 +109,7 @@ export const PdfPageReader: React.FC<Props> = ({ url, onFallbackDownload }) => {
         <button type="button" aria-label="Zoom out" onClick={() => changeZoom(zoom - 0.5)} disabled={zoom <= 1} className="p-2 rounded-full hover:bg-white/15 disabled:opacity-40 cursor-pointer">
           <ZoomOut className="w-4 h-4" />
         </button>
-        <span className="text-[11px] font-bold w-10 text-center">{Math.round(zoom * 100)}%</span>
+        <span className="text-[11px] font-semibold w-10 text-center">{Math.round(zoom * 100)}%</span>
         <button type="button" aria-label="Zoom in" onClick={() => changeZoom(zoom + 0.5)} disabled={zoom >= 3} className="p-2 rounded-full hover:bg-white/15 disabled:opacity-40 cursor-pointer">
           <ZoomIn className="w-4 h-4" />
         </button>
@@ -192,7 +192,7 @@ const PdfPage: React.FC<{ doc: PDFDocumentProxy; pageNumber: number; total: numb
           <Loader2 className="w-6 h-6 animate-spin text-slate-300" />
         </div>
       )}
-      <span className="absolute bottom-1.5 right-2 text-[10px] font-bold text-slate-500 bg-white/80 px-1.5 rounded">
+      <span className="absolute bottom-1.5 right-2 text-[10px] font-semibold text-slate-500 bg-white/80 px-1.5 rounded">
         {pageNumber} / {total}
       </span>
     </div>

@@ -39,10 +39,10 @@ export const ExamResultPage: React.FC = () => {
   if (!result) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-white rounded-3xl border border-cardBorder p-8 text-center space-y-4 shadow-soft">
-          <h1 className="text-xl font-black text-primaryText">Result not found</h1>
+        <div className="max-w-md w-full bg-white rounded-2xl border border-cardBorder p-8 text-center space-y-4 shadow-soft">
+          <h1 className="text-xl font-semibold text-primaryText">Result not found</h1>
           <p className="text-sm text-secondaryText">No result for this exam is saved on this device.</p>
-          <Link to="/exams" className="inline-flex items-center gap-2 bg-brand-600 text-white font-bold px-5 py-2.5 rounded-xl">
+          <Link to="/exams" className="inline-flex items-center gap-2 bg-brand-600 text-white font-semibold px-5 py-2.5 rounded-xl">
             <ArrowLeft className="w-4 h-4" /> All exams
           </Link>
         </div>
@@ -72,11 +72,11 @@ export const ExamResultPage: React.FC = () => {
     <div className="min-h-screen bg-slate-50 py-6 px-4">
       <div className="max-w-3xl mx-auto space-y-5">
         {/* Score card */}
-        <div className="bg-white rounded-3xl border border-cardBorder shadow-soft overflow-hidden">
-          <div className="bg-gradient-to-r from-brand-600 to-violetAccent text-white p-6 text-center space-y-1">
-            <p className="text-xs font-bold opacity-90">{meta.subjectName} • {meta.kind === 'model' ? 'Model Test' : meta.chapterName}</p>
-            <p className="text-5xl font-black">{toBn(attempt.score)}<span className="text-2xl opacity-80"> / {toBn(attempt.totalMarks)}</span></p>
-            <p className="text-sm font-bold">{toBn(pct)}% • Grade {grade}</p>
+        <div className="bg-white rounded-2xl border border-cardBorder shadow-soft overflow-hidden">
+          <div className="bg-brand-600 text-white p-6 text-center space-y-1">
+            <p className="text-xs font-semibold opacity-90">{meta.subjectName} • {meta.kind === 'model' ? 'Model Test' : meta.chapterName}</p>
+            <p className="text-5xl font-semibold">{toBn(attempt.score)}<span className="text-2xl opacity-80"> / {toBn(attempt.totalMarks)}</span></p>
+            <p className="text-sm font-semibold">{toBn(pct)}% • Grade {grade}</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-cardBorder text-center">
             <Stat icon={<CheckCircle2 className="w-5 h-5 text-emerald-600" />} label="Correct" value={toBn(attempt.correctCount)} />
@@ -92,17 +92,17 @@ export const ExamResultPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <Link to={`/exams/${meta.examId}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">
+          <Link to={`/exams/${meta.examId}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 text-white font-semibold text-sm">
             <RotateCcw className="w-4 h-4" /> Retake
           </Link>
-          <Link to="/exams" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cardBorder font-bold text-sm text-primaryText">
+          <Link to="/exams" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cardBorder font-semibold text-sm text-primaryText">
             <ArrowLeft className="w-4 h-4" /> All exams
           </Link>
-          <Link to="/leaderboard" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cardBorder font-bold text-sm text-primaryText">
+          <Link to="/leaderboard" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cardBorder font-semibold text-sm text-primaryText">
             <Trophy className="w-4 h-4 text-amber-500" /> Leaderboard
           </Link>
           {meta.chapterId && (
-            <Link to={`/subject/${meta.subjectId}/chapter/${meta.chapterId}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cardBorder font-bold text-sm text-primaryText">
+            <Link to={`/subject/${meta.subjectId}/chapter/${meta.chapterId}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-cardBorder font-semibold text-sm text-primaryText">
               <BookOpen className="w-4 h-4 text-brand-600" /> Chapter notes
             </Link>
           )}
@@ -111,12 +111,12 @@ export const ExamResultPage: React.FC = () => {
         {/* Weak chapters for model tests */}
         {chapterStats.length > 0 && (
           <div className="bg-white rounded-2xl border border-cardBorder p-5 space-y-3">
-            <h2 className="font-black text-primaryText">Chapter-wise analysis</h2>
+            <h2 className="font-semibold text-primaryText">Chapter-wise analysis</h2>
             {chapterStats.map(c => (
               <Link key={c.chapterId} to={`/subject/${meta.subjectId}/chapter/${c.chapterId}`} className="block">
                 <div className="flex justify-between text-xs mb-1">
                   <span className="font-semibold text-primaryText truncate pr-2">{c.name}</span>
-                  <span className={c.pct < 50 ? 'text-rose-600 font-bold' : 'text-emerald-600 font-bold'}>{toBn(c.correct)}/{toBn(c.total)}</span>
+                  <span className={c.pct < 50 ? 'text-rose-600 font-semibold' : 'text-emerald-600 font-semibold'}>{toBn(c.correct)}/{toBn(c.total)}</span>
                 </div>
                 <div className="h-2 rounded-full bg-slate-100">
                   <div className={`h-2 rounded-full ${c.pct < 50 ? 'bg-rose-500' : 'bg-emerald-500'}`} style={{ width: `${c.pct}%` }} />
@@ -134,7 +134,7 @@ export const ExamResultPage: React.FC = () => {
               key={t.key}
               type="button"
               onClick={() => setFilter(t.key)}
-              className={`shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold cursor-pointer ${filter === t.key ? 'bg-primaryText text-white' : 'bg-white border border-cardBorder text-secondaryText'}`}
+              className={`shrink-0 px-3.5 py-2 rounded-xl text-sm font-semibold cursor-pointer ${filter === t.key ? 'bg-primaryText text-white' : 'bg-white border border-cardBorder text-secondaryText'}`}
             >
               {t.label} ({toBn(t.count)})
             </button>
@@ -147,7 +147,7 @@ export const ExamResultPage: React.FC = () => {
             return (
               <div key={r.questionId} className="bg-white rounded-2xl border border-cardBorder p-4 sm:p-5">
                 <div className="flex items-start gap-3 mb-3">
-                  <span className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-black text-white ${r.isCorrect ? 'bg-emerald-600' : r.selectedOption === null ? 'bg-slate-400' : 'bg-rose-600'}`}>
+                  <span className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold text-white ${r.isCorrect ? 'bg-emerald-600' : r.selectedOption === null ? 'bg-slate-400' : 'bg-rose-600'}`}>
                     {toBn(idx + 1)}
                   </span>
                   <p className="font-semibold text-primaryText leading-relaxed pt-0.5">{r.questionText}</p>
@@ -160,10 +160,10 @@ export const ExamResultPage: React.FC = () => {
                       <div
                         key={oi}
                         className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl border-2 text-sm ${
-                          isAns ? 'border-emerald-500 bg-emerald-50 text-emerald-800 font-bold' : isWrongPick ? 'border-rose-400 bg-rose-50 text-rose-700' : 'border-slate-100 text-secondaryText'
+                          isAns ? 'border-emerald-500 bg-emerald-50 text-emerald-800 font-semibold' : isWrongPick ? 'border-rose-400 bg-rose-50 text-rose-700' : 'border-slate-100 text-secondaryText'
                         }`}
                       >
-                        <span className="shrink-0 w-6 h-6 rounded-full border flex items-center justify-center text-xs font-black">{OPTION_LABELS[oi]}</span>
+                        <span className="shrink-0 w-6 h-6 rounded-full border flex items-center justify-center text-xs font-semibold">{OPTION_LABELS[oi]}</span>
                         <span>{opt}</span>
                       </div>
                     );
@@ -188,7 +188,7 @@ export const ExamResultPage: React.FC = () => {
 const Stat: React.FC<{ icon: React.ReactNode; label: string; value: string }> = ({ icon, label, value }) => (
   <div className="p-4 space-y-1">
     <div className="flex justify-center">{icon}</div>
-    <p className="text-lg font-black text-primaryText">{value}</p>
+    <p className="text-lg font-semibold text-primaryText">{value}</p>
     <p className="text-[11px] text-secondaryText">{label}</p>
   </div>
 );

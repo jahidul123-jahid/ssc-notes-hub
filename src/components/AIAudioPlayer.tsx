@@ -45,9 +45,9 @@ export const AIAudioPlayer: React.FC = () => {
       aria-label="AI Audio Player"
       className="fixed bottom-20 sm:bottom-6 right-2 sm:right-6 left-2 sm:left-auto z-40 sm:w-96 max-w-full pb-safe animate-slide-up"
     >
-      <div className="bg-white/95 backdrop-blur-md rounded-2xl border border-brand-200/80 shadow-2xl overflow-hidden transition-all duration-300">
+      <div className="bg-white/95 rounded-2xl border border-brand-200/80 shadow-2xl overflow-hidden transition-colors duration-300">
         {/* Top Accent Gradient Bar */}
-        <div className="h-1 bg-gradient-to-r from-brand-500 via-violetAccent to-indigo-600 relative overflow-hidden">
+        <div className="h-1 bg-brand-500 relative overflow-hidden">
           {isLoading && (
             <div className="absolute inset-0 bg-white/40 animate-pulse" />
           )}
@@ -74,7 +74,7 @@ export const AIAudioPlayer: React.FC = () => {
           {/* Title & Status */}
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-100/80 text-brand-700 uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-brand-100/80 text-brand-700">
                 <Sparkles className="w-2.5 h-2.5" />
                 {state.engine === 'google' ? 'Google Bangla AI' : state.engine === 'cartesia' ? 'Cartesia AI' : 'Bangla Speech'}
               </span>
@@ -84,7 +84,7 @@ export const AIAudioPlayer: React.FC = () => {
                 </span>
               )}
             </div>
-            <h4 className="text-xs sm:text-sm font-bold text-primaryText truncate mt-0.5">
+            <h4 className="text-xs sm:text-sm font-semibold text-primaryText truncate mt-0.5">
               {state.title || t('player_playing')}
             </h4>
           </div>
@@ -94,7 +94,7 @@ export const AIAudioPlayer: React.FC = () => {
             {isPlaying ? (
               <button
                 onClick={pause}
-                className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center hover:bg-brand-700 transition-colors shadow-sm active:scale-95 touch-manipulation"
+                className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center hover:bg-brand-700 transition-colors shadow-sm active:scale-[0.98] touch-manipulation"
                 title="Pause"
                 aria-label="Pause audio"
               >
@@ -104,7 +104,7 @@ export const AIAudioPlayer: React.FC = () => {
               <button
                 onClick={resume}
                 disabled={isLoading}
-                className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 active:scale-95 touch-manipulation"
+                className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 active:scale-[0.98] touch-manipulation"
                 title="Resume"
                 aria-label="Resume audio"
               >
@@ -114,7 +114,7 @@ export const AIAudioPlayer: React.FC = () => {
 
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="w-9 h-9 rounded-xl text-secondaryText hover:text-primaryText hover:bg-slate-100 flex items-center justify-center transition-colors touch-manipulation active:scale-95"
+              className="w-9 h-9 rounded-xl text-secondaryText hover:text-primaryText hover:bg-slate-100 flex items-center justify-center transition-colors touch-manipulation active:scale-[0.98]"
               title={isExpanded ? 'Collapse' : 'More controls'}
               aria-label="Toggle player details"
             >
@@ -127,7 +127,7 @@ export const AIAudioPlayer: React.FC = () => {
 
             <button
               onClick={stop}
-              className="w-9 h-9 rounded-xl text-secondaryText hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors touch-manipulation active:scale-95"
+              className="w-9 h-9 rounded-xl text-secondaryText hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors touch-manipulation active:scale-[0.98]"
               title="Close"
               aria-label="Stop audio"
             >
@@ -142,7 +142,7 @@ export const AIAudioPlayer: React.FC = () => {
           className="h-1.5 w-full bg-slate-100 cursor-pointer relative group"
         >
           <div
-            className="h-full bg-gradient-to-r from-brand-500 to-violetAccent transition-all duration-150"
+            className="h-full bg-brand-500 transition-colors duration-150"
             style={{ width: `${Math.min(100, Math.max(0, state.progress * 100))}%` }}
           />
         </div>
@@ -164,7 +164,7 @@ export const AIAudioPlayer: React.FC = () => {
                   <button
                     key={spd}
                     onClick={() => setSpeed(spd)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${
                       state.speed === spd
                         ? 'bg-brand-600 text-white shadow-sm'
                         : 'bg-white text-secondaryText hover:text-primaryText border border-cardBorder'

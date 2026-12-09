@@ -51,17 +51,15 @@ export const StudentNameModal: React.FC<StudentNameModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 animate-fade-in"
     >
-      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-brand-200/60 dark:border-slate-800 relative overflow-hidden">
-        {/* Subtle decorative glow */}
-        <div className="absolute -top-10 -right-10 w-32 h-32 bg-brand-400/20 rounded-full blur-2xl pointer-events-none" />
+      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-brand-200/60 dark:border-slate-800 relative overflow-hidden">
 
         <div className="text-center mb-5 relative z-10">
-          <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-gradient-to-r from-brand-500 to-violetAccent flex items-center justify-center text-white shadow-soft">
+          <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-brand-500 flex items-center justify-center text-white shadow-soft">
             <User className="w-6 h-6" />
           </div>
-          <h3 id="modal-title" className="text-xl font-black text-primaryText tracking-tight">
+          <h3 id="modal-title" className="text-xl font-semibold text-primaryText tracking-tight">
             Enter Your Name
           </h3>
           <p className="text-xs text-secondaryText mt-1">
@@ -78,7 +76,7 @@ export const StudentNameModal: React.FC<StudentNameModalProps> = ({
           )}
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
               Your name
             </label>
             <input
@@ -91,7 +89,7 @@ export const StudentNameModal: React.FC<StudentNameModalProps> = ({
                 if (error) setError('');
               }}
               placeholder="Your Name"
-              className="w-full px-4 py-3 text-sm rounded-xl border border-cardBorder focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white"
+              className="w-full px-4 py-3 text-sm rounded-xl border border-cardBorder focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 outline-none transition-colors dark:bg-slate-800 dark:border-slate-700 dark:text-white"
             />
           </div>
 
@@ -100,7 +98,7 @@ export const StudentNameModal: React.FC<StudentNameModalProps> = ({
               <button
                 type="button"
                 onClick={onCancel}
-                className="flex-1 py-3 px-4 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 transition-colors"
+                className="flex-1 py-3 px-4 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 transition-colors"
               >
                 Cancel
               </button>
@@ -108,7 +106,7 @@ export const StudentNameModal: React.FC<StudentNameModalProps> = ({
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 py-3 px-4 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-500 to-violetAccent hover:from-brand-600 hover:to-indigo-600 shadow-soft hover:shadow-soft-hover transition-all active:scale-95 disabled:opacity-50"
+              className="flex-1 py-3 px-4 rounded-xl text-xs font-semibold text-white bg-brand-500 hover:bg-brand-600 shadow-soft hover:shadow-soft-hover transition-colors active:scale-[0.98] disabled:opacity-50"
             >
               {loading ? 'Saving...' : 'Continue to Exam'}
             </button>

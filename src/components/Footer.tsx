@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
               alt="SSC Note Box"
               className="w-8 h-8 object-contain"
             />
-            <span className="text-xl font-bold tracking-tight text-primaryText">
+            <span className="text-xl font-semibold tracking-tight text-primaryText">
               SSC Note Box
             </span>
           </Link>

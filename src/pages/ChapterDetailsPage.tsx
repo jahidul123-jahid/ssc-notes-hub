@@ -88,7 +88,7 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
   if (loading) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16 text-center animate-pulse space-y-4">
-        <div className="h-36 bg-slate-100 rounded-3xl" />
+        <div className="h-36 bg-slate-100 rounded-2xl" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
           {[1, 2, 3].map(i => (
             <div key={i} className="h-48 bg-slate-100 rounded-2xl" />
@@ -101,7 +101,7 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
   if (!chapter || !subject) {
     return (
       <div className="max-w-md mx-auto my-20 p-8 bg-white rounded-2xl border border-cardBorder text-center shadow-soft">
-        <h2 className="text-xl font-bold text-primaryText">{t('chapter_not_found')}</h2>
+        <h2 className="text-xl font-semibold text-primaryText">{t('chapter_not_found')}</h2>
         <Link
           to={`/subject/${subjectId || ''}`}
           className="inline-block mt-4 px-5 py-2.5 rounded-xl bg-brand-600 text-white font-semibold text-sm"
@@ -144,10 +144,10 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
       {/* Chapter Header Card - Minimal & Clean */}
       <div className="bg-white rounded-2xl sm:rounded-3xl border border-cardBorder p-5 sm:p-8 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-6">
         <div>
-          <span className="text-xs font-bold text-brand-600 uppercase tracking-wider block mb-1">
+          <span className="text-xs font-semibold text-brand-600 block mb-1">
             {displaySubjectName}
           </span>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-primaryText leading-snug">
+          <h1 className="text-2xl sm:text-4xl font-semibold text-primaryText leading-snug">
             {chapter.chapterName}
           </h1>
         </div>
@@ -166,7 +166,7 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
                 );
               }
             }}
-            className={`inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm sm:text-base border transition-all min-h-[48px] active:scale-95 touch-manipulation select-none ${
+            className={`inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm sm:text-base border transition-colors min-h-[48px] active:scale-[0.98] touch-manipulation select-none ${
               isItemPlaying(chapter.chapterName)
                 ? 'bg-brand-600 text-white border-brand-600 shadow-soft animate-pulse'
                 : 'bg-brand-50 hover:bg-brand-100 text-brand-700 border-brand-200'
@@ -188,7 +188,7 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
 
           <button
             onClick={() => onOpenUpload(subject.subjectId, chapter.chapterId)}
-            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-500 to-violetAccent hover:from-brand-600 hover:to-indigo-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-soft hover:shadow-soft-hover transition-all text-sm sm:text-base min-h-[48px] active:scale-95 touch-manipulation select-none"
+            className="inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-semibold px-6 py-3.5 rounded-xl shadow-soft hover:shadow-soft-hover transition-colors text-sm sm:text-base min-h-[48px] active:scale-[0.98] touch-manipulation select-none"
           >
             <Upload className="w-4 h-4 sm:w-5 sm:h-5" />
             <span>{t('hero_share_note')}</span>
@@ -198,32 +198,32 @@ export const ChapterDetailsPage: React.FC<ChapterDetailsPageProps> = ({
 
       {/* ================= CHAPTER MCQ EXAM CARD ================= */}
       {exam ? (
-        <div className="relative overflow-hidden bg-gradient-to-r from-brand-600 via-indigo-600 to-violetAccent rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white shadow-soft">
+        <div className="relative overflow-hidden bg-brand-600 rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white shadow-soft">
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3 max-w-xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold border border-white/25">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-semibold border border-white/25">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                 MCQ exam for this chapter
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-white">{chapter.chapterName}</h2>
+              <h2 className="text-xl sm:text-2xl font-semibold text-white">{chapter.chapterName}</h2>
               <div className="grid grid-cols-3 gap-2.5 pt-1 text-xs">
                 <div className="bg-white/15 p-2.5 rounded-xl border border-white/20 text-center">
                   <span className="text-white/75 block text-[11px]">Questions</span>
-                  <span className="text-base font-black text-white">{toBn(exam.questionCount)}</span>
+                  <span className="text-base font-semibold text-white">{toBn(exam.questionCount)}</span>
                 </div>
                 <div className="bg-white/15 p-2.5 rounded-xl border border-white/20 text-center">
                   <span className="text-white/75 block text-[11px]">Time</span>
-                  <span className="text-base font-black text-white">{toBn(exam.durationMinutes)} min</span>
+                  <span className="text-base font-semibold text-white">{toBn(exam.durationMinutes)} min</span>
                 </div>
                 <div className="bg-white/15 p-2.5 rounded-xl border border-white/20 text-center">
                   <span className="text-white/75 block text-[11px]">Negative</span>
-                  <span className="text-base font-black text-white">−{toBn(exam.negativeMark)}</span>
+                  <span className="text-base font-semibold text-white">−{toBn(exam.negativeMark)}</span>
                 </div>
               </div>
             </div>
             <Link
               to={`/exams/${exam.examId}`}
-              className="shrink-0 inline-flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-7 py-4 rounded-2xl shadow-lg transition-all text-sm sm:text-base min-h-[52px] active:scale-95"
+              className="shrink-0 inline-flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold px-7 py-4 rounded-2xl shadow-lg transition-colors text-sm sm:text-base min-h-[52px] active:scale-[0.98]"
             >
               <CheckCircle2 className="w-5 h-5 text-slate-950" />
               <span>Start Exam</span>

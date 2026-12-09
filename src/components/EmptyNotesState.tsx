@@ -25,15 +25,15 @@ export const EmptyNotesState: React.FC<EmptyNotesStateProps> = ({
 }) => {
   if (comingSoon && !title) {
     return (
-      <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-brand-50 via-white to-violet-50 border border-brand-100 p-8 sm:p-12 text-center shadow-soft max-w-xl mx-auto my-6 space-y-4">
+      <div className="rounded-2xl sm:rounded-3xl bg-brand-50 border border-brand-100 p-8 sm:p-12 text-center shadow-soft max-w-xl mx-auto my-6 space-y-4">
         <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white text-brand-600 flex items-center justify-center mx-auto shadow-xs border border-brand-100">
           <Clock className="w-8 h-8 sm:w-10 sm:h-10" />
         </div>
-        <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold tracking-wide uppercase border border-amber-200">
+        <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold tracking-wide border border-amber-200">
           Coming soon
         </span>
         <div className="space-y-1.5">
-          <h3 className="text-lg sm:text-2xl font-bold text-primaryText">Notes coming soon</h3>
+          <h3 className="text-lg sm:text-2xl font-semibold text-primaryText">Notes coming soon</h3>
           <p className="text-xs sm:text-sm text-secondaryText">
             {chapterName ? <>We are preparing clear notes for <b>{chapterName}</b>. </> : 'We are preparing notes for this chapter. '}
             Check back soon. Meanwhile you can practise the MCQ exam or share your own notes.
@@ -41,13 +41,13 @@ export const EmptyNotesState: React.FC<EmptyNotesStateProps> = ({
         </div>
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           {backLink && (
-            <Link to={backLink} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 to-violetAccent text-white font-bold px-6 py-3 rounded-xl shadow-soft transition-all text-sm">
+            <Link to={backLink} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 text-white font-semibold px-6 py-3 rounded-xl shadow-soft transition-colors text-sm">
               <span>{backLinkText}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           )}
           {onOpenUpload && (
-            <button type="button" onClick={onOpenUpload} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-secondaryText hover:text-brand-600 font-semibold px-5 py-3 rounded-xl border border-cardBorder transition-all text-sm cursor-pointer">
+            <button type="button" onClick={onOpenUpload} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-secondaryText hover:text-brand-600 font-semibold px-5 py-3 rounded-xl border border-cardBorder transition-colors text-sm cursor-pointer">
               <Upload className="w-4 h-4" />
               <span>Share your notes</span>
             </button>
@@ -74,7 +74,7 @@ export const EmptyNotesState: React.FC<EmptyNotesStateProps> = ({
 
       {/* Short & Clean Message */}
       <div className="space-y-1.5">
-        <h3 className="text-lg sm:text-2xl font-bold text-primaryText">
+        <h3 className="text-lg sm:text-2xl font-semibold text-primaryText">
           {displayTitle}
         </h3>
         <p className="text-xs sm:text-sm text-secondaryText">
@@ -88,7 +88,7 @@ export const EmptyNotesState: React.FC<EmptyNotesStateProps> = ({
           <button
             type="button"
             onClick={onOpenUpload}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 to-violetAccent hover:from-brand-700 hover:to-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-soft hover:shadow-soft-hover transition-all text-sm cursor-pointer active:scale-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3 rounded-xl shadow-soft hover:shadow-soft-hover transition-colors text-sm cursor-pointer active:scale-[0.98]"
           >
             <Upload className="w-4 h-4" />
             <span>Upload Notes</span>
@@ -98,7 +98,7 @@ export const EmptyNotesState: React.FC<EmptyNotesStateProps> = ({
         {backLink && (
           <Link
             to={backLink}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-50 hover:bg-slate-100 text-secondaryText hover:text-brand-600 font-semibold px-5 py-3 rounded-xl border border-cardBorder transition-all text-sm cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-50 hover:bg-slate-100 text-secondaryText hover:text-brand-600 font-semibold px-5 py-3 rounded-xl border border-cardBorder transition-colors text-sm cursor-pointer"
           >
             <span>{backLinkText}</span>
             <ArrowRight className="w-4 h-4" />
